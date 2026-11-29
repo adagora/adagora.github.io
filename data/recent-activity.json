@@ -1,6 +1,22 @@
 {
-  "generated": "2026-11-28T15:02:07.796Z",
+  "generated": "2026-11-29T15:02:49.307Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/rocket-simulator",
+      "private": true,
+      "date": "2026-11-29T10:41:19Z",
+      "url": null,
+      "message": "wip"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/rocket-simulator",
+      "private": true,
+      "date": "2026-11-28T20:35:19Z",
+      "url": null,
+      "message": "Moving Day: Moon and Mars pads are outposts, not LC-39A"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -48,22 +64,6 @@
       "date": "2026-11-27T16:00:07Z",
       "url": null,
       "message": "fix: unblock Inside mode button on desktop, fix bookmark/seat walk exit & mobile walk-bar layout"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/rocket-simulator",
-      "private": true,
-      "date": "2026-11-27T00:04:18Z",
-      "url": null,
-      "message": "Moving Day 3.0 Phase 4: WorldSDK v2 editor, signed mods, 4-track ladder & 5km soak (closes md-tx64)"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/rocket-simulator",
-      "private": true,
-      "date": "2026-11-26T23:11:31Z",
-      "url": null,
-      "message": "feat(moving): Phase 3 sky-to-orbit altitude LOD, KTX2 GPU texture pipeline & cell-scoped co-op (md-tx64.3)"
     },
     {
       "type": "commit",
