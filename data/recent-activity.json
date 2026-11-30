@@ -1,6 +1,14 @@
 {
-  "generated": "2026-11-29T15:02:49.307Z",
+  "generated": "2026-11-30T18:22:09.463Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/rocket-simulator",
+      "private": true,
+      "date": "2026-11-29T22:51:10Z",
+      "url": null,
+      "message": "implement some beads"
+    },
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
@@ -8,14 +16,6 @@
       "date": "2026-11-29T10:41:19Z",
       "url": null,
       "message": "wip"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/rocket-simulator",
-      "private": true,
-      "date": "2026-11-28T20:35:19Z",
-      "url": null,
-      "message": "Moving Day: Moon and Mars pads are outposts, not LC-39A"
     },
     {
       "type": "commit",
