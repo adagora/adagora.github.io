@@ -1,21 +1,21 @@
 {
-  "generated": "2026-12-02T01:11:56.772Z",
+  "generated": "2026-12-03T06:14:12.988Z",
   "items": [
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
       "private": true,
-      "date": "2026-11-30T21:42:55Z",
+      "date": "2026-12-02T20:09:42Z",
       "url": null,
-      "message": "Update status artifacts, beads and moving-day changes"
+      "message": "add ignore sth"
     },
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
       "private": true,
-      "date": "2026-11-29T22:51:10Z",
+      "date": "2026-12-02T20:02:12Z",
       "url": null,
-      "message": "implement some beads"
+      "message": "implement different mechanism"
     },
     {
       "type": "commit",
