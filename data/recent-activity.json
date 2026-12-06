@@ -1,21 +1,21 @@
 {
-  "generated": "2026-12-05T15:12:43.357Z",
+  "generated": "2026-12-06T15:15:12.486Z",
   "items": [
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
       "private": true,
-      "date": "2026-12-03T18:12:31Z",
+      "date": "2026-12-06T14:54:03Z",
       "url": null,
-      "message": "Moving Day: Exodus run fixes, fight feel, GPS route, strapped cargo"
+      "message": "gameplay stars scenario"
     },
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
       "private": true,
-      "date": "2026-12-02T20:02:12Z",
+      "date": "2026-12-05T12:04:52Z",
       "url": null,
-      "message": "implement different mechanism"
+      "message": "Beads: record the user's first play verdict on md-teuu.4.5"
     },
     {
       "type": "commit",
