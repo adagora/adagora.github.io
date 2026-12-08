@@ -1,6 +1,38 @@
 {
-  "generated": "2026-12-07T18:27:03.640Z",
+  "generated": "2026-12-08T17:40:12.384Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-08T15:09:26Z",
+      "url": null,
+      "message": "Verifiable Engineering Provenance Spine"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-08T12:13:55Z",
+      "url": null,
+      "message": "Upgrade quiddity/haecceity to 0.7.0, integrate new B-Rep/PMI/mate/planner queries, and update dependencies"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/quatation-transport",
+      "private": true,
+      "date": "2026-12-07T20:27:44Z",
+      "url": null,
+      "message": "update tasks"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/quatation-transport",
+      "private": true,
+      "date": "2026-12-06T22:51:42Z",
+      "url": null,
+      "message": "Driver hours (EU 561/2006): breaks and rests in routing and on the driver sheet"
+    },
     {
       "type": "commit",
       "repo": "adagora/rocket-simulator",
@@ -19,38 +51,6 @@
     },
     {
       "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-11-28T00:37:23Z",
-      "url": null,
-      "message": "feat: complete all 4 roadmap epics (kvdh, 3qto, qrqr, e8ww)"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/quatation-transport",
-      "private": true,
-      "date": "2026-11-27T22:44:48Z",
-      "url": null,
-      "message": "wip"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/quatation-transport",
-      "private": true,
-      "date": "2026-11-27T22:34:25Z",
-      "url": null,
-      "message": "Capture the offline synthetic plan and driver sheet (tp-jhu.6)"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-11-27T21:25:53Z",
-      "url": null,
-      "message": "feat: complete P1 wave 1 (kvdh.4, e8ww.3, 3qto.3)"
-    },
-    {
-      "type": "commit",
       "repo": "adagora/stadium-3D-",
       "private": true,
       "date": "2026-11-27T16:19:06Z",
@@ -64,15 +64,6 @@
       "date": "2026-11-27T16:00:07Z",
       "url": null,
       "message": "fix: unblock Inside mode button on desktop, fix bookmark/seat walk exit & mobile walk-bar layout"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/adagora.github.io",
-      "private": false,
-      "date": "2026-11-24T11:33:20Z",
-      "url": "https://github.com/adagora/adagora.github.io/commit/a219a30222327a9ec63ed8c094894297bb2cd364",
-      "message": "Merge pull request #1 from adagora/cursor/cv-recruiter-copy-6090",
-      "sha": "a219a30"
     },
     {
       "type": "commit",
@@ -185,22 +176,6 @@
       "date": "2026-11-08T17:07:13Z",
       "url": null,
       "message": "Show saved mechanic checks in the web app."
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/okazje",
-      "private": true,
-      "date": "2026-11-06T10:59:21Z",
-      "url": null,
-      "message": "Complete the card map and merge earlier idea lists into one ranking."
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/okazje",
-      "private": true,
-      "date": "2026-11-05T21:36:25Z",
-      "url": null,
-      "message": "Rank generated business ideas on the national map and show them in the web app."
     },
     {
       "type": "commit",
