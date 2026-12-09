@@ -1,21 +1,21 @@
 {
-  "generated": "2026-12-08T17:40:12.384Z",
+  "generated": "2026-12-09T19:58:06.061Z",
   "items": [
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
       "private": true,
-      "date": "2026-12-08T15:09:26Z",
+      "date": "2026-12-09T18:41:42Z",
       "url": null,
-      "message": "Verifiable Engineering Provenance Spine"
+      "message": "plastic step -> drawing, plastic feature"
     },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
       "private": true,
-      "date": "2026-12-08T12:13:55Z",
+      "date": "2026-12-08T22:27:46Z",
       "url": null,
-      "message": "Upgrade quiddity/haecceity to 0.7.0, integrate new B-Rep/PMI/mate/planner queries, and update dependencies"
+      "message": "3-class AI gateway, lexicographic layout gate, 3D-guided PDF reconciliation, Batch AI & VE quote share"
     },
     {
       "type": "commit",
@@ -152,38 +152,6 @@
       "url": "https://github.com/adagora/EternalChat/commit/1e3c52c57d3817ac0e4dc3b510f287e7ed705442",
       "message": "refactor: rename project to GoraMind and update UI",
       "sha": "1e3c52c"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/ideas",
-      "private": true,
-      "date": "2026-11-08T20:36:58Z",
-      "url": null,
-      "message": "add mechanics"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/ideas",
-      "private": true,
-      "date": "2026-11-08T20:25:17Z",
-      "url": null,
-      "message": "Publish generated Idea Atlas game ideas."
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/atlas-game",
-      "private": true,
-      "date": "2026-11-08T17:07:13Z",
-      "url": null,
-      "message": "Show saved mechanic checks in the web app."
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/atlas-game",
-      "private": true,
-      "date": "2026-11-01T16:03:10Z",
-      "url": null,
-      "message": "Add Idea Atlas and screenshots of the running app."
     }
   ]
 }
