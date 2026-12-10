@@ -1,6 +1,14 @@
 {
-  "generated": "2026-12-09T19:58:06.061Z",
+  "generated": "2026-12-10T21:58:28.185Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-09T23:07:26Z",
+      "url": null,
+      "message": "wip quote and uiux"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -8,14 +16,6 @@
       "date": "2026-12-09T18:41:42Z",
       "url": null,
       "message": "plastic step -> drawing, plastic feature"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-08T22:27:46Z",
-      "url": null,
-      "message": "3-class AI gateway, lexicographic layout gate, 3D-guided PDF reconciliation, Batch AI & VE quote share"
     },
     {
       "type": "commit",
