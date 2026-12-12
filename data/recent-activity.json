@@ -1,6 +1,30 @@
 {
-  "generated": "2026-12-11T22:52:42.083Z",
+  "generated": "2026-12-12T21:33:22.461Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-12T12:20:37Z",
+      "url": null,
+      "message": "feat: initialize Roots & Relics application structure and core features"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-12T12:16:27Z",
+      "url": null,
+      "message": "Initial commit"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-11T23:14:34Z",
+      "url": null,
+      "message": "Quote P0 repairs, faster PDF reader, draftwright comparison and AI pass benchmark"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -8,14 +32,6 @@
       "date": "2026-12-11T10:00:32Z",
       "url": null,
       "message": "bump deps, quote wip"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-10T17:50:57Z",
-      "url": null,
-      "message": "ui and ux polish"
     },
     {
       "type": "commit",
