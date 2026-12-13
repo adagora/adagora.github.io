@@ -1,21 +1,45 @@
 {
-  "generated": "2026-12-12T21:33:22.461Z",
+  "generated": "2026-12-13T20:54:32.701Z",
   "items": [
     {
       "type": "commit",
-      "repo": "adagora/genealogy",
+      "repo": "adagora/CAD-helpers",
       "private": true,
-      "date": "2026-12-12T12:20:37Z",
+      "date": "2026-12-13T18:37:37Z",
       "url": null,
-      "message": "feat: initialize Roots & Relics application structure and core features"
+      "message": "Windows MCP sandbox, deterministic layout reuse, plastics fixtures and cockpit review"
     },
     {
       "type": "commit",
       "repo": "adagora/genealogy",
       "private": true,
-      "date": "2026-12-12T12:16:27Z",
+      "date": "2026-12-13T16:11:21Z",
       "url": null,
-      "message": "Initial commit"
+      "message": "feat(kronika): sesja 38 — Pułk Erywański Macieja Janika, Bogumiła 1913, S.S. Kroonland, zamknięcie IR 20 i Auschwitz 1943"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-13T13:32:26Z",
+      "url": null,
+      "message": "feat(kronika): pełna integracja badań z sesji 35–37 oraz poprawa typografii i czytelności UI"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/quatation-transport",
+      "private": true,
+      "date": "2026-12-12T09:26:14Z",
+      "url": null,
+      "message": "update tasks"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/quatation-transport",
+      "private": true,
+      "date": "2026-12-12T09:26:11Z",
+      "url": null,
+      "message": "Routing search: ruin and recreate within a count of evaluations"
     },
     {
       "type": "commit",
@@ -24,30 +48,6 @@
       "date": "2026-12-11T23:14:34Z",
       "url": null,
       "message": "Quote P0 repairs, faster PDF reader, draftwright comparison and AI pass benchmark"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-11T10:00:32Z",
-      "url": null,
-      "message": "bump deps, quote wip"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/quatation-transport",
-      "private": true,
-      "date": "2026-12-07T20:27:44Z",
-      "url": null,
-      "message": "update tasks"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/quatation-transport",
-      "private": true,
-      "date": "2026-12-06T22:51:42Z",
-      "url": null,
-      "message": "Driver hours (EU 561/2006): breaks and rests in routing and on the driver sheet"
     },
     {
       "type": "commit",
