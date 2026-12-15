@@ -476,13 +476,14 @@
         "pl": "Zamienia złożenie STEP w pakiet rysunków ISO (rysunki części, arkusz złożenia, lista części, raport tego, czego model nie określa), w którym każda wydrukowana liczba jest zmierzona dwukrotnie z różnych danych w pliku. Rysunek, który nie przejdzie kontroli, jest odrzucany, a nie wydawany. Model AI może proponować zmiany układu, ale nigdy nie wstawi liczby na arkusz."
       },
       "cvSummary": {
-        "en": "STEP → ISO drawing pack where every printed number is measured twice and checked against the model; failing drawings are refused. AI never sets numbers. Python, OpenCASCADE, Rust/WASM; 32 CADGenBench parts, 17 NIST files.",
-        "pl": "STEP → pakiet rysunków ISO, w którym każda liczba jest mierzona dwukrotnie i sprawdzana z modelem; rysunki niezgodne są odrzucane. AI proponuje tylko układ, nigdy liczb. Python, OpenCASCADE, Rust/WASM; sprawdzone na 32 częściach CADGenBench i 17 plikach NIST PMI."
+        "en": "STEP → ISO drawing pack where every printed number is measured twice and checked against the model; failing drawings are refused. AI agents connect over MCP but never set numbers or sign off. Python, OpenCASCADE, Rust/WASM; 32 CADGenBench parts, 17 NIST files.",
+        "pl": "STEP → pakiet rysunków ISO, w którym każda liczba jest mierzona dwukrotnie i sprawdzana z modelem; rysunki niezgodne są odrzucane. Agenci AI łączą się przez MCP, ale nigdy nie ustalają liczb ani nie zatwierdzają. Python, OpenCASCADE, Rust/WASM; sprawdzone na 32 częściach CADGenBench i 17 plikach NIST PMI."
       },
       "bullets": [
         "Every printed number is measured twice from different data; if the two readings disagree beyond the limit, the drawing is not released.",
         "Nothing is invented: no default material, tolerance or finish. Every face and PMI item is accounted for in the report.",
         "Same input gives the same bytes. Decisions are logged and signed into the STEP file (AP242).",
+        "Exposes the engine to AI agents over MCP; sign-off stays human-only.",
         "Deployed on a single EU server behind Caddy, with token-gated access, upload limits and capped AI spend. Code shown on request."
       ],
       "stack": [

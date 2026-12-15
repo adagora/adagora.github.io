@@ -34,6 +34,7 @@ Turns a STEP assembly into an ISO drawing pack (part drawings, assembly sheet, p
 - Every printed number is measured twice from different data; if the two readings disagree beyond the limit, the drawing is not released.
 - Nothing is invented: no default material, tolerance or finish. Every face and PMI item is accounted for in the report.
 - Same input gives the same bytes. Decisions are logged and signed into the STEP file (AP242).
+- Exposes the engine to AI agents over MCP; sign-off stays human-only.
 - Deployed on a single EU server behind Caddy, with token-gated access, upload limits and capped AI spend. Code shown on request.
 
 Stack: Python, OpenCASCADE, Rust, WebAssembly, Docker, Gemini
