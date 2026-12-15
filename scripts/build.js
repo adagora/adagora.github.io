@@ -623,7 +623,7 @@ function cvHtml(p, lang, variant) {
   // github.com/o/repo/tree/<branch>/a/b → "github.com/o/repo (a/b)"
   const linkText = (u) => {
     const m = strip(u).match(/^(github\.com\/[^/]+\/[^/]+)\/tree\/.*\/([^/]+\/[^/]+)$/);
-    return m ? `${m[1]} (${m[2]})` : strip(u);
+    return m ? `${m[1]} (${m[2]})` : strip(u).replace(/\?.*$/, '');
   };
 
   const job = (w, bullets) => `<div class="job">
