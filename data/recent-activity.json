@@ -1,6 +1,30 @@
 {
-  "generated": "2026-12-13T20:54:32.701Z",
+  "generated": "2026-12-15T00:31:11.011Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-14T23:44:33Z",
+      "url": null,
+      "message": "Pre-production hardening, Audit & Memory workspace, minimal Start Page, and private 3-part sandbox quotas"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-14T00:31:06Z",
+      "url": null,
+      "message": "feat(chronicle): add original 1929 IKC Kąclowa -48C scan (DOK. 24), old.mbc press & live Hero vignettes"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-13T22:03:10Z",
+      "url": null,
+      "message": "feat(research): add Session 40 ANNO & BC WBP Lodz press discoveries"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -8,22 +32,6 @@
       "date": "2026-12-13T18:37:37Z",
       "url": null,
       "message": "Windows MCP sandbox, deterministic layout reuse, plastics fixtures and cockpit review"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-13T16:11:21Z",
-      "url": null,
-      "message": "feat(kronika): sesja 38 — Pułk Erywański Macieja Janika, Bogumiła 1913, S.S. Kroonland, zamknięcie IR 20 i Auschwitz 1943"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-13T13:32:26Z",
-      "url": null,
-      "message": "feat(kronika): pełna integracja badań z sesji 35–37 oraz poprawa typografii i czytelności UI"
     },
     {
       "type": "commit",
@@ -40,14 +48,6 @@
       "date": "2026-12-12T09:26:11Z",
       "url": null,
       "message": "Routing search: ruin and recreate within a count of evaluations"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-11T23:14:34Z",
-      "url": null,
-      "message": "Quote P0 repairs, faster PDF reader, draftwright comparison and AI pass benchmark"
     },
     {
       "type": "commit",
