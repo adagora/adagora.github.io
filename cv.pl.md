@@ -43,6 +43,13 @@ Pokazuje, gdzie praca czeka, gdzie krąży w pętli i która marszruta wypadła 
 Stack: Go, TypeScript, Gherkin, Preact, BPMN, VDA 5050
 Live demo: https://manufacturing-tool.onrender.com/
 
+### Wymiar: weryfikowane rysunki ISO ze STEP
+
+Zamienia złożenie STEP w pakiet rysunków ISO (rysunki części, arkusz złożenia, lista części, raport tego, czego model nie określa), w którym każda wydrukowana liczba jest zmierzona dwukrotnie z różnych danych w pliku. Rysunek, który nie przejdzie kontroli, jest odrzucany, a nie wydawany. Model AI może proponować zmiany układu, ale nigdy nie wstawi liczby na arkusz.
+
+Stack: Python, OpenCASCADE, Rust, WebAssembly, Docker, Gemini
+Demo na żywo (ograniczony dostęp): https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
+
 ### VisualRAG dla technicznych PDF
 
 Wyszukuje informacje w technicznych PDF-ach na podstawie obrazu stron i tekstu BM25, a odpowiedzi cytują strony źródłowe.

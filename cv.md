@@ -51,6 +51,18 @@ Finds where work waits, where it loops, and which route did better on a comparab
 Stack: Go, TypeScript, Gherkin, Preact, BPMN, VDA 5050
 Live demo: https://manufacturing-tool.onrender.com/
 
+### Wymiar: verified ISO drawing packs from STEP
+
+Turns a STEP assembly into an ISO drawing pack (part drawings, assembly sheet, parts list, report of what the model does not state) in which every printed number is measured twice from different data in the file. A drawing that fails the check is refused, not released. A model may suggest layout changes, but it can never put a number on a sheet.
+
+- Every printed number is measured twice from different data; if the two readings disagree beyond the limit, the drawing is not released.
+- Nothing is invented: no default material, tolerance or finish. Every face and PMI item is accounted for in the report.
+- Same input gives the same bytes. Decisions are logged and signed into the STEP file (AP242).
+- Deployed on a single EU server behind Caddy, with token-gated access, upload limits and capped AI spend. Code shown on request.
+
+Stack: Python, OpenCASCADE, Rust, WebAssembly, Docker, Gemini
+Live demo (limited access): https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
+
 ### VisualRAG
 
 Searches technical PDFs using page images and BM25 text retrieval, then answers with citations to source pages.
