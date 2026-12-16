@@ -1,6 +1,48 @@
 {
-  "generated": "2026-12-15T00:31:11.011Z",
+  "generated": "2026-12-16T01:54:40.798Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-15T22:19:56Z",
+      "url": null,
+      "message": "refactor(ui): update version dates and refine copy across UI components"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/adagora.github.io",
+      "private": false,
+      "date": "2026-12-15T21:28:23Z",
+      "url": "https://github.com/adagora/adagora.github.io/commit/25a7ae0b0188efc3f5747514ec2a10084b35d562",
+      "message": "Mention MCP access for AI agents in Wymiar entry",
+      "sha": "25a7ae0"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/adagora.github.io",
+      "private": false,
+      "date": "2026-12-15T20:53:11Z",
+      "url": "https://github.com/adagora/adagora.github.io/commit/1f08b503a3edb0ecdff5f0e9df52e93f6012000f",
+      "message": "Lead projects with Wymiar; print link without access token",
+      "sha": "1f08b50"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-15T19:22:23Z",
+      "url": null,
+      "message": "backup"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-15T17:36:29Z",
+      "url": null,
+      "message": "Dual-witness face-to-face angular arcs, Studio UX redesign, and FTC-09 pricing calibration"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -8,30 +50,6 @@
       "date": "2026-12-14T23:44:33Z",
       "url": null,
       "message": "Pre-production hardening, Audit & Memory workspace, minimal Start Page, and private 3-part sandbox quotas"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-14T00:31:06Z",
-      "url": null,
-      "message": "feat(chronicle): add original 1929 IKC Kąclowa -48C scan (DOK. 24), old.mbc press & live Hero vignettes"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-13T22:03:10Z",
-      "url": null,
-      "message": "feat(research): add Session 40 ANNO & BC WBP Lodz press discoveries"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-13T18:37:37Z",
-      "url": null,
-      "message": "Windows MCP sandbox, deterministic layout reuse, plastics fixtures and cockpit review"
     },
     {
       "type": "commit",
