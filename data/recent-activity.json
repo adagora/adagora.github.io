@@ -1,6 +1,14 @@
 {
-  "generated": "2026-12-16T16:42:32.293Z",
+  "generated": "2026-12-17T12:22:28.905Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-16T23:49:25Z",
+      "url": null,
+      "message": "update dependencies"
+    },
     {
       "type": "commit",
       "repo": "adagora/genealogy",
@@ -42,14 +50,6 @@
       "date": "2026-12-15T17:36:29Z",
       "url": null,
       "message": "Dual-witness face-to-face angular arcs, Studio UX redesign, and FTC-09 pricing calibration"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-14T23:44:33Z",
-      "url": null,
-      "message": "Pre-production hardening, Audit & Memory workspace, minimal Start Page, and private 3-part sandbox quotas"
     },
     {
       "type": "commit",
