@@ -1,6 +1,22 @@
 {
-  "generated": "2026-12-17T12:22:28.905Z",
+  "generated": "2026-12-18T11:59:25.726Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-18T00:51:19Z",
+      "url": null,
+      "message": "feat(chronicle): expand Ch. 07, add 1765 Zawada/1781 Chybala findings & Kriegsarchiv template (Session 42)"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-17T23:18:34Z",
+      "url": null,
+      "message": "feat(chronicle): add Stanislaw Skraba lineage, Jozef (1907) and Skraba Pok. 7-8 ancestors (Session 41)"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -8,14 +24,6 @@
       "date": "2026-12-16T23:49:25Z",
       "url": null,
       "message": "update dependencies"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-15T22:19:56Z",
-      "url": null,
-      "message": "refactor(ui): update version dates and refine copy across UI components"
     },
     {
       "type": "commit",
@@ -34,14 +42,6 @@
       "url": "https://github.com/adagora/adagora.github.io/commit/1f08b503a3edb0ecdff5f0e9df52e93f6012000f",
       "message": "Lead projects with Wymiar; print link without access token",
       "sha": "1f08b50"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-15T19:22:23Z",
-      "url": null,
-      "message": "backup"
     },
     {
       "type": "commit",
