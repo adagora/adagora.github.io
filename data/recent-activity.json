@@ -1,6 +1,14 @@
 {
-  "generated": "2026-12-19T11:29:46.359Z",
+  "generated": "2026-12-20T11:38:38.664Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/genealogy",
+      "private": true,
+      "date": "2026-12-19T18:38:40Z",
+      "url": null,
+      "message": "add movie 1"
+    },
     {
       "type": "commit",
       "repo": "adagora/genealogy",
@@ -8,14 +16,6 @@
       "date": "2026-12-18T00:51:19Z",
       "url": null,
       "message": "feat(chronicle): expand Ch. 07, add 1765 Zawada/1781 Chybala findings & Kriegsarchiv template (Session 42)"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/genealogy",
-      "private": true,
-      "date": "2026-12-17T23:18:34Z",
-      "url": null,
-      "message": "feat(chronicle): add Stanislaw Skraba lineage, Jozef (1907) and Skraba Pok. 7-8 ancestors (Session 41)"
     },
     {
       "type": "commit",
@@ -74,14 +74,6 @@
       "date": "2026-12-06T14:54:03Z",
       "url": null,
       "message": "gameplay stars scenario"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/rocket-simulator",
-      "private": true,
-      "date": "2026-12-05T12:04:52Z",
-      "url": null,
-      "message": "Beads: record the user's first play verdict on md-teuu.4.5"
     },
     {
       "type": "commit",
@@ -168,24 +160,6 @@
       "url": "https://github.com/adagora/diff-explain/commit/8004b6709d8e2c7f899d68946a0944e2e0aa8470",
       "message": "docs: record Apache-2.0 derivation and upstream attribution",
       "sha": "8004b67"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/EternalChat",
-      "private": false,
-      "date": "2026-11-18T00:18:06Z",
-      "url": "https://github.com/adagora/EternalChat/commit/b402b3e80f2a69aaef8958bfa591fc4cd3cd6d45",
-      "message": "refactor: rename project to GoraBot and modernize CI",
-      "sha": "b402b3e"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/EternalChat",
-      "private": false,
-      "date": "2026-11-17T23:51:43Z",
-      "url": "https://github.com/adagora/EternalChat/commit/1e3c52c57d3817ac0e4dc3b510f287e7ed705442",
-      "message": "refactor: rename project to GoraMind and update UI",
-      "sha": "1e3c52c"
     }
   ]
 }
