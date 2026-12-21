@@ -1,6 +1,38 @@
 {
-  "generated": "2026-12-20T11:38:38.664Z",
+  "generated": "2026-12-21T14:14:21.631Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-21T03:30:28Z",
+      "url": null,
+      "message": "evals/critic: bless live 32/32 gemini-decision-2 baseline (legibility 0.762 -> 1.391) and close j7aj.1"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/CAD-helpers",
+      "private": true,
+      "date": "2026-12-21T02:58:50Z",
+      "url": null,
+      "message": "Path A/C/B: PCD rings, keyway cross-sections, ISO angular arcs, assembly eval, fixture stackups, and hardened ShopHouseStyle"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/distributed-camera-node",
+      "private": true,
+      "date": "2026-12-20T21:15:46Z",
+      "url": null,
+      "message": "feat(hardware): add Edge AI v2 experiments and bandwidth comparator"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/distributed-camera-node",
+      "private": true,
+      "date": "2026-12-20T18:22:34Z",
+      "url": null,
+      "message": "feat(node): add Express server, package configuration, and hardware assembly docs"
+    },
     {
       "type": "commit",
       "repo": "adagora/genealogy",
@@ -16,14 +48,6 @@
       "date": "2026-12-18T00:51:19Z",
       "url": null,
       "message": "feat(chronicle): expand Ch. 07, add 1765 Zawada/1781 Chybala findings & Kriegsarchiv template (Session 42)"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-16T23:49:25Z",
-      "url": null,
-      "message": "update dependencies"
     },
     {
       "type": "commit",
@@ -45,14 +69,6 @@
     },
     {
       "type": "commit",
-      "repo": "adagora/CAD-helpers",
-      "private": true,
-      "date": "2026-12-15T17:36:29Z",
-      "url": null,
-      "message": "Dual-witness face-to-face angular arcs, Studio UX redesign, and FTC-09 pricing calibration"
-    },
-    {
-      "type": "commit",
       "repo": "adagora/quatation-transport",
       "private": true,
       "date": "2026-12-12T09:26:14Z",
@@ -66,14 +82,6 @@
       "date": "2026-12-12T09:26:11Z",
       "url": null,
       "message": "Routing search: ruin and recreate within a count of evaluations"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/rocket-simulator",
-      "private": true,
-      "date": "2026-12-06T14:54:03Z",
-      "url": null,
-      "message": "gameplay stars scenario"
     },
     {
       "type": "commit",
@@ -124,42 +132,6 @@
       "url": "https://github.com/adagora/auditline/commit/56d742b621c47fd363509480ce2f759929fd6b44",
       "message": "Add atomic gateway hot-reload, PII/reload alerting metrics and reproducible flake.nix",
       "sha": "56d742b"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/columbo-diff",
-      "private": false,
-      "date": "2026-11-19T00:26:02Z",
-      "url": "https://github.com/adagora/columbo-diff/commit/3f720e54e9fb9aadb6eea564884b57a4ec4d30c3",
-      "message": "docs: add KPI dashboard guide and status tags",
-      "sha": "3f720e5"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/columbo-diff",
-      "private": false,
-      "date": "2026-11-18T23:57:13Z",
-      "url": "https://github.com/adagora/columbo-diff/commit/c808b173af79e891bb21a90eb23a9dc259c1083f",
-      "message": "docs: add and update skill definition files",
-      "sha": "c808b17"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/diff-explain",
-      "private": false,
-      "date": "2026-11-18T13:51:35Z",
-      "url": "https://github.com/adagora/diff-explain/commit/ac8fb9730c48b59241182e1666c5840701cbf339",
-      "message": "chore: remove the Go reference tree and record the no-comments rule",
-      "sha": "ac8fb97"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/diff-explain",
-      "private": false,
-      "date": "2026-11-18T13:47:49Z",
-      "url": "https://github.com/adagora/diff-explain/commit/8004b6709d8e2c7f899d68946a0944e2e0aa8470",
-      "message": "docs: record Apache-2.0 derivation and upstream attribution",
-      "sha": "8004b67"
     }
   ]
 }
