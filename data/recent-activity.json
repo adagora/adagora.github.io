@@ -1,6 +1,30 @@
 {
-  "generated": "2026-12-21T14:14:21.631Z",
+  "generated": "2026-12-22T13:29:47.369Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/for-me",
+      "private": true,
+      "date": "2026-12-22T00:26:50Z",
+      "url": null,
+      "message": "Correct Adrian BP range to 120/70-130/80 mmHg"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/for-me",
+      "private": true,
+      "date": "2026-12-22T00:14:16Z",
+      "url": null,
+      "message": "Update health data, dashboard, and Adrian BP range (130-170/80)"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/rocket-simulator",
+      "private": true,
+      "date": "2026-12-21T17:51:16Z",
+      "url": null,
+      "message": "Implement orbital campaign, flight sound, campaign spine, and ground polish"
+    },
     {
       "type": "commit",
       "repo": "adagora/CAD-helpers",
@@ -114,24 +138,6 @@
       "date": "2026-11-23T20:23:37Z",
       "url": null,
       "message": "refactor: manage system instructions via session chain"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/auditline",
-      "private": false,
-      "date": "2026-11-19T22:27:18Z",
-      "url": "https://github.com/adagora/auditline/commit/443a64d770653ff0858b65de93bb2861ee3cb470",
-      "message": "Sync custom workflow dashboard and monitoring READMEs with PII vault and hot-reload alerts",
-      "sha": "443a64d"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/auditline",
-      "private": false,
-      "date": "2026-11-19T22:25:04Z",
-      "url": "https://github.com/adagora/auditline/commit/56d742b621c47fd363509480ce2f759929fd6b44",
-      "message": "Add atomic gateway hot-reload, PII/reload alerting metrics and reproducible flake.nix",
-      "sha": "56d742b"
     }
   ]
 }
