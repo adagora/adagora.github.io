@@ -72,7 +72,7 @@ Budowa wewnętrznych narzędzi AI dla polskiego producenta bram, drzwi i ogrodze
 Zamienia model STEP w pakiet rysunków ISO, arkusz kontroli AS9102 i deterministyczną wycenę CNC. Każdy wymiar jest mierzony dwukrotnie z różnych danych w pliku; rozbieżność blokuje wydanie.
 
 Technologie: Python, OpenCASCADE, Rust, WebAssembly, MCP, Gemini
-Otwórz workbench na żywo: https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
+Otwórz workbench na żywo: https://wymiar.app/
 
 ### Auditline (ai-audit): proxy bezpieczeństwa i audytu LLM
 

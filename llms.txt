@@ -22,7 +22,7 @@ Key facts:
 
 ## Selected projects
 
-- [Wymiar: verified ISO drawings, FAI & CNC quoting](https://adagora.github.io/#project-wymiar) (live demo, code private): Turns a STEP model into an ISO drawing pack, AS9102 inspection sheet and deterministic CNC quote. Every printed dimension is measured twice from independent geometry data; mismatches block release.
+- [Wymiar: verified ISO drawings, FAI & CNC quoting](https://wymiar.app/) (live demo, code private): Turns a STEP model into an ISO drawing pack, AS9102 inspection sheet and deterministic CNC quote. Every printed dimension is measured twice from independent geometry data; mismatches block release.
 - [Auditline (ai-audit): LLM security & audit proxy](https://github.com/adagora/auditline): Zero-dependency local proxy for OpenAI and Anthropic APIs. Scans text, images and PDFs for secrets and PII, redacts or blocks (HTTP 409) in ~0.6 ms p50, and writes a tamper-evident hash-chained log.
 - [IntentGauge: agent evals & regression evidence](https://github.com/adagora/IntentGauge): Zero-dependency evaluation harness for AI agents: versioned case libraries, CI pass/fail gates, baseline regression diffs, 95% Wilson bounds and multi-reviewer human calibration (Cohen's κ).
 - [Cairn: deterministic process-route analytics](https://manufacturing-tool.onrender.com/) (live demo, code private): Go analytics engine that pinpoints where jobs wait, loop or incur extra cost. Every claim carries its sample size and drill-down records; an agent-safe JSON CLI prevents invented numbers.

@@ -77,7 +77,7 @@ Turns a STEP model into an ISO drawing pack, AS9102 inspection sheet and determi
 - Exposes engine tools to AI agents over MCP while keeping sign-off strictly human-only.
 
 Stack: Python, OpenCASCADE, Rust, WebAssembly, MCP, Gemini
-Open live workbench: https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
+Open live workbench: https://wymiar.app/
 
 ### Auditline (ai-audit): LLM security & audit proxy
 

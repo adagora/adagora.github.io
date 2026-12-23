@@ -401,7 +401,6 @@
         "en": "STEP-to-ISO drawing, AS9102 FAI and CNC quoting workbench. Dual geometry checks block unverified sheets; AI agents connect over MCP for layout only, never setting dimensions.",
         "pl": "Workbench STEP → rysunki ISO, kontrola AS9102 i wycena CNC. Podwójna weryfikacja geometrii blokuje niezgodne rysunki; agenci AI przez MCP proponują tylko układ, nigdy liczby."
       },
-      "cvUrl": "https://adagora.github.io/#project-wymiar",
       "bullets": [
         "Dual-source dimension check: every number is verified independently against the STEP B-Rep; failing sheets cannot be released.",
         "Zero silent defaults: missing material, tolerance or finish is flagged in an explicit report alongside all PMI items.",
@@ -441,7 +440,7 @@
             "en": "Open live workbench",
             "pl": "Otwórz workbench na żywo"
           },
-          "url": "https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z"
+          "url": "https://wymiar.app/"
         }
       ],
       "cv": true
