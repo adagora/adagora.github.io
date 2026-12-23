@@ -33,7 +33,7 @@ Done means: check green, both PDFs regenerated and exactly 2 A4 pages (`pdfinfo 
 - A public project links to its code; a private project carries no repo link, since visitors would hit a 404, though it may link a live demo. Validation enforces this.
 - Every number shown has a source a recruiter can follow (a README, a benchmark). A new number arrives together with its source.
 - Wiśniowski work is described in words; its code stays private until Adrian confirms the employer agreed to more.
-- Public files carry email, LinkedIn and GitHub as contact data. A phone number goes only into private variants.
+- Public files carry email, phone, LinkedIn and GitHub as contact data when present in `data/profile.json`. Private tailored variants live under `private/`.
 - Salary expectations live only in `private/`.
 
 ## Tailoring a CV for one job offer
@@ -64,5 +64,5 @@ Plain and checkable: a concrete number or named tool beats an adjective. Prose u
 
 ## Other moving parts
 
-- `.github/workflows/commit-stats.yml` runs `scripts/generate-commit-stats.js` daily and commits `data/commit-stats.json` and `data/recent-activity.json`. It publishes only the repo count and strips links from private-repo commits. Pull before editing; the bot commits every morning.
+- `.github/workflows/commit-stats.yml` runs `scripts/generate-commit-stats.js` daily and commits `data/commit-stats.json` and `data/recent-activity.json`. Private repositories contribute only aggregate daily counts to `commit-stats.json`; `recent-activity.json` publishes public repositories only. Pull before editing; the bot commits every morning.
 - `.nojekyll` makes Pages serve `.md` and `.txt` files as plain files.

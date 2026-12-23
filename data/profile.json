@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-11-24",
+    "updated": "2026-12-23",
     "canonical": "https://adagora.github.io/",
     "source": "Single source of truth for the site, CVs, llms.txt and resume.json. Edit here, then run `npm run build`. Text fields are a plain string or {\"en\": ..., \"pl\": ...}."
   },
@@ -9,18 +9,19 @@
     "asciiName": "Adrian Gora",
     "label": "AI Engineer",
     "headline": {
-      "en": "AI / Software Engineer | LLM apps, RAG, agents | TypeScript, Python",
-      "pl": "AI / Software Engineer | aplikacje LLM, RAG, agenci | TypeScript, Python"
+      "en": "AI / Software Engineer | LLM systems, RAG, agents & evals | TypeScript, Python",
+      "pl": "AI / Software Engineer | systemy LLM, RAG, agenci i ewaluacje | TypeScript, Python"
     },
     "tagline": {
-      "en": "I build AI tools for engineering and look for areas to improve and automate.",
-      "pl": "Tworzę narzędzia AI dla inżynierii i szukam obszarów, które można usprawnić i zautomatyzować."
+      "en": "I build reliable AI systems for engineering, documents and operations: deterministic code where numbers matter, LLMs where language helps.",
+      "pl": "Buduję niezawodne systemy AI dla inżynierii, dokumentów i operacji: deterministyczny kod tam, gdzie liczą się liczby, i LLM tam, gdzie pomaga język."
     },
     "summary": {
-      "en": "Software engineer since 2020. At Wiśniowski I shipped a production RAG assistant over technical PDFs and built tools for meeting reports, translation and process routes; before that, mainly fintech, including sanction screening on a regulated application.",
-      "pl": "Inżynier oprogramowania od 2020. W Wiśniowski wdrożyłem asystenta RAG nad dokumentacją techniczną PDF na produkcję i zbudowałem narzędzia do raportów ze spotkań, tłumaczeń i marszrut; wcześniej głównie fintech, w tym screening sankcyjny w regulowanej aplikacji."
+      "en": "Software engineer since 2020. At Wiśniowski I built internal AI tools, including a technical-PDF RAG assistant, Teams meeting reports, translation and route-analytics tools; earlier, fintech and full-stack TypeScript.",
+      "pl": "Inżynier oprogramowania od 2020. W Wiśniowski budowałem wewnętrzne narzędzia AI, w tym asystenta RAG nad dokumentacją PDF, raporty ze spotkań Teams, tłumaczenia i analitykę marszrut; wcześniej fintech i full-stack TypeScript."
     },
     "email": "adrian.gora14@gmail.com",
+    "phone": "+48 694 983 705",
     "url": "https://adagora.github.io/",
     "image": "cv/foto.jpg",
     "location": {
@@ -54,74 +55,53 @@
       }
     },
     "workMode": {
-      "en": "Remote or hybrid, also open to remote roles in the EU and worldwide",
-      "pl": "Zdalnie lub hybrydowo, także zdalnie dla firm z UE i spoza niej"
+      "en": "Remote or hybrid (Poland, EU, worldwide)",
+      "pl": "Zdalnie lub hybrydowo (Polska, UE, świat)"
     },
     "contract": {
       "en": "B2B or employment contract",
       "pl": "B2B lub umowa o pracę"
     },
+    "engagement": {
+      "en": "Poland · Remote / hybrid · B2B or employment",
+      "pl": "Polska · Zdalnie / hybrydowo · B2B lub umowa o pracę"
+    },
     "titleBlock": [
-      {
-        "label": "Role",
-        "value": "AI Engineer"
-      },
       {
         "label": "Focus",
         "value": "LLM apps · RAG · agents · evals"
       },
       {
         "label": "Stack",
-        "value": "TypeScript · Python · Node.js"
+        "value": "TypeScript · Python · Node.js · Go"
       },
       {
         "label": "Domain",
-        "value": "Fintech · Documents · Manufacturing · CAD"
-      },
-      {
-        "label": "Based in",
-        "value": "Poland"
-      },
-      {
-        "label": "Mode",
-        "value": "Remote or hybrid"
-      },
-      {
-        "label": "Contract",
-        "value": "B2B or employment"
-      },
-      {
-        "label": "Available",
-        "value": "1 Nov 2026"
+        "value": "Manufacturing · CAD · Documents · Fintech"
       },
       {
         "label": "Languages",
-        "value": "PL native · EN B2 · DE B1"
+        "value": "PL native · EN B2 · DE B1 (DSH-2)"
       }
     ],
     "targetRoles": [
       "AI Engineer",
       "Software Engineer"
-    ],
-    "phone": "+48 694 983 705",
-    "engagement": {
-      "en": "Poland · Remote / hybrid · B2B / employment",
-      "pl": "Polska · Zdalnie / hybrydowo · B2B / umowa o pracę"
-    }
+    ]
   },
   "about": {
     "title": "How I got here",
     "route": [
       {
         "when": "2017–2020",
-        "title": "Automotive",
-        "text": "Designed automotive parts in CATIA V5 and NX, working on drawings, tooling and production requirements.",
+        "title": "Automotive & CAD",
+        "text": "Designed automotive parts in CATIA V5 and Siemens NX: GD&T drawings, tooling, BOM and production specs.",
         "href": "#experience-automotive"
       },
       {
         "when": "2020–present",
         "title": "Software & AI",
-        "text": "Started in frontend engineering, moved into full-stack development, and now build full-stack applications with AI using TypeScript, Node.js and Python. I also experiment with technologies such as Bend, Go and Lean, using verification methods as backpressure for AI-generated code.",
+        "text": "Progressed from frontend (fintech, web3, mobile) to full-stack and AI engineering in TypeScript and Python. I use tests, schemas and formal specs (TLA+, Bend) to verify AI-generated code.",
         "href": "#experience-blockchainwares"
       }
     ]
@@ -132,149 +112,116 @@
       "company": "Wiśniowski",
       "position": "AI Engineer",
       "startDate": "2025-02",
-      "endDate": "2026-10-31",
+      "endDate": "2026-11-01",
       "cv": "full",
       "summary": {
-        "en": "Internal AI tools for a Polish manufacturer of industrial doors, gates and fences. The RAG assistant reached production; process-route analytics stayed a prototype.",
-        "pl": "Wewnętrzne narzędzia AI dla polskiego producenta bram, drzwi i ogrodzeń. Asystent RAG wszedł na produkcję; analityka marszrut została prototypem."
+        "en": "Built internal AI tools for a Polish manufacturer of industrial doors, gates and fences.",
+        "pl": "Budowa wewnętrznych narzędzi AI dla polskiego producenta bram, drzwi i ogrodzeń."
       },
+      "stack": [
+        "TypeScript",
+        "Python",
+        "Node.js",
+        "RAG",
+        "LLMs",
+        "AI Agents",
+        "LanceDB",
+        "RAGFlow",
+        "Open WebUI",
+        "Langfuse",
+        "Kibana",
+        "Elastic Agent",
+        "OpenAI API",
+        "Gemini API",
+        "Microsoft Graph",
+        "Webhooks",
+        "RBAC",
+        "Linux",
+        "Go",
+        "Gherkin"
+      ],
       "highlights": [
         {
-          "tags": [
-            "rag",
-            "deployment",
-            "llm"
-          ],
+          "tags": ["rag", "deployment", "llm"],
           "title": {
-            "en": "Company-wide RAG assistant",
-            "pl": "Firmowy asystent RAG"
+            "en": "RAG assistant",
+            "pl": "Asystent RAG"
           },
           "text": {
-            "en": "Shipped two versions of the company chatbot over technical PDFs: the first in Python with RAGFlow, the second a production version in Node.js. Deployed RAGFlow on Linux, connected it to Open WebUI, and monitored the server with Elastic Agent.",
-            "pl": "Zbudowałem dwie wersje firmowego chatbota nad dokumentacją techniczną PDF: pierwszą w Pythonie z RAGFlow, drugą, produkcyjną, w Node.js. RAGFlow uruchomiłem na Linuxie, podłączyłem do Open WebUI i monitorowałem serwer przez Elastic Agent."
+            "en": "Built two iterations of a technical-PDF RAG assistant: v1 in Python/RAGFlow on Linux with monitoring (Open WebUI, Langfuse, Kibana, Elastic Agent), and a new v2 built from scratch in TypeScript (Node.js, LanceDB, RBAC).",
+            "pl": "Zbudowałem dwie wersje asystenta RAG nad technicznymi PDF-ami: pierwszą w Pythonie/RAGFlow na Linuxie z monitoringiem (Open WebUI, Langfuse, Kibana, Elastic Agent) oraz nową od podstaw wersję v2 w TypeScript (Node.js, LanceDB, RBAC)."
           },
-          "stack": [
-            "Python",
-            "Node.js",
-            "RAGFlow",
-            "Open WebUI",
-            "Linux",
-            "Elastic Agent",
-            "LanceDB",
-            "RBAC"
-          ],
-          "cvStack": [
-            "Python",
-            "Node.js",
-            "RBAC"
-          ]
+          "cvText": {
+            "en": "Built two iterations of a technical-PDF RAG assistant: v1 in Python/RAGFlow on Linux with monitoring (Open WebUI, Langfuse, Kibana, Elastic Agent) and a new v2 from scratch in TypeScript (Node.js, LanceDB, RBAC).",
+            "pl": "Dwie wersje asystenta RAG nad technicznymi PDF-ami: v1 w Pythonie/RAGFlow na Linuxie z monitoringiem (Open WebUI, Langfuse, Kibana, Elastic Agent) oraz nowa od podstaw v2 w TypeScript (Node.js, LanceDB, RBAC)."
+          },
+          "stack": ["TypeScript", "Node.js", "Python", "RAGFlow", "LanceDB", "Open WebUI", "Langfuse", "Kibana", "Elastic Agent", "Linux", "RBAC"]
         },
         {
-          "tags": [
-            "pipelines",
-            "llm",
-            "integration",
-            "automation"
-          ],
+          "tags": ["pipelines", "llm", "integration", "automation"],
           "title": {
             "en": "Microsoft Teams meeting pipeline",
             "pl": "Pipeline spotkań Microsoft Teams"
           },
           "text": {
-            "en": "Built a pipeline for one group's meetings in on-premises Outlook. It switches on recording, pulls transcripts and recordings through Microsoft Graph (webhooks and polling), and an LLM writes structured JSON reports.",
-            "pl": "Zbudowałem pipeline spotkań jednej grupy w lokalnym (on-premises) Outlooku. Włącza nagrywanie, pobiera transkrypcje i nagrania przez Microsoft Graph (webhooki i polling), a LLM składa z nich raporty JSON."
+            "en": "Automated meeting capture in on-premises Exchange/Outlook via Microsoft Graph (webhooks and polling), converting recordings and transcripts into structured JSON reports with RBAC.",
+            "pl": "Zautomatyzowałem obsługę spotkań w lokalnym Exchange/Outlook przez Microsoft Graph (webhooki i polling), tworząc ustrukturyzowane raporty JSON z nagrań i transkrypcji z kontrolą dostępu RBAC."
           },
-          "stack": [
-            "Microsoft Graph",
-            "Outlook on-prem",
-            "TypeScript",
-            "Node.js",
-            "LLM",
-            "Microsoft Exchange",
-            "OpenAI API",
-            "RBAC"
-          ],
-          "cvStack": [
-            "TypeScript",
-            "OpenAI API",
-            "RBAC"
-          ]
+          "cvText": {
+            "en": "Automated on-premises Outlook/Teams recording and transcript ingestion via Microsoft Graph (webhooks + polling) into structured JSON reports (TypeScript, OpenAI API, RBAC).",
+            "pl": "Zautomatyzowałem pobieranie nagrań i transkrypcji z lokalnego Outlooka/Teams przez Microsoft Graph (webhooki i polling) do raportów JSON (TypeScript, OpenAI API, RBAC)."
+          },
+          "stack": ["TypeScript", "Node.js", "Microsoft Graph", "Exchange on-prem", "OpenAI API", "RBAC"]
         },
         {
-          "tags": [
-            "fullstack",
-            "llm",
-            "product"
-          ],
+          "tags": ["fullstack", "llm", "product"],
           "title": {
             "en": "AI translation portal",
             "pl": "Portal tłumaczeń z AI"
           },
           "text": {
-            "pl": "Zbudowałem import danych, w którym Gemini uzupełnia brakujące tłumaczenia albo je proponuje, zgodnie z firmowym glosariuszem.",
-            "en": "Built the data import where Gemini fills missing translations or suggests them, and keeps the wording in line with the company glossary."
+            "en": "Built a glossary-checked data import where Gemini fills or proposes missing translations while enforcing company terminology.",
+            "pl": "Zbudowałem import danych, w którym Gemini uzupełnia lub proponuje brakujące tłumaczenia przy zachowaniu firmowego glosariusza."
           },
-          "stack": [
-            "TypeScript",
-            "Node.js",
-            "Python",
-            "Gemini API",
-            "RBAC"
-          ],
-          "cvStack": [
-            "TypeScript",
-            "Python",
-            "RBAC"
-          ]
+          "cvText": {
+            "en": "Built a glossary-enforced translation import where Gemini fills or suggests missing entries (TypeScript, Node.js, Python, Gemini API, RBAC).",
+            "pl": "Zbudowałem import tłumaczeń z kontrolą firmowego glosariusza wspierany przez Gemini (TypeScript, Node.js, Python, Gemini API, RBAC)."
+          },
+          "stack": ["TypeScript", "Node.js", "Python", "Gemini API", "RBAC"]
         },
         {
-          "tags": [
-            "manufacturing",
-            "data",
-            "llm"
-          ],
+          "tags": ["manufacturing", "data", "llm"],
           "title": {
-            "en": "Process-route analytics",
-            "pl": "Analityka marszrut"
+            "en": "Process-route analytics (prototype)",
+            "pl": "Analityka marszrut (prototyp)"
           },
           "text": {
-            "en": "Built a prototype in which engineers chat with historical production traces, try new settings and get suggested routes. A deterministic core computes the numbers; experimental modules add an LLM and autoresearch.",
-            "pl": "Zbudowałem prototyp, w którym technolog rozmawia z historią przebiegów produkcji, sprawdza nowe ustawienia i dostaje propozycje marszrut. Deterministyczny rdzeń liczy statystyki; eksperymentalne moduły dodają LLM i autoresearch."
+            "en": "Built a prototype letting engineers query historical production traces and compare candidate routes; a deterministic Go core computes metrics while optional LLM modules explain findings.",
+            "pl": "Zbudowałem prototyp, w którym technolodzy analizują historię produkcji i porównują marszruty; deterministyczny rdzeń w Go liczy statystyki, a moduły LLM wspierają wnioski."
           },
-          "stack": [
-            "Go",
-            "TypeScript",
-            "Gherkin"
-          ],
-          "cvStack": [
-            "Go",
-            "TypeScript"
-          ]
+          "cvText": {
+            "en": "Prototyped conversational analysis over historical production traces with a deterministic Go calculation core and optional LLM layer (Go, TypeScript, Gherkin).",
+            "pl": "Zbudowałem prototyp analizy historycznych przebiegów produkcji z deterministycznym rdzeniem w Go i warstwą LLM (Go, TypeScript, Gherkin)."
+          },
+          "stack": ["Go", "TypeScript", "Gherkin"],
+          "relatedProject": "cairn"
         },
         {
-          "tags": [
-            "agents",
-            "product",
-            "llm",
-            "knowledge"
-          ],
+          "tags": ["agents", "product", "llm", "knowledge"],
           "title": {
-            "en": "AI interviews for process improvement",
-            "pl": "Wywiady AI o usprawnieniach"
+            "en": "Process-discovery interview agent",
+            "pl": "Agent wywiadów procesowych"
           },
           "text": {
-            "pl": "Zbudowałem wywiady głosowe i tekstowe o codziennej pracy: raport o automatyzacji, wpis do wiki LLM oraz Excel, obrazy i zrzuty ekranu. Gdy wiedzy jest dość, powtarzalne zadania mogą trafić do plików SKILL.md dla agentów. Działa w sandboxie Gemini managed agents.",
-            "en": "Built voice and text interviews about daily work: an automation report, an entry in an LLM wiki, and Excel, image and screenshot input. With enough collected knowledge it can write SKILL.md files for agents. It runs in the Gemini managed-agents sandbox."
+            "en": "Built a voice-and-text interview agent (supporting Excel and screenshot uploads) in Gemini managed agents that turns daily workflows into a knowledge wiki, automation specs and reusable agent instructions.",
+            "pl": "Zbudowałem głosowo-tekstowego agenta wywiadów (z obsługą Excela i zrzutów ekranu) w Gemini managed agents, tworzącego wiki wiedzy, specyfikacje automatyzacji i instrukcje dla agentów."
           },
-          "stack": [
-            "Gemini managed agents",
-            "TypeScript",
-            "LLM wiki",
-            "SKILL.md"
-          ],
-          "cvStack": [
-            "TypeScript"
-          ]
+          "cvText": {
+            "en": "Built a voice/text workflow-interview agent (Excel & screenshot input) in Gemini managed agents producing wiki entries and automation specs (TypeScript).",
+            "pl": "Zbudowałem głosowo-tekstowego agenta wywiadów (Excel i zrzuty ekranu) w Gemini managed agents generującego wiki i specyfikacje automatyzacji (TypeScript)."
+          },
+          "stack": ["TypeScript", "Gemini managed agents", "LLM wiki"],
+          "relatedProject": "takt"
         }
       ]
     },
@@ -285,20 +232,17 @@
       "startDate": "2023-08",
       "endDate": "2025-01",
       "cv": "compact",
+      "stack": ["TypeScript", "React", "Node.js", "LLMs", "RAG", "Predictive ML", "ethers.js"],
       "highlights": [
         {
-          "tags": [
-            "ml",
-            "prototyping",
-            "frontend"
-          ],
+          "tags": ["ml", "prototyping", "frontend"],
           "text": {
-            "en": "Prototyped AI tools (predictive models, chat over documents) to test product ideas, and shipped a staking app UI for web and mobile (TypeScript, React, ethers). Took 2nd place at the LearnWeb3 AI Hackathon.",
-            "pl": "Prototypowałem narzędzia AI (modele predykcyjne, czat nad dokumentami) do testowania pomysłów i dostarczyłem interfejs aplikacji stakingowej na web i mobile (TypeScript, React, ethers). 2. miejsce w LearnWeb3 AI Hackathon."
+            "en": "Built AI prototypes (predictive models, document chat) to validate product ideas and shipped a web/mobile staking UI in TypeScript, React and ethers.js. 2nd place, LearnWeb3 AI Hackathon.",
+            "pl": "Budowałem prototypy AI (modele predykcyjne, czat nad dokumentami) oraz wdrożyłem interfejs aplikacji stakingowej web/mobile (TypeScript, React, ethers.js). 2. miejsce w LearnWeb3 AI Hackathon."
           },
           "cvText": {
-            "en": "Prototyped predictive models and document chat; shipped a web/mobile staking UI in TypeScript, React and ethers. 2nd place, LearnWeb3 AI Hackathon.",
-            "pl": "Prototypowałem modele predykcyjne i czat nad dokumentami; dostarczyłem interfejs stakingowy web/mobile (TypeScript, React, ethers). 2. miejsce, LearnWeb3 AI Hackathon."
+            "en": "Built AI prototypes (predictive models, document chat) and shipped a web/mobile staking UI (TypeScript, React, ethers.js). 2nd place, LearnWeb3 AI Hackathon.",
+            "pl": "Budowałem prototypy AI (modele predykcyjne, czat nad dokumentami) i interfejs stakingowy web/mobile (TypeScript, React, ethers.js). 2. miejsce, LearnWeb3 AI Hackathon."
           }
         }
       ]
@@ -306,24 +250,24 @@
     {
       "id": "playdate",
       "company": "Playdate App Limited",
-      "position": "Full-Stack Engineer",
+      "position": {
+        "en": "Full-Stack Engineer (Contract)",
+        "pl": "Full-Stack Engineer (kontrakt)"
+      },
       "startDate": "2023-06",
       "endDate": "2023-08",
       "cv": "compact",
+      "stack": ["React Native", "Django", "Python", "AWS Elastic Beanstalk", "CI/CD", "iOS", "Android"],
       "highlights": [
         {
-          "tags": [
-            "mobile",
-            "fullstack",
-            "devops"
-          ],
+          "tags": ["mobile", "fullstack", "devops"],
           "text": {
-            "en": "Built release version control so users on outdated iOS and Android builds could be migrated, fixed a critical Android onboarding bug and owned CI/CD on AWS Elastic Beanstalk (React Native, Django).",
-            "pl": "Zbudowałem wersjonowanie wydań, dzięki któremu użytkowników starych wersji iOS i Android dało się zmigrować, naprawiłem krytyczny błąd onboardingu na Androidzie i odpowiadałem za CI/CD na AWS Elastic Beanstalk (React Native, Django)."
+            "en": "Implemented mobile release version control to migrate users off outdated iOS/Android builds, fixed a critical Android onboarding bug and managed CI/CD on AWS Elastic Beanstalk (React Native, Django).",
+            "pl": "Wdrożyłem wersjonowanie wydań mobilnych do migracji starszych klientów iOS/Android, naprawiłem krytyczny błąd onboardingu na Androidzie i prowadziłem CI/CD na AWS Elastic Beanstalk (React Native, Django)."
           },
           "cvText": {
-            "en": "Built mobile release versioning, fixed Android onboarding and owned CI/CD on AWS Elastic Beanstalk (React Native, Django).",
-            "pl": "Zbudowałem wersjonowanie aplikacji mobilnej, naprawiłem onboarding Androida i odpowiadałem za CI/CD na AWS Elastic Beanstalk (React Native, Django)."
+            "en": "Built iOS/Android release versioning, fixed an Android onboarding bug and managed AWS Elastic Beanstalk CI/CD (React Native, Django).",
+            "pl": "Wdrożyłem wersjonowanie wydań iOS/Android, naprawiłem onboarding Androida i zarządzałem CI/CD na AWS Elastic Beanstalk (React Native, Django)."
           }
         }
       ]
@@ -335,16 +279,13 @@
       "startDate": "2022-12",
       "endDate": "2023-06",
       "cv": "compact",
+      "stack": ["Node.js", "PostgreSQL", "Solidity", "Frontend", "Web3"],
       "highlights": [
         {
-          "tags": [
-            "frontend",
-            "backend",
-            "web3"
-          ],
+          "tags": ["frontend", "backend", "web3"],
           "text": {
-            "en": "Delivered the front-end MVP of an NFT perpetual trading platform and a real-time Node.js + PostgreSQL watcher for on-chain transactions. Also reviewed the Solidity contracts.",
-            "pl": "Dostarczyłem MVP frontendu platformy do handlu kontraktami perpetual na NFT oraz watcher transakcji on-chain w czasie rzeczywistym (Node.js + PostgreSQL). Analizowałem też kontrakty Solidity."
+            "en": "Delivered the frontend MVP of an NFT perpetual trading platform, built a real-time Node.js + PostgreSQL on-chain transaction watcher and reviewed Solidity contracts.",
+            "pl": "Dostarczyłem MVP frontendu platformy kontraktów perpetual na NFT, zbudowałem watcher transakcji on-chain w czasie rzeczywistym (Node.js + PostgreSQL) i przeglądałem kontrakty Solidity."
           }
         }
       ]
@@ -356,16 +297,13 @@
       "startDate": "2020-12",
       "endDate": "2022-12",
       "cv": "compact",
+      "stack": ["TypeScript", "React", "React Query", "Material-UI", "Storybook", "Cypress", "E2E testing", "Fintech"],
       "highlights": [
         {
-          "tags": [
-            "frontend",
-            "fintech",
-            "testing"
-          ],
+          "tags": ["frontend", "fintech", "testing"],
           "text": {
-            "en": "Built balance, contacts and sanction-screening features for a regulated financial application (React, TypeScript, React Query), a Material-UI component library in Storybook and the Cypress E2E suite.",
-            "pl": "Budowałem funkcje sald, kontaktów i screeningu sankcyjnego w regulowanej aplikacji finansowej (React, TypeScript, React Query), bibliotekę komponentów Material-UI w Storybooku i testy E2E w Cypress."
+            "en": "Built balance, contacts and sanction-screening workflows for a regulated financial application (React, TypeScript, React Query), a Material-UI component library in Storybook and the Cypress E2E suite.",
+            "pl": "Budowałem moduły sald, kontaktów i screeningu sankcyjnego w regulowanej aplikacji finansowej (React, TypeScript, React Query), bibliotekę Material-UI w Storybooku oraz testy E2E w Cypress."
           }
         }
       ]
@@ -373,22 +311,17 @@
     {
       "id": "nervos",
       "company": "Nervos Network",
-      "position": {
-        "en": "Web Developer (part-time, in parallel)",
-        "pl": "Web Developer (równolegle, część etatu)"
-      },
+      "position": "Web Developer",
       "startDate": "2021-12",
       "endDate": "2022-05",
       "cv": "compact",
+      "stack": ["Frontend UI", "Web3", "DAO", "Cross-chain bridge"],
       "highlights": [
         {
-          "tags": [
-            "frontend",
-            "web3"
-          ],
+          "tags": ["frontend", "web3"],
           "text": {
-            "en": "Contributed to a DAO voting app and built a bridge UI for onboarding to the network.",
-            "pl": "Rozwijałem aplikację do głosowań DAO i zbudowałem interfejs mostu (bridge) ułatwiający wejście do sieci."
+            "en": "Contributed to a DAO voting app and built a cross-chain bridge onboarding UI.",
+            "pl": "Rozwijałem aplikację do głosowań DAO i zbudowałem interfejs mostu (bridge) dla nowych użytkowników sieci."
           }
         }
       ]
@@ -404,17 +337,10 @@
       "group": "cad",
       "highlights": [
         {
-          "tags": [
-            "cad",
-            "manufacturing"
-          ],
+          "tags": ["cad", "manufacturing"],
           "text": {
-            "en": "Designed front and rear lamp components in CATIA V5: concept, fixing, feasibility, simulation and test results, tooling requests, BOM and GD&T drawings. Worked with the Czech R&D team.",
-            "pl": "Projektowałem elementy lamp przednich i tylnych w CATIA V5: koncepcja, mocowania, wykonalność, wyniki symulacji i testów, zapytania narzędziowe, BOM i rysunki z GD&T. Współpraca z działem R&D w Czechach."
-          },
-          "cvText": {
-            "en": "Designed automotive lamp components in CATIA V5, from concept and feasibility to tooling, BOM and GD&T drawings, with Czech R&D.",
-            "pl": "Projektowałem elementy lamp w CATIA V5: od koncepcji i wykonalności po narzędzia, BOM i rysunki GD&T, we współpracy z czeskim R&D."
+            "en": "Designed front and rear lamp components in CATIA V5 from concept and feasibility to tooling requests, BOM and GD&T drawings with Czech R&D.",
+            "pl": "Projektowałem elementy lamp w CATIA V5: od koncepcji i wykonalności po zapytania narzędziowe, BOM i rysunki GD&T we współpracy z czeskim R&D."
           }
         }
       ]
@@ -430,12 +356,10 @@
       "group": "cad",
       "highlights": [
         {
-          "tags": [
-            "cad"
-          ],
+          "tags": ["cad"],
           "text": {
-            "en": "Designed interior parts (instrument panel, door trim) for Audi and ported parts from CATIA V5 to NX 11.",
-            "pl": "Projektowałem elementy wnętrza (deska rozdzielcza, boczki drzwi) dla Audi; przenosiłem części z CATIA V5 do NX 11."
+            "en": "Designed interior trim components for Audi and migrated parts from CATIA V5 to Siemens NX 11.",
+            "pl": "Projektowałem elementy wnętrza dla Audi i migrowałem modele z CATIA V5 do Siemens NX 11."
           }
         }
       ]
@@ -450,13 +374,10 @@
       "group": "cad",
       "highlights": [
         {
-          "tags": [
-            "manufacturing",
-            "quality"
-          ],
+          "tags": ["manufacturing", "quality"],
           "text": {
-            "en": "Prepared technical inquiries for the VW Group, worked in the D-FMEA team and trained staff on plastics processes.",
-            "pl": "Przygotowywałem zapytania techniczne dla Grupy VW, pracowałem w zespole D-FMEA i szkoliłem pracowników z przetwórstwa tworzyw."
+            "en": "Prepared technical inquiries for VW Group, contributed to D-FMEA and trained staff on plastics processing.",
+            "pl": "Przygotowywałem zapytania techniczne dla Grupy VW, pracowałem w zespole D-FMEA i szkoliłem z przetwórstwa tworzyw."
           }
         }
       ]
@@ -466,266 +387,466 @@
     {
       "id": "wymiar",
       "tier": "featured",
+      "layout": "primary",
       "visibility": "private",
       "name": {
-        "en": "Wymiar: verified ISO drawing packs from STEP",
-        "pl": "Wymiar: weryfikowane rysunki ISO ze STEP"
+        "en": "Wymiar: verified ISO drawings, FAI & CNC quoting",
+        "pl": "Wymiar: weryfikowane rysunki ISO, FAI i wycena CNC"
       },
       "summary": {
-        "en": "Turns a STEP assembly into an ISO drawing pack (part drawings, assembly sheet, parts list, report of what the model does not state) in which every printed number is measured twice from different data in the file. A drawing that fails the check is refused, not released. A model may suggest layout changes, but it can never put a number on a sheet.",
-        "pl": "Zamienia złożenie STEP w pakiet rysunków ISO (rysunki części, arkusz złożenia, lista części, raport tego, czego model nie określa), w którym każda wydrukowana liczba jest zmierzona dwukrotnie z różnych danych w pliku. Rysunek, który nie przejdzie kontroli, jest odrzucany, a nie wydawany. Model AI może proponować zmiany układu, ale nigdy nie wstawi liczby na arkusz."
+        "en": "Turns a STEP model into an ISO drawing pack, AS9102 inspection sheet and deterministic CNC quote. Every printed dimension is measured twice from independent geometry data; mismatches block release.",
+        "pl": "Zamienia model STEP w pakiet rysunków ISO, arkusz kontroli AS9102 i deterministyczną wycenę CNC. Każdy wymiar jest mierzony dwukrotnie z różnych danych w pliku; rozbieżność blokuje wydanie."
       },
       "cvSummary": {
-        "en": "STEP → ISO drawing pack where every printed number is measured twice and checked against the model; failing drawings are refused. AI agents connect over MCP but never set numbers or sign off. Python, OpenCASCADE, Rust/WASM; 32 CADGenBench parts, 17 NIST files.",
-        "pl": "STEP → pakiet rysunków ISO, w którym każda liczba jest mierzona dwukrotnie i sprawdzana z modelem; rysunki niezgodne są odrzucane. Agenci AI łączą się przez MCP, ale nigdy nie ustalają liczb ani nie zatwierdzają. Python, OpenCASCADE, Rust/WASM; sprawdzone na 32 częściach CADGenBench i 17 plikach NIST PMI."
+        "en": "STEP-to-ISO drawing, AS9102 FAI and CNC quoting workbench. Dual geometry checks block unverified sheets; AI agents connect over MCP for layout only, never setting dimensions.",
+        "pl": "Workbench STEP → rysunki ISO, kontrola AS9102 i wycena CNC. Podwójna weryfikacja geometrii blokuje niezgodne rysunki; agenci AI przez MCP proponują tylko układ, nigdy liczby."
       },
+      "cvUrl": "https://adagora.github.io/#project-wymiar",
       "bullets": [
-        "Every printed number is measured twice from different data; if the two readings disagree beyond the limit, the drawing is not released.",
-        "Nothing is invented: no default material, tolerance or finish. Every face and PMI item is accounted for in the report.",
-        "Same input gives the same bytes. Decisions are logged and signed into the STEP file (AP242).",
-        "Exposes the engine to AI agents over MCP; sign-off stays human-only.",
-        "Deployed on a single EU server behind Caddy, with token-gated access, upload limits and capped AI spend. Code shown on request."
+        "Dual-source dimension check: every number is verified independently against the STEP B-Rep; failing sheets cannot be released.",
+        "Zero silent defaults: missing material, tolerance or finish is flagged in an explicit report alongside all PMI items.",
+        "Deterministic byte-for-byte output with audit decisions signed back into STEP AP242.",
+        "Exposes engine tools to AI agents over MCP while keeping sign-off strictly human-only."
       ],
-      "stack": [
-        "Python",
-        "OpenCASCADE",
-        "Rust",
-        "WebAssembly",
-        "Docker",
-        "Gemini"
-      ],
-      "tags": [
-        "cad",
-        "evals",
-        "llm",
-        "python",
-        "rust"
+      "stack": ["Python", "OpenCASCADE", "Rust", "WebAssembly", "MCP", "Gemini"],
+      "cvStack": ["Python", "OpenCASCADE", "Rust/WASM", "MCP"],
+      "tags": ["cad", "evals", "llm", "python", "rust", "mcp"],
+      "previews": [
+        {
+          "label": "ISO Drawing (14/14)",
+          "kind": "image",
+          "src": "assets/previews/wymiar-drawing.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Wymiar workbench showing Bracket Rev A A3 ISO drawing with 14/14 verified dimensions and 0 blockers"
+        },
+        {
+          "label": "CNC Quote",
+          "kind": "image",
+          "src": "assets/previews/wymiar-quote.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Wymiar deterministic CNC quote showing 319.67 PLN per part, machine park routing, setups and manufacturing risks"
+        },
+        {
+          "label": "Verification Gate",
+          "kind": "interactive",
+          "widget": "wymiar-gate",
+          "alt": "Architecture diagram of Wymiar dual-read geometric verification gate and MCP boundary"
+        }
       ],
       "links": [
         {
           "label": {
-            "en": "Live demo (limited access)",
-            "pl": "Demo na żywo (ograniczony dostęp)"
+            "en": "Open live workbench",
+            "pl": "Otwórz workbench na żywo"
           },
           "url": "https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z"
         }
       ],
-      "cv": true,
-      "cvStack": [
-        "Python",
-        "OpenCASCADE",
-        "Rust"
-      ]
+      "cv": true
     },
     {
-      "id": "pdf-insight",
+      "id": "auditline",
       "tier": "featured",
+      "layout": "primary",
       "visibility": "public",
+      "ecosystem": "agent-stack",
       "name": {
-        "en": "PDF-Insight: validated document extraction",
-        "pl": "PDF-Insight: ekstrakcja dokumentów z walidacją"
+        "en": "Auditline (ai-audit): LLM security & audit proxy",
+        "pl": "Auditline (ai-audit): proxy bezpieczeństwa i audytu LLM"
       },
       "summary": {
-        "en": "Inspects PDFs locally, redacts sensitive text and extracts summaries, parties, amounts and dates as validated JSON. Shared Zod schemas connect the React frontend, Cloudflare Worker and Gemini responses.",
-        "pl": "Sprawdza PDF lokalnie, maskuje wrażliwe dane i wyodrębnia podsumowania, strony umowy, kwoty i daty do JSON z walidacją. Wspólne schematy Zod łączą frontend React, Cloudflare Worker i odpowiedzi Gemini."
+        "en": "Zero-dependency local proxy for OpenAI and Anthropic APIs. Scans text, images and PDFs for secrets and PII, redacts or blocks (HTTP 409) in ~0.6 ms p50, and writes a tamper-evident hash-chained log.",
+        "pl": "Lokalne proxy bez zależności dla API OpenAI i Anthropic. Skanuje tekst, obrazy i PDF-y pod kątem sekretów i PII, maskuje lub blokuje (HTTP 409) w ~0,6 ms p50 i zapisuje dziennik z łańcuchem hashy."
       },
       "cvSummary": {
-        "en": "298 unit, contract and property tests for a PDF-to-JSON tool: local inspection, text redaction, and source checks for amounts and dates. On 6 Oct 2026, 19 of 20 public uploads finished within 30 seconds (p95 29.1 s).",
-        "pl": "298 testów jednostkowych, kontraktowych i własności dla narzędzia PDF → JSON: lokalna inspekcja, maskowanie tekstu oraz kontrola źródeł kwot i dat. 6 października 2026 ukończono 19 z 20 publicznych wysyłek w 30 sekund (p95 29,1 s)."
+        "en": "Zero-dependency OpenAI/Anthropic proxy (~0.6 ms p50, 1.1 ms p95): text/image/PDF redaction, fail-closed hash-chained audit log, virtual keys, Bend & TLA+ specs.",
+        "pl": "Proxy bez zależności dla OpenAI/Anthropic (~0,6 ms p50, 1,1 ms p95): maskowanie PII w tekście, obrazach i PDF, log audytowy fail-closed z łańcuchem hashy, Bend i TLA+."
       },
       "metrics": [
         {
-          "value": "298",
-          "label": "unit, contract and property tests documented in the repository"
+          "value": "0.6 ms",
+          "label": "p50 loopback proxy overhead (1.1 ms p95)"
         },
         {
-          "value": "29.1 s",
-          "label": "p95 across 20 public uploads in the 6 October 2026 benchmark"
+          "value": "0 deps",
+          "label": "Node.js stdlib only; verified with Bend & TLA+"
         }
       ],
       "bullets": [
-        "Original PDF bytes remain local; only redacted text reaches the API.",
-        "Checks amounts and dates against source text and flags values it cannot verify. These checks do not establish the accuracy of every summary sentence.",
-        "Benchmark: 19 of 20 public uploads completed within 30 seconds; maximum 41.0 seconds. Long-term reliability remains under observation."
+        "Three enforcement modes (redact, no-go HTTP 409, advisory) across prompts, tool outputs, images (visual black-out) and PDFs.",
+        "Fail-closed logging: torn logs, full disks or unreadable attachments stop calls before upstream dispatch.",
+        "Hash-chained JSONL audit log with external anchor digests, virtual client keys (aia-) and optional reversible PII vault.",
+        "Policy invariants checked with Bend proofs and TLA+ specs (AuditChain.tla, RequestLifecycle.tla)."
       ],
-      "stack": [
-        "TypeScript",
-        "React",
-        "Cloudflare Workers",
-        "Gemini",
-        "Zod",
-        "Playwright"
-      ],
-      "tags": [
-        "llm",
-        "typescript",
-        "evals",
-        "fullstack",
-        "documents"
+      "stack": ["TypeScript", "Node.js", "OpenAI / Anthropic", "Bend", "TLA+"],
+      "cvStack": ["TypeScript", "Node.js", "Bend", "TLA+"],
+      "tags": ["llm", "typescript", "security", "agents", "tooling"],
+      "previews": [
+        {
+          "label": "Interactive Policy Sim",
+          "kind": "interactive",
+          "widget": "auditline-sim",
+          "alt": "Interactive simulator of Auditline redact, no-go and advisory modes with hash-chained audit log"
+        },
+        {
+          "label": "Proxy Dashboard",
+          "kind": "image",
+          "src": "assets/previews/auditline-dashboard.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Auditline proxy dashboard showing request rates, p50/p95 latency, intact hash chain, scan findings and tool-call gate"
+        }
       ],
       "links": [
         {
-          "label": "Code and validation",
-          "url": "https://github.com/adagora/PDF-Insight"
-        },
-        {
-          "label": "Live demo",
-          "url": "https://adagora.github.io/PDF-Insight/"
-        },
-        {
-          "label": "Performance evidence",
-          "url": "https://github.com/adagora/PDF-Insight/blob/master/docs/performance/2026-10-06/README.md"
+          "label": { "en": "Code & benchmarks", "pl": "Kod i benchmarki" },
+          "url": "https://github.com/adagora/auditline"
         }
       ],
-      "cv": true,
-      "cvStack": [
-        "TypeScript",
-        "React",
-        "Gemini"
-      ]
+      "cv": true
+    },
+    {
+      "id": "intentgauge",
+      "tier": "featured",
+      "layout": "primary",
+      "visibility": "public",
+      "ecosystem": "agent-stack",
+      "name": {
+        "en": "IntentGauge: agent evals & regression evidence",
+        "pl": "IntentGauge: ewaluacje regresyjne agentów AI"
+      },
+      "summary": {
+        "en": "Zero-dependency evaluation harness for AI agents: versioned case libraries, CI pass/fail gates, baseline regression diffs, 95% Wilson bounds and multi-reviewer human calibration (Cohen's κ).",
+        "pl": "Narzędzie ewaluacji agentów AI bez zależności: wersjonowane zestawy przypadków, bramki CI, diff regresji wobec baseline'u, przedziały Wilsona 95% i kalibracja ocen ludzkich (kappa Cohena)."
+      },
+      "cvSummary": {
+        "en": "Zero-dependency agent eval harness: versioned suites, regression diffs, CI pass/fail gates, Wilson bounds and multi-reviewer human calibration (Cohen's κ) with HTML reports.",
+        "pl": "Harness ewaluacji agentów bez zależności: wersjonowane przypadki, diff regresji, bramki CI, przedziały Wilsona i kalibracja ocen ludzkich (kappa Cohena) z raportami HTML."
+      },
+      "bullets": [
+        "Withholds expected answers from the target system and writes structured report.json plus searchable report.html.",
+        "Compares any run against a saved baseline to surface newly failing and recovered trials.",
+        "Supports two-reviewer packets, Cohen's κ agreement, third-reviewer adjudication and judge calibration imports."
+      ],
+      "stack": ["TypeScript", "Node.js", "Evals", "CI gates"],
+      "cvStack": ["TypeScript", "Evals", "CI"],
+      "tags": ["evals", "agents", "typescript", "testing"],
+      "previews": [
+        {
+          "label": "Live Run (62/63)",
+          "kind": "image",
+          "src": "assets/previews/intentgauge-run.webp",
+          "anim": "assets/previews/intentgauge-run-anim.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "IntentGauge blocked evaluation screen showing 62 of 63 passing trials and baseline comparison"
+        },
+        {
+          "label": "Evidence Report",
+          "kind": "image",
+          "src": "assets/previews/intentgauge-evidence.webp",
+          "anim": "assets/previews/intentgauge-evidence-anim.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "IntentGauge evidence report with 98.4% pass rate, p95 latency, Wilson lower bound and intent coverage table"
+        },
+        {
+          "label": "Human Review",
+          "kind": "image",
+          "src": "assets/previews/intentgauge-review.webp",
+          "anim": "assets/previews/intentgauge-review-anim.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "IntentGauge human reviewer adjudication and calibration label import interface"
+        }
+      ],
+      "links": [
+        {
+          "label": { "en": "Code", "pl": "Kod" },
+          "url": "https://github.com/adagora/IntentGauge"
+        }
+      ],
+      "cv": true
     },
     {
       "id": "cairn",
       "tier": "featured",
+      "layout": "primary",
       "visibility": "private",
       "name": {
-        "en": "Cairn: process-route analysis",
-        "pl": "Cairn: analiza marszrut"
+        "en": "Cairn: deterministic process-route analytics",
+        "pl": "Cairn: deterministyczna analityka marszrut"
       },
       "summary": {
-        "en": "Finds where work waits, where it loops, and which route did better on a comparable set of jobs. Every number says how many jobs it comes from and opens the records behind it. The code is private; the live demo runs on public datasets, and its free hosting can take a minute to wake up.",
-        "pl": "Pokazuje, gdzie praca czeka, gdzie krąży w pętli i która marszruta wypadła lepiej przy porównywalnych zleceniach. Każda liczba podaje, z ilu zleceń pochodzi, i otwiera rekordy źródłowe. Kod jest prywatny; demo działa na publicznych zbiorach danych, a darmowy hosting potrzebuje do minuty na start."
+        "en": "Go analytics engine that pinpoints where jobs wait, loop or incur extra cost. Every claim carries its sample size and drill-down records; an agent-safe JSON CLI prevents invented numbers.",
+        "pl": "Silnik analityczny w Go wskazujący, gdzie zlecenia czekają, krążą w pętli lub generują nadmiarowy koszt. Każda liczba podaje wielkość próby i otwiera rekordy źródłowe; CLI JSON chroni przed halucynacjami."
       },
       "cvSummary": {
-        "en": "Finds where work waits, where it loops, and which route did better on a comparable set of jobs. Every number says how many jobs it comes from. Go engine; live demo on public data, factory data stays private.",
-        "pl": "Pokazuje, gdzie praca czeka, gdzie krąży w pętli i która marszruta wypadła lepiej przy porównywalnych zleceniach. Każda liczba podaje, z ilu zleceń pochodzi. Silnik w Go; demo na danych publicznych, dane z fabryki zostają prywatne."
+        "en": "Go process-route engine tracking waits, loops and extra cost with sample-size provenance and drill-down records, plus an agent-safe JSON CLI and VDA 5050 fleet testbed.",
+        "pl": "Silnik w Go analizujący czasy oczekiwania, pętle i koszty marszrut z wielkością próby i rekordami źródłowymi oraz bezpiecznym dla agentów CLI JSON i testbedem VDA 5050."
       },
       "bullets": [
-        "Each claim carries its sample size, basis and whether it may be quoted, and a marked finding can be re-proved on new data.",
-        "The CLI prints one JSON envelope per call, with ready-to-quote sentences, caveats and refused questions, so an AI agent can use it without inventing numbers.",
-        "The demo opens on online retail orders (UCI, CC BY 4.0); the factory data the tool was built for stays private. Includes a robot-fleet dispatch testbed (VDA 5050)."
+        "Every metric reports sample size, comparison basis and quotability; marked findings can be re-verified on fresh data.",
+        "CLI emits a single JSON envelope per call with quotable sentences, caveats and refused questions for safe agent use.",
+        "Public demo runs on open UCI/BPI datasets while factory traces stay private; includes a VDA 5050 fleet-dispatch testbed."
       ],
-      "stack": [
-        "Go",
-        "TypeScript",
-        "Gherkin",
-        "Preact",
-        "BPMN",
-        "VDA 5050"
-      ],
-      "tags": [
-        "manufacturing",
-        "data",
-        "agents",
-        "go"
+      "stack": ["Go", "TypeScript", "Preact", "Gherkin", "BPMN", "VDA 5050"],
+      "cvStack": ["Go", "TypeScript", "Preact"],
+      "tags": ["manufacturing", "data", "agents", "go"],
+      "previews": [
+        {
+          "label": "Line Dashboard",
+          "kind": "image",
+          "src": "assets/previews/cairn-status.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "Cairn dark-mode dashboard highlighting top extra-cost bottleneck across 46,518 decisions"
+        },
+        {
+          "label": "Agent-Safe CLI",
+          "kind": "interactive",
+          "widget": "cairn-cli",
+          "alt": "Sample Cairn deterministic JSON envelope with sample size, caveats and refused questions"
+        }
       ],
       "links": [
         {
-          "label": "Live demo",
+          "label": { "en": "Live demo", "pl": "Demo na żywo" },
           "url": "https://manufacturing-tool.onrender.com/"
         }
       ],
-      "cv": true,
-      "cvStack": [
-        "Go",
-        "TypeScript"
-      ]
+      "cv": true
+    },
+    {
+      "id": "deskhand",
+      "tier": "featured",
+      "layout": "secondary",
+      "visibility": "public",
+      "ecosystem": "agent-stack",
+      "name": {
+        "en": "Deskhand: deterministic helpdesk agent",
+        "pl": "Deskhand: deterministyczny agent helpdesku"
+      },
+      "summary": {
+        "en": "Helpdesk agent where refund math executes in verified Python + TLA+ code, never the model. Durable human approvals, replayable logs and a reviewer cockpit; routes via Auditline and evaluates in IntentGauge.",
+        "pl": "Agent helpdesku, w którym wyliczenia zwrotów wykonuje weryfikowany kod Python + TLA+, nie LLM. Trwałe zatwierdzenia, odtwarzanie decyzji i kokpit recenzenta; zintegrowany z Auditline i IntentGauge."
+      },
+      "cvSummary": {
+        "en": "Helpdesk agent with deterministic Python + TLA+ refund math, durable human-approval workflow and replayable reviewer cockpit; integrated with Auditline and IntentGauge.",
+        "pl": "Agent helpdesku z deterministyczną logiką zwrotów (Python + TLA+), zatwierdzaniem przez człowieka i kokpitem recenzenta; spięty z Auditline i IntentGauge."
+      },
+      "stack": ["Python", "TLA+", "Temporal", "Agents"],
+      "cvStack": ["Python", "TLA+", "Agents"],
+      "tags": ["agents", "python", "evals", "security"],
+      "previews": [
+        {
+          "label": "Reviewer Cockpit",
+          "kind": "image",
+          "src": "assets/previews/deskhand-cockpit.webp",
+          "anim": "assets/previews/deskhand-cockpit-anim.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "Deskhand reviewer cockpit approving a 340.00 EUR refund with quote digest and case timeline"
+        }
+      ],
+      "links": [
+        {
+          "label": { "en": "Code", "pl": "Kod" },
+          "url": "https://github.com/adagora/deskhand"
+        }
+      ],
+      "cv": false
+    },
+    {
+      "id": "pdf-insight",
+      "tier": "featured",
+      "layout": "secondary",
+      "visibility": "public",
+      "name": {
+        "en": "PDF-Insight: local-redaction PDF extraction",
+        "pl": "PDF-Insight: ekstrakcja PDF z lokalnym maskowaniem"
+      },
+      "summary": {
+        "en": "Runs browser-side PDF inspection, OCR and fail-closed secret redaction before Gemini extracts Zod-validated JSON with source-checked amounts, dates and prompt-injection alerts (298 tests).",
+        "pl": "Przeprowadza lokalną inspekcję PDF, OCR i maskowanie sekretów (fail-closed) w przeglądarce przed ekstrakcją JSON przez Gemini ze wspólnymi schematami Zod, kontrolą źródeł i wykrywaniem prompt injection (298 testów)."
+      },
+      "cvSummary": {
+        "en": "Local-first PDF extraction: browser OCR, fail-closed PII redaction, prompt-injection defense and shared Zod validation across React, Cloudflare Workers and Gemini (298 tests).",
+        "pl": "Ekstrakcja PDF local-first: OCR w przeglądarce, maskowanie PII (fail-closed), wykrywanie prompt injection i wspólne schematy Zod (React, Cloudflare Workers, Gemini; 298 testów)."
+      },
+      "metrics": [
+        {
+          "value": "298",
+          "label": "unit, contract & property tests"
+        },
+        {
+          "value": "25 ADRs",
+          "label": "documented architecture decisions"
+        }
+      ],
+      "bullets": [
+        "Original PDF bytes and metadata never leave the browser; incomplete inspection blocks the request fail-closed.",
+        "Detects embedded prompt injections in untrusted PDFs and surfaces a warning in the results view.",
+        "Every extracted amount and date is checked against source text; shared Zod schemas drive frontend, Worker and OpenAPI docs."
+      ],
+      "stack": ["TypeScript", "React", "Cloudflare Workers", "Gemini", "Zod", "Playwright"],
+      "cvStack": ["TypeScript", "React", "Cloudflare Workers", "Zod"],
+      "tags": ["llm", "typescript", "evals", "fullstack", "documents"],
+      "previews": [
+        {
+          "label": "Contract & Injection Alert",
+          "kind": "image",
+          "src": "assets/previews/pdf-insight-result.webp",
+          "width": 1200,
+          "height": 791,
+          "alt": "PDF-Insight dark-mode contract extraction displaying summary and detected prompt-injection warning banner (Polish demo UI)"
+        }
+      ],
+      "links": [
+        {
+          "label": { "en": "Code", "pl": "Kod" },
+          "url": "https://github.com/adagora/PDF-Insight"
+        },
+        {
+          "label": { "en": "Live demo (PL)", "pl": "Demo na żywo" },
+          "url": "https://adagora.github.io/PDF-Insight/"
+        }
+      ],
+      "cv": false
+    },
+    {
+      "id": "takt",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "Takt: workflow-discovery interview studio",
+        "pl": "Takt: studio wywiadów procesowych"
+      },
+      "summary": {
+        "en": "AI interview studio that talks with employees (text, voice, CSV/XLSX or screenshots) and generates structured process maps, automation specs and time-savings estimates (Polish demo UI).",
+        "pl": "Studio wywiadów AI (tekst, głos, CSV/XLSX i zrzuty ekranu), które przekształca codzienne zadania pracowników w schematy procesów, specyfikacje automatyzacji i szacunki oszczędności czasu."
+      },
+      "stack": ["TypeScript", "AI agents", "Voice & multimodal"],
+      "tags": ["agents", "automation"],
+      "links": [
+        {
+          "label": { "en": "Live demo (PL)", "pl": "Demo na żywo" },
+          "url": "https://takt-view.ai.studio/"
+        }
+      ],
+      "cv": false
+    },
+    {
+      "id": "pdf-wiki",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "PDF wiki",
+        "pl": "PDF wiki"
+      },
+      "summary": {
+        "en": "Local-first knowledge base: drop in a PDF to build a cross-linked Markdown wiki with semantic search and Claude vision figure descriptions.",
+        "pl": "Lokalna baza wiedzy: wrzucasz PDF i dostajesz powiązane wiki w Markdown z wyszukiwaniem semantycznym oraz opisami rycin przez Claude Vision."
+      },
+      "stack": ["TypeScript", "Claude", "qmd"],
+      "tags": ["rag", "knowledge"],
+      "cv": false
+    },
+    {
+      "id": "robot-arm",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "Robot arm control in the browser",
+        "pl": "Sterowanie ramieniem robota z przeglądarki"
+      },
+      "summary": {
+        "en": "Calibration and control of a LeRobot SO-ARM100 from laptop or phone: keyboard/gamepad input, e-stop and single-owner serial-port locking.",
+        "pl": "Kalibracja i sterowanie ramieniem LeRobot SO-ARM100 z laptopa lub telefonu: klawiatura/gamepad, e-stop i wyłączność na port szeregowy."
+      },
+      "stack": ["Python", "LeRobot", "WebSockets"],
+      "tags": ["robotics", "python"],
+      "cv": false
+    },
+    {
+      "id": "har",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "HAR to API brief",
+        "pl": "HAR → opis API"
+      },
+      "summary": {
+        "en": "Turns recorded browser traffic into a structured brief for rebuilding an API client: auth, endpoints, schemas and curl templates.",
+        "pl": "Zamienia nagrany ruch przeglądarki w opis do odtworzenia klienta API: autoryzacja, endpointy, schematy i szablony curl."
+      },
+      "stack": ["Python"],
+      "tags": ["tooling"],
+      "cv": false
+    },
+    {
+      "id": "transport-planner",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "Transport planner",
+        "pl": "Planowanie transportu"
+      },
+      "summary": {
+        "en": "Converts Excel orders into optimized truck loads, delivery routes and 3D loading plans.",
+        "pl": "Zamienia zamówienia z Excela w zoptymalizowane załadunki, trasy i plany załadunku 3D."
+      },
+      "stack": ["Excel", "3D", "Routing"],
+      "tags": ["manufacturing", "logistics"],
+      "cv": false
+    },
+    {
+      "id": "allegro-auto-sell",
+      "tier": "private",
+      "visibility": "private",
+      "name": {
+        "en": "Allegro selling skill",
+        "pl": "Skill do sprzedaży na Allegro"
+      },
+      "summary": {
+        "en": "Agent skill for listing items on Allegro with mandatory human approval before publish.",
+        "pl": "Skill agenta do wystawiania ofert na Allegro z obowiązkowym zatwierdzeniem przez człowieka."
+      },
+      "stack": ["Agent skills"],
+      "tags": ["agents", "automation"],
+      "cv": false
     },
     {
       "id": "visual-rag",
-      "cvSummary": {
-        "en": "Pixel-level retrieval over technical PDF pages, combined with BM25 text search; answers cite source pages.",
-        "pl": "Wyszukiwanie stron technicznych PDF na poziomie pikseli połączone z BM25; odpowiedzi cytują strony źródłowe."
-      },
-      "tier": "featured",
+      "tier": "earlier",
       "visibility": "public",
       "name": {
-        "en": "VisualRAG",
-        "pl": "VisualRAG dla technicznych PDF"
+        "en": "VisualRAG (PixelRAG MVP)",
+        "pl": "VisualRAG (PixelRAG MVP)"
       },
       "summary": {
-        "en": "Searches technical PDFs using page images and BM25 text retrieval, then answers with citations to source pages.",
-        "pl": "Wyszukuje informacje w technicznych PDF-ach na podstawie obrazu stron i tekstu BM25, a odpowiedzi cytują strony źródłowe."
+        "en": "Indexes technical PDF pages as page-image vectors (Gemini Embedding 2 + local NumPy search) and answers via Gemini with source-page citations; earlier experiments benchmarked hybrid BM25 + RRF.",
+        "pl": "Indeksuje strony technicznych PDF-ów jako obrazy (Gemini Embedding 2 + lokalny ranking NumPy) i odpowiada przez Gemini z cytowaniem stron; wcześniejsze eksperymenty porównywały hybrydowy BM25 + RRF."
       },
-      "bullets": [
-        "Hybrid retrieval fuses page-image matches with BM25 text matches using Reciprocal Rank Fusion.",
-        "Seven retrieval modes can be compared in the web UI; answers cite the retrieved source pages."
-      ],
-      "stack": [
-        "Python",
-        "FAISS",
-        "BM25 + RRF",
-        "PixelRAG",
-        "Gemini",
-        "Claude",
-        "api-decisions (experimental)"
-      ],
-      "tags": [
-        "rag",
-        "evals",
-        "vision",
-        "python"
-      ],
-      "credit": "Built on StarTrail’s PixelRAG; I added page-level retrieval, BM25 fusion, citations, evaluation and the web UI.",
+      "cvSummary": {
+        "en": "Page-image retrieval over technical PDFs using Gemini Embedding 2 and local NumPy search, with source-page citations and earlier hybrid BM25 + RRF benchmarks.",
+        "pl": "Wyszukiwanie stron technicznych PDF na podstawie obrazu (Gemini Embedding 2 + NumPy) z cytowaniem źródeł oraz wcześniejszymi benchmarkami hybrydowymi BM25 + RRF."
+      },
+      "stack": ["Python", "Gemini Embedding 2", "NumPy", "PixelRAG"],
+      "cvStack": ["Python", "Gemini", "NumPy"],
+      "tags": ["rag", "evals", "vision", "python"],
       "links": [
         {
-          "label": "Code and benchmark",
+          "label": { "en": "Code & analysis", "pl": "Kod i analiza" },
           "url": "https://github.com/adagora/visualRAG"
         }
       ],
-      "cv": true,
-      "cvStack": [
-        "Python",
-        "FAISS",
-        "Gemini",
-        "PixelRAG",
-        "api-decisions (experimental)"
-      ]
-    },
-    {
-      "id": "ai-audit",
-      "tier": "featured",
-      "visibility": "public",
-      "name": {
-        "en": "ai-audit: audit proxy for LLM APIs",
-        "pl": "ai-audit: proxy audytujące API LLM"
-      },
-      "summary": {
-        "en": "Local proxy for OpenAI and Anthropic APIs. Detects secrets and personal data, redacts sensitive content or blocks requests, and records calls in a hash-chained audit log.",
-        "pl": "Lokalne proxy dla API OpenAI i Anthropic. Wykrywa sekrety i dane osobowe, maskuje wrażliwe treści lub blokuje żądania, a wywołania zapisuje w dzienniku audytowym z łańcuchem hashy."
-      },
-      "stack": [
-        "TypeScript",
-        "Node.js",
-        "OpenAI API",
-        "Anthropic API",
-        "Bend",
-        "TLA+"
-      ],
-      "tags": [
-        "llm",
-        "typescript",
-        "security",
-        "tooling"
-      ],
-      "links": [
-        {
-          "label": "Code",
-          "url": "https://github.com/adagora/ai-audit"
-        }
-      ],
-      "cv": false,
-      "cvStack": [
-        "TypeScript",
-        "Node.js"
-      ]
+      "cv": false
     },
     {
       "id": "cad-quote",
-      "cvSummary": {
-        "en": "Prices a machined part from its STEP file (3D CAD model) for a tool shop. The code calculates geometry and cost, and the AI only reviews the machining process and risks, like a shop manager would. Includes a web app for estimators and automated tests.",
-        "pl": "Wycenia detal obrabiany na podstawie pliku STEP (model 3D CAD) dla narzędziowni. Geometrię i koszt liczy kod, a AI ocenia tylko technologię i ryzyka, jak kierownik narzędziowni. Ma aplikację web dla osób od wycen i testy automatyczne."
-      },
       "tier": "earlier",
       "visibility": "public",
       "name": {
@@ -733,38 +854,18 @@
         "pl": "Wycena detali obrabianych z modelu CAD"
       },
       "summary": {
-        "en": "Quotes a machined part from its STEP file (a 3D CAD model) for a tool shop. Code measures the part and computes the price; an AI model reviews the machining process and risks the way a shop manager would.",
-        "pl": "Wycenia detal obrabiany mechanicznie na podstawie pliku STEP (model 3D CAD) dla narzędziowni. Wymiary i cenę liczy kod, a model AI ocenia technologię i ryzyka jak kierownik narzędziowni."
+        "en": "Quotes a machined part from its STEP file: OpenCASCADE computes geometry and physics-floored machining cost while an LLM reviews manufacturability risks. Web UI + 8 test modules.",
+        "pl": "Wycenia detal obrabiany z pliku STEP: OpenCASCADE liczy geometrię i koszt obróbki, a LLM ocenia ryzyka technologiczne. Aplikacja web + 8 modułów testów."
       },
-      "metrics": [
-        {
-          "value": "STEP file → price",
-          "label": "a 3D CAD model goes in, a quote in PLN comes out, based on the shop's own rates"
-        }
-      ],
-      "bullets": [
-        "Volume, mass, envelope and cost-driving features come from OpenCASCADE. Price is machining time × shop rate, and a physics-based floor on cutting time stops the model from inventing hours.",
-        "Preflight marks each check pass, fail or need-info with a cited source (ISO 2768, ISO 286, material data). Any fail or missing input makes the quote non-binding.",
-        "Web app for estimators who don't program: 3D preview, 2D drawing input, editable rates, print to PDF and a make-or-buy check against SendCutSend. Covered by 8 test modules."
-      ],
-      "stack": [
-        "Python",
-        "OpenCASCADE",
-        "build123d",
-        "trimesh",
-        "ezdxf",
-        "Claude / OpenAI"
-      ],
-      "tags": [
-        "manufacturing",
-        "cad",
-        "llm",
-        "python"
-      ],
-      "credit": "My `wycena` skill inside a fork of the MIT-licensed text-to-cad library.",
+      "cvSummary": {
+        "en": "STEP-to-quote tool for CNC shops: deterministic OpenCASCADE geometry & cost math plus LLM manufacturability review, web estimator UI and 8 test modules.",
+        "pl": "Wycena detali CNC z pliku STEP: deterministyczna geometria i koszt w OpenCASCADE plus przegląd technologiczny przez LLM, aplikacja web i 8 modułów testów."
+      },
+      "stack": ["Python", "OpenCASCADE", "build123d", "trimesh", "ezdxf"],
+      "tags": ["manufacturing", "cad", "llm", "python"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/cad-tools/tree/wycena/w1-foundation/skills/wycena"
         }
       ],
@@ -772,75 +873,43 @@
     },
     {
       "id": "translate-audit",
-      "cvSummary": {
-        "en": "An experiment: Excel formulas =JUDGE, =PICK and =RATE call an AI decision API, and a glossary check keeps translation terms consistent. Translators approve decisions and glossary entries in a review app.",
-        "pl": "Eksperyment: formuły Excela =JUDGE, =PICK i =RATE wywołują API decyzji AI, a kontrola glosariusza pilnuje terminów w tłumaczeniach. Tłumacze zatwierdzają decyzje i hasła glosariusza w aplikacji do przeglądu."
-      },
       "tier": "earlier",
       "visibility": "public",
       "name": {
-        "en": "AI decisions in Excel and translation consistency",
+        "en": "AI decisions in Excel & translation consistency",
         "pl": "Decyzje AI w Excelu i spójność tłumaczeń"
       },
       "summary": {
-        "en": "An experiment: Excel formulas =JUDGE, =PICK and =RATE call an AI decision API, and a glossary check keeps translation terms consistent. Translators approve decisions and glossary entries in a review app.",
-        "pl": "Eksperyment: formuły Excela =JUDGE, =PICK i =RATE wywołują API decyzji AI, a kontrola glosariusza pilnuje terminów w tłumaczeniach. Tłumacze zatwierdzają decyzje i hasła glosariusza w aplikacji do przeglądu."
+        "en": "Excel formulas (=JUDGE, =PICK, =RATE) calling a structured decision API, paired with a glossary review app for translators.",
+        "pl": "Formuły Excela (=JUDGE, =PICK, =RATE) wywołujące API decyzji AI oraz aplikacja do przeglądu glosariusza dla tłumaczy."
       },
-      "bullets": [
-        "Decision API experiments expose AI judgments in Excel through =JUDGE, =PICK and =RATE formulas.",
-        "Terminology review combines a curated glossary with translator approval to keep AI translations consistent."
-      ],
-      "stack": [
-        "TypeScript",
-        "TypeSafe Jev",
-        "Excel",
-        "api-decisions"
-      ],
-      "tags": [
-        "llm",
-        "evals",
-        "localization",
-        "typescript"
-      ],
+      "stack": ["TypeScript", "Excel", "Decision API"],
+      "tags": ["llm", "evals", "localization", "typescript"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/jev-experiments"
         }
       ],
-      "cv": true,
-      "cvStack": [
-        "TypeScript",
-        "TypeSafe Jev",
-        "Excel",
-        "api-decisions"
-      ]
+      "cv": false
     },
     {
       "id": "eternalchat",
       "tier": "earlier",
       "visibility": "public",
       "name": {
-        "en": "EternalChat: conversation as memory",
-        "pl": "EternalChat: rozmowa jako pamięć"
+        "en": "EternalChat: hierarchical conversation memory",
+        "pl": "EternalChat: hierarchiczna pamięć rozmowy"
       },
       "summary": {
-        "en": "Local terminal chat implementing the UniiChat design: append-only message logs feed a background tree of summaries. Each turn receives a size-budgeted view, with zoom back to original messages. Python with no runtime dependencies.",
-        "pl": "Lokalny czat terminalowy według projektu UniiChat: dopisywany dziennik wiadomości zasila drzewo podsumowań w tle. Każda tura otrzymuje widok o ograniczonym rozmiarze, z możliwością powrotu do oryginalnych wiadomości. Python bez zależności wykonawczych."
+        "en": "Zero-dependency Python terminal chat implementing UniiChat: append-only logs feed a summary tree with budgeted context views and zoom back to originals.",
+        "pl": "Czat terminalowy w Pythonie bez zależności (projekt UniiChat): dziennik dopisywany zasila drzewo podsumowań z ograniczonym kontekstem i powrotem do oryginałów."
       },
-      "stack": [
-        "Python",
-        "Claude",
-        "UniiChat"
-      ],
-      "tags": [
-        "agents",
-        "memory",
-        "python"
-      ],
+      "stack": ["Python", "Claude"],
+      "tags": ["agents", "memory", "python"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/EternalChat"
         }
       ],
@@ -855,24 +924,14 @@
         "pl": "Wieloagentowy playground do wycen"
       },
       "summary": {
-        "en": "Four Bun workspaces on the Vercel AI SDK: a tool-calling calculator agent, a coding REPL with per-tool confirmations, an eBay pricing agent (parse → search → compute → present) and a web server that streams the agents over SSE.",
-        "pl": "Cztery workspace'y Bun na Vercel AI SDK: agent-kalkulator z narzędziami, REPL do kodowania z potwierdzaniem narzędzi, agent wyceny na danych z eBay (parse → search → compute → present) i serwer strumieniujący agentów przez SSE."
+        "en": "Four Bun workspaces on Vercel AI SDK: calculator agent, coding REPL with tool confirmations, eBay pricing pipeline and SSE streaming server.",
+        "pl": "Cztery workspace'y Bun na Vercel AI SDK: agent-kalkulator, REPL z potwierdzaniem narzędzi, pipeline wyceny eBay i serwer strumieniowy SSE."
       },
-      "stack": [
-        "TypeScript",
-        "Bun",
-        "Vercel AI SDK",
-        "Claude",
-        "OpenAI",
-        "eBay API"
-      ],
-      "tags": [
-        "agents",
-        "typescript"
-      ],
+      "stack": ["TypeScript", "Bun", "Vercel AI SDK"],
+      "tags": ["agents", "typescript"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/calc-price-agent"
         }
       ],
@@ -883,93 +942,20 @@
       "tier": "earlier",
       "visibility": "public",
       "name": {
-        "en": "Streaming ML demo, hackathon 2nd place",
-        "pl": "Demo ML na strumieniu danych, 2. miejsce w hackathonie"
+        "en": "Streaming ML demo (hackathon 2nd place)",
+        "pl": "Demo ML na strumieniu (2. miejsce w hackathonie)"
       },
       "summary": {
-        "en": "Live Binance trades through the Streamr network, ARIMA forecasts on the stream, results on a chart. 2nd place at the LearnWeb3 AI Hackathon.",
-        "pl": "Transakcje z Binance na żywo przez sieć Streamr, prognozy ARIMA na strumieniu, wyniki na wykresie. 2. miejsce w LearnWeb3 AI Hackathon."
+        "en": "Live Binance trades over Streamr with ARIMA stream forecasts and charting. 2nd place at LearnWeb3 AI Hackathon.",
+        "pl": "Transakcje Binance na żywo przez Streamr z prognozami ARIMA na wykresie. 2. miejsce w LearnWeb3 AI Hackathon."
       },
-      "stack": [
-        "Node.js",
-        "Streamr",
-        "ARIMA"
-      ],
-      "tags": [
-        "ml",
-        "award"
-      ],
+      "stack": ["Node.js", "Streamr", "ARIMA"],
+      "tags": ["ml", "award"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/streamr-ml-demo"
         }
-      ],
-      "cv": false
-    },
-    {
-      "id": "pdf-wiki",
-      "tier": "private",
-      "visibility": "private",
-      "name": {
-        "en": "PDF wiki",
-        "pl": "PDF wiki"
-      },
-      "summary": {
-        "en": "Local-first knowledge base: drop in a PDF, run ingest, get a cross-linked Markdown wiki with semantic search. Claude vision describes every figure.",
-        "pl": "Lokalna baza wiedzy: wrzucasz PDF, uruchamiasz ingest i dostajesz powiązane wiki w Markdown z wyszukiwaniem semantycznym. Claude opisuje każdą rycinę."
-      },
-      "stack": [
-        "TypeScript",
-        "Claude",
-        "qmd"
-      ],
-      "tags": [
-        "rag",
-        "knowledge"
-      ],
-      "cv": false
-    },
-    {
-      "id": "robot-arm",
-      "tier": "private",
-      "visibility": "private",
-      "name": {
-        "en": "Robot arm control in the browser",
-        "pl": "Sterowanie ramieniem robota z przeglądarki"
-      },
-      "summary": {
-        "en": "Calibration and daily control of a LeRobot SO-ARM100 from a laptop or phone: keyboard and gamepad input, an e-stop, and a single owner for the serial port.",
-        "pl": "Kalibracja i codzienne sterowanie ramieniem LeRobot SO-ARM100 z laptopa lub telefonu: klawiatura i gamepad, e-stop i jeden właściciel portu szeregowego."
-      },
-      "stack": [
-        "Python",
-        "LeRobot",
-        "WebSockets"
-      ],
-      "tags": [
-        "robotics",
-        "python"
-      ],
-      "cv": false
-    },
-    {
-      "id": "har",
-      "tier": "private",
-      "visibility": "private",
-      "name": {
-        "en": "HAR to API brief",
-        "pl": "HAR → opis API"
-      },
-      "summary": {
-        "en": "Record browser traffic once and get a brief for rebuilding the API outside the browser: auth, endpoints, body shapes and curl templates.",
-        "pl": "Nagrywasz ruch przeglądarki raz i dostajesz opis potrzebny do odtworzenia API poza przeglądarką: autoryzacja, endpointy, kształty body i szablony curl."
-      },
-      "stack": [
-        "Python"
-      ],
-      "tags": [
-        "tooling"
       ],
       "cv": false
     },
@@ -982,147 +968,148 @@
         "pl": "meat: diff do czytania"
       },
       "summary": {
-        "en": "Turns a large code diff into a smaller reading diff focused on the consequential changes. TypeScript CLI, migrated from Go.",
-        "pl": "Zamienia duży diff kodu w mniejszy diff do czytania, skupiony na istotnych zmianach. CLI w TypeScript, zmigrowane z Go."
+        "en": "Condenses large git diffs into a smaller reading diff focused on consequential changes (TypeScript CLI, migrated from Go).",
+        "pl": "Skraca duże diffy kodu do najważniejszych zmian (CLI w TypeScript, zmigrowane z Go)."
       },
-      "stack": [
-        "TypeScript",
-        "Go"
-      ],
-      "tags": [
-        "tooling",
-        "code-review"
-      ],
-      "cv": false,
+      "stack": ["TypeScript", "Go"],
+      "tags": ["tooling", "code-review"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/diff-explain"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "loop-coding-agent",
       "tier": "earlier",
       "visibility": "public",
-      "name": "Ralph loop for coding agents",
-      "summary": "A plan-and-build prompt loop driven by AGENTS.md and specs, for Claude Code, opencode and Kilo Code.",
-      "stack": [
-        "Shell"
-      ],
+      "name": {
+        "en": "Ralph loop for coding agents",
+        "pl": "Pętla Ralph dla agentów kodujących"
+      },
+      "summary": {
+        "en": "Plan-and-build prompt loop driven by AGENTS.md and specs for Claude Code, opencode and Kilo Code.",
+        "pl": "Pętla planowania i budowania oparta na AGENTS.md i specyfikacjach dla Claude Code, opencode i Kilo Code."
+      },
+      "stack": ["Shell"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/loop-coding-agent"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "roaming-rag",
       "tier": "earlier",
       "visibility": "public",
-      "name": "Roaming RAG",
-      "summary": "Collapses a long Markdown document to its headings and lets the model expand only the sections it needs.",
-      "stack": [
-        "Python"
-      ],
+      "name": {
+        "en": "Roaming RAG",
+        "pl": "Roaming RAG"
+      },
+      "summary": {
+        "en": "Collapses long Markdown documents to headings so the model expands only relevant sections.",
+        "pl": "Zwija długie dokumenty Markdown do nagłówków, pozwalając modelowi rozwijać tylko potrzebne sekcje."
+      },
+      "stack": ["Python"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/experiment-with-roaming-RAG"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "book-ai-chat",
       "tier": "earlier",
       "visibility": "public",
-      "name": "MiCA regulation Q&A",
-      "summary": "Answers questions about the EU crypto-asset regulation (MiCA) from the regulation text, with PostgresML for semantic search. A 2024 project, still live; the free hosting tier can take a minute to wake up.",
-      "stack": [
-        "Node.js",
-        "PostgresML",
-        "OpenAI"
-      ],
+      "name": {
+        "en": "MiCA regulation Q&A",
+        "pl": "Q&A dla rozporządzenia MiCA"
+      },
+      "summary": {
+        "en": "Semantic Q&A over the EU MiCA crypto-asset regulation using PostgresML (2024 project).",
+        "pl": "Wyszukiwanie semantyczne Q&A nad rozporządzeniem UE MiCA z użyciem PostgresML (projekt z 2024)."
+      },
+      "stack": ["Node.js", "PostgresML", "OpenAI"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/book-ai-chat"
         },
         {
-          "label": "Live demo",
+          "label": { "en": "Live demo", "pl": "Demo na żywo" },
           "url": "https://cryptoregulationtalk.onrender.com/"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "say",
       "tier": "earlier",
       "visibility": "public",
-      "name": "Say: speech to text in the browser",
-      "summary": "Voice notes transcribed locally with Whisper on Transformers.js, with a rich-text editor.",
-      "stack": [
-        "React",
-        "Transformers.js",
-        "Whisper"
-      ],
+      "name": {
+        "en": "Say: browser speech-to-text",
+        "pl": "Say: transkrypcja mowy w przeglądarce"
+      },
+      "summary": {
+        "en": "Local browser transcription with Whisper on Transformers.js and a rich-text editor.",
+        "pl": "Lokalna transkrypcja notatek głosowych z Whisper na Transformers.js i edytorem tekstu."
+      },
+      "stack": ["React", "Transformers.js", "Whisper"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/voice-to-text-research"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "video-frames",
       "tier": "earlier",
       "visibility": "public",
-      "name": "Video frames analyzer",
-      "summary": "Extracts frames from video, analyses them with Gemini, tracks cost and skips duplicate work.",
-      "stack": [
-        "TypeScript",
-        "Gemini"
-      ],
+      "name": {
+        "en": "Video frames analyzer",
+        "pl": "Analizator klatek wideo"
+      },
+      "summary": {
+        "en": "Extracts video frames, analyzes them with Gemini, tracks API cost and skips duplicates.",
+        "pl": "Wyodrębnia klatki z wideo, analizuje je przez Gemini, śledzi koszty i pomija duplikaty."
+      },
+      "stack": ["TypeScript", "Gemini"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/llm-video-extract-frames"
         }
-      ]
+      ],
+      "cv": false
     },
     {
       "id": "mediapipe",
       "tier": "earlier",
       "visibility": "public",
-      "name": "Hand-tracking interaction experiments",
-      "summary": "Human-computer interaction prototypes with MediaPipe.",
-      "stack": [
-        "Python",
-        "MediaPipe"
-      ],
+      "name": {
+        "en": "Hand-tracking experiments",
+        "pl": "Eksperymenty ze śledzeniem dłoni"
+      },
+      "summary": {
+        "en": "Human-computer interaction prototypes built with MediaPipe.",
+        "pl": "Prototypy interakcji człowiek–komputer w MediaPipe."
+      },
+      "stack": ["Python", "MediaPipe"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/mediapipe-for-fun"
         }
-      ]
-    },
-    {
-      "id": "eboombox",
-      "tier": "earlier",
-      "visibility": "public",
-      "name": "Eboombox",
-      "summary": "Turns Cardano transactions into sound.",
-      "stack": [
-        "Next.js",
-        "Cardano"
       ],
-      "links": [
-        {
-          "label": "Code",
-          "url": "https://github.com/adagora/eboombox"
-        }
-      ]
+      "cv": false
     },
     {
       "id": "hss-heat-treatment",
@@ -1136,130 +1123,34 @@
         "en": "Steel quench simulation with a narrated Manim explainer.",
         "pl": "Symulacja hartowania stali z narracyjnym objaśnieniem w Manim."
       },
-      "stack": [
-        "Manim"
-      ],
-      "tags": [
-        "manufacturing",
-        "simulation"
-      ],
+      "stack": ["Manim"],
+      "tags": ["manufacturing", "simulation"],
       "links": [
         {
-          "label": "Code",
+          "label": { "en": "Code", "pl": "Kod" },
           "url": "https://github.com/adagora/HSS-heat-treatment"
         }
       ],
       "cv": false
     },
     {
-      "id": "loop-me",
-      "tier": "featured",
-      "visibility": "private",
+      "id": "eboombox",
+      "tier": "earlier",
+      "visibility": "public",
       "name": {
-        "en": "loop-me: employee interviews",
-        "pl": "loop-me: wywiady z pracownikami"
+        "en": "Eboombox",
+        "pl": "Eboombox"
       },
       "summary": {
-        "en": "Agent interviews employees and produces automation specifications with ROI estimates.",
-        "pl": "Agent przeprowadza wywiady z pracownikami i przygotowuje specyfikacje automatyzacji z szacunkami ROI."
+        "en": "Turns live Cardano blockchain transactions into sound.",
+        "pl": "Zamienia transakcje w sieci Cardano w dźwięk."
       },
-      "stack": [
-        "AI agents"
-      ],
-      "tags": [
-        "agents",
-        "automation"
-      ],
+      "stack": ["Next.js", "Cardano"],
       "links": [
         {
-          "label": { "en": "Live demo", "pl": "Demo na żywo" },
-          "url": "https://takt-view.ai.studio/"
-        },
-        {
-          "label": { "en": "Also on Render (may take a minute to wake)", "pl": "Kopia na Renderze (bywa minutę na przebudzenie)" },
-          "url": "https://loop-me-enterprise.onrender.com/"
+          "label": { "en": "Code", "pl": "Kod" },
+          "url": "https://github.com/adagora/eboombox"
         }
-      ],
-      "cv": false
-    },
-    {
-      "id": "transport-planner",
-      "tier": "private",
-      "visibility": "private",
-      "name": {
-        "en": "Transport planner",
-        "pl": "Planowanie transportu"
-      },
-      "summary": {
-        "en": "Turns Excel orders into truck loads, routes and 3D loading plans.",
-        "pl": "Zamienia zamówienia z Excela w załadunki ciężarówek, trasy i plany załadunku 3D."
-      },
-      "stack": [
-        "Excel",
-        "3D"
-      ],
-      "tags": [
-        "manufacturing",
-        "logistics"
-      ],
-      "cv": false
-    },
-    {
-      "id": "allegro-auto-sell",
-      "tier": "private",
-      "visibility": "private",
-      "name": {
-        "en": "Allegro selling skill",
-        "pl": "Skill do sprzedaży na Allegro"
-      },
-      "summary": {
-        "en": "Agent skill for selling on Allegro with human approval.",
-        "pl": "Skill agenta do sprzedaży na Allegro z zatwierdzaniem przez człowieka."
-      },
-      "stack": [
-        "Agent skills"
-      ],
-      "tags": [
-        "agents",
-        "automation"
-      ],
-      "cv": false
-    },
-    {
-      "id": "intentgauge",
-      "tier": "featured",
-      "visibility": "public",
-      "name": { "en": "IntentGauge: evaluation evidence", "pl": "IntentGauge: dowody z ewaluacji" },
-      "summary": {
-        "en": "Regression-tested evals for agent behaviour: live runs, case libraries, human review with agreement, and evidence views.",
-        "pl": "Ewaluacje zachowania agenta z regresją: żywe runy, biblioteka przypadków, recenzja ludzka z zgodnością i widoki dowodów."
-      },
-      "stack": ["TypeScript", "evals"],
-      "media": {
-        "url": "https://raw.githubusercontent.com/adagora/IntentGauge/main/docs/media/live-run-and-cases.gif",
-        "alt": "IntentGauge: live run, regression diff, case library and checks"
-      },
-      "links": [
-        { "label": { "en": "Code", "pl": "Kod" }, "url": "https://github.com/adagora/IntentGauge" }
-      ],
-      "cv": false
-    },
-    {
-      "id": "deskhand",
-      "tier": "featured",
-      "visibility": "public",
-      "name": { "en": "deskhand: helpdesk agent", "pl": "deskhand: agent helpdesku" },
-      "summary": {
-        "en": "Helpdesk agent with a reviewer cockpit: approve a refund, replay the decision, inspect cases and health.",
-        "pl": "Agent helpdesku z kokpitem recenzenta: akceptacja zwrotu, odtworzenie decyzji, przypadki i zdrowie systemu."
-      },
-      "stack": ["Python", "agents"],
-      "media": {
-        "url": "https://raw.githubusercontent.com/adagora/deskhand/main/docs/media/deskhand-cockpit.gif",
-        "alt": "deskhand cockpit: approve a refund, replay the log, switch theme"
-      },
-      "links": [
-        { "label": { "en": "Code", "pl": "Kod" }, "url": "https://github.com/adagora/deskhand" }
       ],
       "cv": false
     }
@@ -1268,19 +1159,22 @@
     {
       "name": {
         "en": "Stadion Reymana 3D digital twin",
-        "pl": "Cyfrowy bliźniak Stadionu Reymana"
+        "pl": "Cyfrowy bliźniak 3D Stadionu Reymana"
       },
       "summary": {
-        "en": "Walkable WebGL model of Kraków's Henryk Reyman Municipal Stadium: architecture and a simple physics pass in the browser.",
-        "pl": "Przechodzalny model WebGL Stadionu Miejskiego im. Henryka Reymana w Krakowie: architektura i prosta warstwa fizyki w przeglądarce."
+        "en": "Walkable WebGL model of Kraków's Henryk Reyman Municipal Stadium with basic browser physics.",
+        "pl": "Przechodzalny model WebGL Stadionu Miejskiego im. Henryka Reymana w Krakowie z podstawową fizyką w przeglądarce."
       },
       "url": "https://stadion-reymana-3d.pages.dev/"
     },
     {
-      "name": { "en": "Moving Day", "pl": "Moving Day" },
+      "name": {
+        "en": "Moving Day",
+        "pl": "Moving Day"
+      },
       "summary": {
-        "en": "Browser-scale evacuation game: Earth launch sites, open space, Moon and Mars, including a walkable Stadion Reymana. Side project — craft, not the AI brief.",
-        "pl": "Gra w przeglądarce: starty z Ziemi, przestrzeń, Księżyc i Mars, w tym przechodzalny Stadion Reymana. Projekt poboczny — rzemiosło, nie brief AI."
+        "en": "Browser evacuation game spanning Earth launch sites, space, Moon and Mars, including a walkable Stadion Reymana (WebGL side project).",
+        "pl": "Przeglądarkowa gra ewakuacyjna obejmująca Ziemię, przestrzeń kosmiczną, Księżyc i Marsa z modelem Stadionu Reymana (projekt poboczny WebGL)."
       },
       "url": "https://moving-day-c7z.pages.dev/"
     }
@@ -1288,32 +1182,48 @@
   "skills": [
     {
       "name": {
-        "en": "LLM applications",
-        "pl": "Aplikacje LLM"
+        "en": "AI & LLM systems",
+        "pl": "Systemy AI i LLM"
       },
-      "keywords": [
-        "RAG (hybrid BM25 + vector, reranking, citations)",
-        "Visual RAG over PDFs",
-        "Agents and tool calling",
-        "LLM-as-judge",
-        "Structured extraction",
-        "Evaluation and benchmarks",
-        "Prompt engineering"
-      ]
+      "keywords": {
+        "en": [
+          "RAG (hybrid search, embeddings, reranking, citations)",
+          "Visual RAG",
+          "AI Agents & tool calling",
+          "MCP",
+          "Evaluation & regression gates",
+          "LLM-as-a-judge",
+          "Prompt engineering",
+          "Guardrails & prompt-injection defense",
+          "Structured extraction"
+        ],
+        "pl": [
+          "RAG (wyszukiwanie hybrydowe, embeddingi, reranking, cytowania)",
+          "Visual RAG",
+          "Agenci AI i wywołania narzędzi",
+          "MCP",
+          "Ewaluacje i bramki regresji",
+          "LLM-as-a-judge",
+          "Prompt engineering",
+          "Guardrails i ochrona przed prompt injection",
+          "Ekstrakcja ustrukturyzowana"
+        ]
+      }
     },
     {
       "name": {
-        "en": "Models and platforms",
-        "pl": "Modele i platformy"
+        "en": "Models, APIs & vector stores",
+        "pl": "Modele, API i bazy wektorowe"
       },
       "keywords": [
-        "Claude",
-        "Gemini",
         "OpenAI",
+        "Anthropic (Claude)",
+        "Google Gemini",
         "Vercel AI SDK",
+        "LanceDB",
         "RAGFlow",
         "Open WebUI",
-        "FAISS",
+        "Langfuse",
         "Microsoft Graph"
       ]
     },
@@ -1322,19 +1232,29 @@
         "en": "Languages",
         "pl": "Języki programowania"
       },
-      "keywords": [
-        "TypeScript",
-        "Python",
-        "Go (one project)",
-        "Rust (6 months)",
-        "JavaScript",
-        "SQL"
-      ]
+      "keywords": {
+        "en": [
+          "TypeScript",
+          "Python",
+          "SQL",
+          "JavaScript",
+          "Go (working knowledge)",
+          "Rust (working knowledge)"
+        ],
+        "pl": [
+          "TypeScript",
+          "Python",
+          "SQL",
+          "JavaScript",
+          "Go (znajomość praktyczna)",
+          "Rust (znajomość praktyczna)"
+        ]
+      }
     },
     {
       "name": {
-        "en": "Backend and infrastructure",
-        "pl": "Backend i infrastruktura"
+        "en": "Backend, frontend & DevOps",
+        "pl": "Backend, frontend i DevOps"
       },
       "keywords": [
         "Node.js",
@@ -1343,48 +1263,51 @@
         "NestJS",
         "FastAPI",
         "PostgreSQL",
-        "Prisma",
         "Redis",
-        "Linux servers",
-        "GitHub Actions",
-        "AWS Elastic Beanstalk",
-        "Telemetry and monitoring"
-      ]
-    },
-    {
-      "name": {
-        "en": "Frontend and testing",
-        "pl": "Frontend i testy"
-      },
-      "keywords": [
+        "REST APIs",
+        "Webhooks",
+        "RBAC",
         "React",
         "Next.js",
         "React Native",
-        "React Query",
-        "Material-UI",
-        "Storybook",
-        "Cypress",
-        "D3",
+        "Cloudflare Workers",
+        "AWS",
+        "Docker",
+        "Linux",
+        "Kibana",
+        "CI/CD (GitHub Actions)",
         "Playwright",
+        "Cypress",
         "pytest"
       ]
     },
     {
       "name": {
-        "en": "Engineering and CAD",
-        "pl": "Inżynieria i CAD"
+        "en": "Engineering, CAD & verification",
+        "pl": "Inżynieria, CAD i weryfikacja"
       },
-      "keywords": [
-        "CATIA V5 (advanced)",
-        "Siemens NX",
-        "AutoCAD",
-        "GD&T",
-        "BOM",
-        "D-FMEA",
-        "Plastics",
-        "OpenCASCADE / build123d",
-        "STEP and DXF"
-      ]
+      "keywords": {
+        "en": [
+          "CATIA V5",
+          "Siemens NX",
+          "GD&T",
+          "D-FMEA",
+          "OpenCASCADE / build123d",
+          "STEP & DXF",
+          "TLA+",
+          "Bend"
+        ],
+        "pl": [
+          "CATIA V5",
+          "Siemens NX",
+          "GD&T",
+          "D-FMEA",
+          "OpenCASCADE / build123d",
+          "STEP i DXF",
+          "TLA+",
+          "Bend"
+        ]
+      }
     },
     {
       "name": {
@@ -1396,7 +1319,8 @@
         "Codex",
         "Agent skills",
         "AGENTS.md"
-      ]
+      ],
+      "cv": false
     },
     {
       "name": {
@@ -1409,7 +1333,7 @@
         "ethers.js",
         "Cardano"
       ],
-      "cv": true
+      "cv": false
     }
   ],
   "education": [
@@ -1423,7 +1347,7 @@
         "pl": "mgr inż."
       },
       "area": {
-        "en": "Materials Engineering (surface engineering and heat treatment)",
+        "en": "Materials Engineering (surface engineering & heat treatment)",
         "pl": "Inżynieria Materiałowa (inżynieria powierzchni i obróbka cieplna)"
       },
       "startDate": "2010",
@@ -1480,7 +1404,7 @@
       },
       "fluency": {
         "en": "Professional working (B2)",
-        "pl": "B2, swobodna praca zawodowa"
+        "pl": "B2 (swobodna praca zawodowa)"
       }
     },
     {
@@ -1489,24 +1413,34 @@
         "pl": "niemiecki"
       },
       "fluency": {
-        "en": "Limited working (B1, DSH-2 certificate)",
+        "en": "Working knowledge (DSH-2 certified; currently B1)",
         "pl": "B1 (certyfikat DSH-2)"
       }
     }
   ],
   "certificates": [
     {
-      "name": "CATIA V5, advanced level",
+      "name": {
+        "en": "CATIA V5, advanced level",
+        "pl": "CATIA V5, poziom zaawansowany"
+      },
       "issuer": "CADSOL Design Poland",
       "date": "2018"
     },
     {
-      "name": "AutoCAD, levels 1 and 2",
+      "name": {
+        "en": "AutoCAD, levels 1 and 2",
+        "pl": "AutoCAD, poziomy 1 i 2"
+      },
       "issuer": "Autodesk",
-      "date": "2015"
+      "date": "2015",
+      "cv": false
     },
     {
-      "name": "Generative AI Essentials for Software Developers"
+      "name": {
+        "en": "Generative AI Essentials for Software Developers",
+        "pl": "Generative AI Essentials for Software Developers"
+      }
     }
   ],
   "awards": [
@@ -1533,12 +1467,13 @@
       "experience": "Experience",
       "earlierExperience": "Earlier experience",
       "projects": "Selected projects",
-      "allProjects": "All projects",
+      "allProjects": "All projects & previews",
       "skills": "Skills",
       "education": "Education",
       "languages": "Languages",
       "certificates": "Certificates",
-      "awards": "Awards and publications",
+      "awards": "Awards & publications",
+      "additional": "Languages, certificates & awards",
       "present": "present",
       "officialTitle": "Official title",
       "earlierCad": "Automotive engineering",
@@ -1551,12 +1486,13 @@
       "experience": "Doświadczenie",
       "earlierExperience": "Wcześniejsze doświadczenie",
       "projects": "Wybrane projekty",
-      "allProjects": "Wszystkie projekty",
+      "allProjects": "Wszystkie projekty i podglądy",
       "skills": "Umiejętności",
       "education": "Wykształcenie",
       "languages": "Języki",
       "certificates": "Certyfikaty",
       "awards": "Nagrody i publikacje",
+      "additional": "Języki, certyfikaty i nagrody",
       "present": "obecnie",
       "officialTitle": "Stanowisko formalne",
       "earlierCad": "Inżynieria w motoryzacji",

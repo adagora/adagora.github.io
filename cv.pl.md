@@ -1,159 +1,148 @@
 # Adrian Góra
 
-AI / Software Engineer | aplikacje LLM, RAG, agenci | TypeScript, Python
+AI / Software Engineer | systemy LLM, RAG, agenci i ewaluacje | TypeScript, Python
 
-- Email: adrian.gora14@gmail.com · Phone: +48 694 983 705
+- Email: adrian.gora14@gmail.com · Telefon: +48 694 983 705
 - Portfolio: https://adagora.github.io/
 - GitHub: https://github.com/adagora
 - LinkedIn: https://www.linkedin.com/in/adrian-gora/
-- Lokalizacja: Polska · Zdalnie lub hybrydowo, także zdalnie dla firm z UE i spoza niej
+- Lokalizacja: Polska · Zdalnie lub hybrydowo (Polska, UE, świat)
 - Dostępność: Dostępny od zaraz, bez okresu wypowiedzenia
 - Forma współpracy: B2B lub umowa o pracę
 - Szukane role: AI Engineer, Software Engineer
 
 ## Profil
 
-Inżynier oprogramowania od 2020. W Wiśniowski wdrożyłem asystenta RAG nad dokumentacją techniczną PDF na produkcję i zbudowałem narzędzia do raportów ze spotkań, tłumaczeń i marszrut; wcześniej głównie fintech, w tym screening sankcyjny w regulowanej aplikacji.
+Inżynier oprogramowania od 2020. W Wiśniowski budowałem wewnętrzne narzędzia AI, w tym asystenta RAG nad dokumentacją PDF, raporty ze spotkań Teams, tłumaczenia i analitykę marszrut; wcześniej fintech i full-stack TypeScript.
 
 ## Doświadczenie
 
-### AI Engineer · Wiśniowski (02.2025 – 10.2026)
+### AI Engineer · Wiśniowski (02.2025 – 11.2026)
 
-- **Firmowy asystent RAG:** Zbudowałem dwie wersje firmowego chatbota nad dokumentacją techniczną PDF: pierwszą w Pythonie z RAGFlow, drugą, produkcyjną, w Node.js. RAGFlow uruchomiłem na Linuxie, podłączyłem do Open WebUI i monitorowałem serwer przez Elastic Agent.
-- **Pipeline spotkań Microsoft Teams:** Zbudowałem pipeline spotkań jednej grupy w lokalnym (on-premises) Outlooku. Włącza nagrywanie, pobiera transkrypcje i nagrania przez Microsoft Graph (webhooki i polling), a LLM składa z nich raporty JSON.
-- **Portal tłumaczeń z AI:** Zbudowałem import danych, w którym Gemini uzupełnia brakujące tłumaczenia albo je proponuje, zgodnie z firmowym glosariuszem.
-- **Analityka marszrut:** Zbudowałem prototyp, w którym technolog rozmawia z historią przebiegów produkcji, sprawdza nowe ustawienia i dostaje propozycje marszrut. Deterministyczny rdzeń liczy statystyki; eksperymentalne moduły dodają LLM i autoresearch.
-- **Wywiady AI o usprawnieniach:** Zbudowałem wywiady głosowe i tekstowe o codziennej pracy: raport o automatyzacji, wpis do wiki LLM oraz Excel, obrazy i zrzuty ekranu. Gdy wiedzy jest dość, powtarzalne zadania mogą trafić do plików SKILL.md dla agentów. Działa w sandboxie Gemini managed agents.
+Budowa wewnętrznych narzędzi AI dla polskiego producenta bram, drzwi i ogrodzeń.
 
-## Wybrane projekty
-
-### Wymiar: weryfikowane rysunki ISO ze STEP
-
-Zamienia złożenie STEP w pakiet rysunków ISO (rysunki części, arkusz złożenia, lista części, raport tego, czego model nie określa), w którym każda wydrukowana liczba jest zmierzona dwukrotnie z różnych danych w pliku. Rysunek, który nie przejdzie kontroli, jest odrzucany, a nie wydawany. Model AI może proponować zmiany układu, ale nigdy nie wstawi liczby na arkusz.
-
-Stack: Python, OpenCASCADE, Rust, WebAssembly, Docker, Gemini
-Demo na żywo (ograniczony dostęp): https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
-
-### PDF-Insight: ekstrakcja dokumentów z walidacją
-
-Sprawdza PDF lokalnie, maskuje wrażliwe dane i wyodrębnia podsumowania, strony umowy, kwoty i daty do JSON z walidacją. Wspólne schematy Zod łączą frontend React, Cloudflare Worker i odpowiedzi Gemini.
-
-Results: 298 (unit, contract and property tests documented in the repository); 29.1 s (p95 across 20 public uploads in the 6 October 2026 benchmark).
-
-Stack: TypeScript, React, Cloudflare Workers, Gemini, Zod, Playwright
-Code: https://github.com/adagora/PDF-Insight
-
-### Cairn: analiza marszrut
-
-Pokazuje, gdzie praca czeka, gdzie krąży w pętli i która marszruta wypadła lepiej przy porównywalnych zleceniach. Każda liczba podaje, z ilu zleceń pochodzi, i otwiera rekordy źródłowe. Kod jest prywatny; demo działa na publicznych zbiorach danych, a darmowy hosting potrzebuje do minuty na start.
-
-Stack: Go, TypeScript, Gherkin, Preact, BPMN, VDA 5050
-Live demo: https://manufacturing-tool.onrender.com/
-
-### VisualRAG dla technicznych PDF
-
-Wyszukuje informacje w technicznych PDF-ach na podstawie obrazu stron i tekstu BM25, a odpowiedzi cytują strony źródłowe.
-
-Stack: Python, FAISS, BM25 + RRF, PixelRAG, Gemini, Claude, api-decisions (experimental)
-Code: https://github.com/adagora/visualRAG
-
-### ai-audit: proxy audytujące API LLM
-
-Lokalne proxy dla API OpenAI i Anthropic. Wykrywa sekrety i dane osobowe, maskuje wrażliwe treści lub blokuje żądania, a wywołania zapisuje w dzienniku audytowym z łańcuchem hashy.
-
-Stack: TypeScript, Node.js, OpenAI API, Anthropic API, Bend, TLA+
-Code: https://github.com/adagora/ai-audit
-
-### loop-me: wywiady z pracownikami
-
-Agent przeprowadza wywiady z pracownikami i przygotowuje specyfikacje automatyzacji z szacunkami ROI.
-
-Stack: AI agents
-Demo na żywo: https://takt-view.ai.studio/
-
-### IntentGauge: dowody z ewaluacji
-
-Ewaluacje zachowania agenta z regresją: żywe runy, biblioteka przypadków, recenzja ludzka z zgodnością i widoki dowodów.
-
-Stack: TypeScript, evals
-Code: https://github.com/adagora/IntentGauge
-
-### deskhand: agent helpdesku
-
-Agent helpdesku z kokpitem recenzenta: akceptacja zwrotu, odtworzenie decyzji, przypadki i zdrowie systemu.
-
-Stack: Python, agents
-Code: https://github.com/adagora/deskhand
-
-### Prywatne repozytoria (kod do pokazania na rozmowie)
-
-- PDF wiki: Lokalna baza wiedzy: wrzucasz PDF, uruchamiasz ingest i dostajesz powiązane wiki w Markdown z wyszukiwaniem semantycznym. Claude opisuje każdą rycinę. (TypeScript, Claude, qmd)
-- Sterowanie ramieniem robota z przeglądarki: Kalibracja i codzienne sterowanie ramieniem LeRobot SO-ARM100 z laptopa lub telefonu: klawiatura i gamepad, e-stop i jeden właściciel portu szeregowego. (Python, LeRobot, WebSockets)
-- HAR → opis API: Nagrywasz ruch przeglądarki raz i dostajesz opis potrzebny do odtworzenia API poza przeglądarką: autoryzacja, endpointy, kształty body i szablony curl. (Python)
-- Planowanie transportu: Zamienia zamówienia z Excela w załadunki ciężarówek, trasy i plany załadunku 3D. (Excel, 3D)
-- Skill do sprzedaży na Allegro: Skill agenta do sprzedaży na Allegro z zatwierdzaniem przez człowieka. (Agent skills)
-
-### Dodatkowe projekty
-
-- [Wycena detali obrabianych z modelu CAD](https://github.com/adagora/cad-tools/tree/wycena/w1-foundation/skills/wycena): Wycenia detal obrabiany mechanicznie na podstawie pliku STEP (model 3D CAD) dla narzędziowni. Wymiary i cenę liczy kod, a model AI ocenia technologię i ryzyka jak kierownik narzędziowni. (Python, OpenCASCADE, build123d, trimesh, ezdxf, Claude / OpenAI)
-- [Decyzje AI w Excelu i spójność tłumaczeń](https://github.com/adagora/jev-experiments): Eksperyment: formuły Excela =JUDGE, =PICK i =RATE wywołują API decyzji AI, a kontrola glosariusza pilnuje terminów w tłumaczeniach. Tłumacze zatwierdzają decyzje i hasła glosariusza w aplikacji do przeglądu. (TypeScript, TypeSafe Jev, Excel, api-decisions)
-- [EternalChat: rozmowa jako pamięć](https://github.com/adagora/EternalChat): Lokalny czat terminalowy według projektu UniiChat: dopisywany dziennik wiadomości zasila drzewo podsumowań w tle. Każda tura otrzymuje widok o ograniczonym rozmiarze, z możliwością powrotu do oryginalnych wiadomości. Python bez zależności wykonawczych. (Python, Claude, UniiChat)
-- [Wieloagentowy playground do wycen](https://github.com/adagora/calc-price-agent): Cztery workspace'y Bun na Vercel AI SDK: agent-kalkulator z narzędziami, REPL do kodowania z potwierdzaniem narzędzi, agent wyceny na danych z eBay (parse → search → compute → present) i serwer strumieniujący agentów przez SSE. (TypeScript, Bun, Vercel AI SDK, Claude, OpenAI, eBay API)
-- [Demo ML na strumieniu danych, 2. miejsce w hackathonie](https://github.com/adagora/streamr-ml-demo): Transakcje z Binance na żywo przez sieć Streamr, prognozy ARIMA na strumieniu, wyniki na wykresie. 2. miejsce w LearnWeb3 AI Hackathon. (Node.js, Streamr, ARIMA)
-- [meat: diff do czytania](https://github.com/adagora/diff-explain): Zamienia duży diff kodu w mniejszy diff do czytania, skupiony na istotnych zmianach. CLI w TypeScript, zmigrowane z Go. (TypeScript, Go)
-- [Ralph loop for coding agents](https://github.com/adagora/loop-coding-agent): A plan-and-build prompt loop driven by AGENTS.md and specs, for Claude Code, opencode and Kilo Code. (Shell)
-- [Roaming RAG](https://github.com/adagora/experiment-with-roaming-RAG): Collapses a long Markdown document to its headings and lets the model expand only the sections it needs. (Python)
-- [MiCA regulation Q&A](https://github.com/adagora/book-ai-chat): Answers questions about the EU crypto-asset regulation (MiCA) from the regulation text, with PostgresML for semantic search. A 2024 project, still live; the free hosting tier can take a minute to wake up. (Node.js, PostgresML, OpenAI) Live demo: https://cryptoregulationtalk.onrender.com/
-- [Say: speech to text in the browser](https://github.com/adagora/voice-to-text-research): Voice notes transcribed locally with Whisper on Transformers.js, with a rich-text editor. (React, Transformers.js, Whisper)
-- [Video frames analyzer](https://github.com/adagora/llm-video-extract-frames): Extracts frames from video, analyses them with Gemini, tracks cost and skips duplicate work. (TypeScript, Gemini)
-- [Hand-tracking interaction experiments](https://github.com/adagora/mediapipe-for-fun): Human-computer interaction prototypes with MediaPipe. (Python, MediaPipe)
-- [Eboombox](https://github.com/adagora/eboombox): Turns Cardano transactions into sound. (Next.js, Cardano)
-- [Obróbka cieplna stali HSS](https://github.com/adagora/HSS-heat-treatment): Symulacja hartowania stali z narracyjnym objaśnieniem w Manim. (Manim)
-
-## Wcześniejsze doświadczenie
+- **Asystent RAG:** Zbudowałem dwie wersje asystenta RAG nad technicznymi PDF-ami: pierwszą w Pythonie/RAGFlow na Linuxie z monitoringiem (Open WebUI, Langfuse, Kibana, Elastic Agent) oraz nową od podstaw wersję v2 w TypeScript (Node.js, LanceDB, RBAC).
+- **Pipeline spotkań Microsoft Teams:** Zautomatyzowałem obsługę spotkań w lokalnym Exchange/Outlook przez Microsoft Graph (webhooki i polling), tworząc ustrukturyzowane raporty JSON z nagrań i transkrypcji z kontrolą dostępu RBAC.
+- **Portal tłumaczeń z AI:** Zbudowałem import danych, w którym Gemini uzupełnia lub proponuje brakujące tłumaczenia przy zachowaniu firmowego glosariusza.
+- **Analityka marszrut (prototyp):** Zbudowałem prototyp, w którym technolodzy analizują historię produkcji i porównują marszruty; deterministyczny rdzeń w Go liczy statystyki, a moduły LLM wspierają wnioski.
+- **Agent wywiadów procesowych:** Zbudowałem głosowo-tekstowego agenta wywiadów (z obsługą Excela i zrzutów ekranu) w Gemini managed agents, tworzącego wiki wiedzy, specyfikacje automatyzacji i instrukcje dla agentów.
+- **Technologie:** TypeScript, Python, Node.js, RAG, LLMs, AI Agents, LanceDB, RAGFlow, Open WebUI, Langfuse, Kibana, Elastic Agent, OpenAI API, Gemini API, Microsoft Graph, Webhooks, RBAC, Linux, Go, Gherkin
 
 ### Software Engineer · Freelance (08.2023 – 01.2025)
 
-- Prototypowałem narzędzia AI (modele predykcyjne, czat nad dokumentami) do testowania pomysłów i dostarczyłem interfejs aplikacji stakingowej na web i mobile (TypeScript, React, ethers). 2. miejsce w LearnWeb3 AI Hackathon.
+- Budowałem prototypy AI (modele predykcyjne, czat nad dokumentami) oraz wdrożyłem interfejs aplikacji stakingowej web/mobile (TypeScript, React, ethers.js). 2. miejsce w LearnWeb3 AI Hackathon.
+- **Technologie:** TypeScript, React, Node.js, LLMs, RAG, Predictive ML, ethers.js
 
-### Full-Stack Engineer · Playdate App Limited (06.2023 – 08.2023)
+### Full-Stack Engineer (kontrakt) · Playdate App Limited (06.2023 – 08.2023)
 
-- Zbudowałem wersjonowanie wydań, dzięki któremu użytkowników starych wersji iOS i Android dało się zmigrować, naprawiłem krytyczny błąd onboardingu na Androidzie i odpowiadałem za CI/CD na AWS Elastic Beanstalk (React Native, Django).
+- Wdrożyłem wersjonowanie wydań mobilnych do migracji starszych klientów iOS/Android, naprawiłem krytyczny błąd onboardingu na Androidzie i prowadziłem CI/CD na AWS Elastic Beanstalk (React Native, Django).
+- **Technologie:** React Native, Django, Python, AWS Elastic Beanstalk, CI/CD, iOS, Android
 
 ### Software Engineer · Ariable (12.2022 – 06.2023)
 
-- Dostarczyłem MVP frontendu platformy do handlu kontraktami perpetual na NFT oraz watcher transakcji on-chain w czasie rzeczywistym (Node.js + PostgreSQL). Analizowałem też kontrakty Solidity.
+- Dostarczyłem MVP frontendu platformy kontraktów perpetual na NFT, zbudowałem watcher transakcji on-chain w czasie rzeczywistym (Node.js + PostgreSQL) i przeglądałem kontrakty Solidity.
+- **Technologie:** Node.js, PostgreSQL, Solidity, Frontend, Web3
 
 ### Frontend Engineer · BlockchainWares Software (12.2020 – 12.2022)
 
-- Budowałem funkcje sald, kontaktów i screeningu sankcyjnego w regulowanej aplikacji finansowej (React, TypeScript, React Query), bibliotekę komponentów Material-UI w Storybooku i testy E2E w Cypress.
+- Budowałem moduły sald, kontaktów i screeningu sankcyjnego w regulowanej aplikacji finansowej (React, TypeScript, React Query), bibliotekę Material-UI w Storybooku oraz testy E2E w Cypress.
+- **Technologie:** TypeScript, React, React Query, Material-UI, Storybook, Cypress, E2E testing, Fintech
 
-### Web Developer (równolegle, część etatu) · Nervos Network (12.2021 – 05.2022)
+### Web Developer · Nervos Network (12.2021 – 05.2022)
 
-- Rozwijałem aplikację do głosowań DAO i zbudowałem interfejs mostu (bridge) ułatwiający wejście do sieci.
+- Rozwijałem aplikację do głosowań DAO i zbudowałem interfejs mostu (bridge) dla nowych użytkowników sieci.
+- **Technologie:** Frontend UI, Web3, DAO, Cross-chain bridge
 
 ### Product Engineer · Varroc Lighting Systems, Kraków (06.2018 – 07.2020)
 
-- Projektowałem elementy lamp przednich i tylnych w CATIA V5: koncepcja, mocowania, wykonalność, wyniki symulacji i testów, zapytania narzędziowe, BOM i rysunki z GD&T. Współpraca z działem R&D w Czechach.
+- Projektowałem elementy lamp w CATIA V5: od koncepcji i wykonalności po zapytania narzędziowe, BOM i rysunki GD&T we współpracy z czeskim R&D.
 
 ### CAD Designer · Auto Design, Bielsko-Biała (09.2017 – 02.2018)
 
-- Projektowałem elementy wnętrza (deska rozdzielcza, boczki drzwi) dla Audi; przenosiłem części z CATIA V5 do NX 11.
+- Projektowałem elementy wnętrza dla Audi i migrowałem modele z CATIA V5 do Siemens NX 11.
 
 ### Project Engineer · Alpha Technology (01.2017 – 08.2017)
 
-- Przygotowywałem zapytania techniczne dla Grupy VW, pracowałem w zespole D-FMEA i szkoliłem pracowników z przetwórstwa tworzyw.
+- Przygotowywałem zapytania techniczne dla Grupy VW, pracowałem w zespole D-FMEA i szkoliłem z przetwórstwa tworzyw.
+
+## Wybrane projekty
+
+### Wymiar: weryfikowane rysunki ISO, FAI i wycena CNC
+
+Zamienia model STEP w pakiet rysunków ISO, arkusz kontroli AS9102 i deterministyczną wycenę CNC. Każdy wymiar jest mierzony dwukrotnie z różnych danych w pliku; rozbieżność blokuje wydanie.
+
+Technologie: Python, OpenCASCADE, Rust, WebAssembly, MCP, Gemini
+Otwórz workbench na żywo: https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z
+
+### Auditline (ai-audit): proxy bezpieczeństwa i audytu LLM
+
+Lokalne proxy bez zależności dla API OpenAI i Anthropic. Skanuje tekst, obrazy i PDF-y pod kątem sekretów i PII, maskuje lub blokuje (HTTP 409) w ~0,6 ms p50 i zapisuje dziennik z łańcuchem hashy.
+
+Technologie: TypeScript, Node.js, OpenAI / Anthropic, Bend, TLA+
+Kod: https://github.com/adagora/auditline
+
+### IntentGauge: ewaluacje regresyjne agentów AI
+
+Narzędzie ewaluacji agentów AI bez zależności: wersjonowane zestawy przypadków, bramki CI, diff regresji wobec baseline'u, przedziały Wilsona 95% i kalibracja ocen ludzkich (kappa Cohena).
+
+Technologie: TypeScript, Node.js, Evals, CI gates
+Kod: https://github.com/adagora/IntentGauge
+
+### Cairn: deterministyczna analityka marszrut
+
+Silnik analityczny w Go wskazujący, gdzie zlecenia czekają, krążą w pętli lub generują nadmiarowy koszt. Każda liczba podaje wielkość próby i otwiera rekordy źródłowe; CLI JSON chroni przed halucynacjami.
+
+Technologie: Go, TypeScript, Preact, Gherkin, BPMN, VDA 5050
+Demo na żywo: https://manufacturing-tool.onrender.com/
+
+### Deskhand: deterministyczny agent helpdesku
+
+Agent helpdesku, w którym wyliczenia zwrotów wykonuje weryfikowany kod Python + TLA+, nie LLM. Trwałe zatwierdzenia, odtwarzanie decyzji i kokpit recenzenta; zintegrowany z Auditline i IntentGauge.
+
+Technologie: Python, TLA+, Temporal, Agents
+Kod: https://github.com/adagora/deskhand
+
+### PDF-Insight: ekstrakcja PDF z lokalnym maskowaniem
+
+Przeprowadza lokalną inspekcję PDF, OCR i maskowanie sekretów (fail-closed) w przeglądarce przed ekstrakcją JSON przez Gemini ze wspólnymi schematami Zod, kontrolą źródeł i wykrywaniem prompt injection (298 testów).
+
+Technologie: TypeScript, React, Cloudflare Workers, Gemini, Zod, Playwright
+Kod: https://github.com/adagora/PDF-Insight
+
+### Prywatne repozytoria (kod do pokazania na rozmowie)
+
+- Takt: studio wywiadów procesowych: Studio wywiadów AI (tekst, głos, CSV/XLSX i zrzuty ekranu), które przekształca codzienne zadania pracowników w schematy procesów, specyfikacje automatyzacji i szacunki oszczędności czasu. [TypeScript, AI agents, Voice & multimodal] (Demo na żywo: https://takt-view.ai.studio/)
+- PDF wiki: Lokalna baza wiedzy: wrzucasz PDF i dostajesz powiązane wiki w Markdown z wyszukiwaniem semantycznym oraz opisami rycin przez Claude Vision. [TypeScript, Claude, qmd]
+- Sterowanie ramieniem robota z przeglądarki: Kalibracja i sterowanie ramieniem LeRobot SO-ARM100 z laptopa lub telefonu: klawiatura/gamepad, e-stop i wyłączność na port szeregowy. [Python, LeRobot, WebSockets]
+- HAR → opis API: Zamienia nagrany ruch przeglądarki w opis do odtworzenia klienta API: autoryzacja, endpointy, schematy i szablony curl. [Python]
+- Planowanie transportu: Zamienia zamówienia z Excela w zoptymalizowane załadunki, trasy i plany załadunku 3D. [Excel, 3D, Routing]
+- Skill do sprzedaży na Allegro: Skill agenta do wystawiania ofert na Allegro z obowiązkowym zatwierdzeniem przez człowieka. [Agent skills]
+
+### Dodatkowe projekty publiczne
+
+- [VisualRAG (PixelRAG MVP)](https://github.com/adagora/visualRAG): Indeksuje strony technicznych PDF-ów jako obrazy (Gemini Embedding 2 + lokalny ranking NumPy) i odpowiada przez Gemini z cytowaniem stron; wcześniejsze eksperymenty porównywały hybrydowy BM25 + RRF. (Python, Gemini Embedding 2, NumPy, PixelRAG)
+- [Wycena detali obrabianych z modelu CAD](https://github.com/adagora/cad-tools/tree/wycena/w1-foundation/skills/wycena): Wycenia detal obrabiany z pliku STEP: OpenCASCADE liczy geometrię i koszt obróbki, a LLM ocenia ryzyka technologiczne. Aplikacja web + 8 modułów testów. (Python, OpenCASCADE, build123d, trimesh, ezdxf)
+- [Decyzje AI w Excelu i spójność tłumaczeń](https://github.com/adagora/jev-experiments): Formuły Excela (=JUDGE, =PICK, =RATE) wywołujące API decyzji AI oraz aplikacja do przeglądu glosariusza dla tłumaczy. (TypeScript, Excel, Decision API)
+- [EternalChat: hierarchiczna pamięć rozmowy](https://github.com/adagora/EternalChat): Czat terminalowy w Pythonie bez zależności (projekt UniiChat): dziennik dopisywany zasila drzewo podsumowań z ograniczonym kontekstem i powrotem do oryginałów. (Python, Claude)
+- [Wieloagentowy playground do wycen](https://github.com/adagora/calc-price-agent): Cztery workspace'y Bun na Vercel AI SDK: agent-kalkulator, REPL z potwierdzaniem narzędzi, pipeline wyceny eBay i serwer strumieniowy SSE. (TypeScript, Bun, Vercel AI SDK)
+- [Demo ML na strumieniu (2. miejsce w hackathonie)](https://github.com/adagora/streamr-ml-demo): Transakcje Binance na żywo przez Streamr z prognozami ARIMA na wykresie. 2. miejsce w LearnWeb3 AI Hackathon. (Node.js, Streamr, ARIMA)
+- [meat: diff do czytania](https://github.com/adagora/diff-explain): Skraca duże diffy kodu do najważniejszych zmian (CLI w TypeScript, zmigrowane z Go). (TypeScript, Go)
+- [Pętla Ralph dla agentów kodujących](https://github.com/adagora/loop-coding-agent): Pętla planowania i budowania oparta na AGENTS.md i specyfikacjach dla Claude Code, opencode i Kilo Code. (Shell)
+- [Roaming RAG](https://github.com/adagora/experiment-with-roaming-RAG): Zwija długie dokumenty Markdown do nagłówków, pozwalając modelowi rozwijać tylko potrzebne sekcje. (Python)
+- [Q&A dla rozporządzenia MiCA](https://github.com/adagora/book-ai-chat): Wyszukiwanie semantyczne Q&A nad rozporządzeniem UE MiCA z użyciem PostgresML (projekt z 2024). (Node.js, PostgresML, OpenAI) Demo na żywo: https://cryptoregulationtalk.onrender.com/
+- [Say: transkrypcja mowy w przeglądarce](https://github.com/adagora/voice-to-text-research): Lokalna transkrypcja notatek głosowych z Whisper na Transformers.js i edytorem tekstu. (React, Transformers.js, Whisper)
+- [Analizator klatek wideo](https://github.com/adagora/llm-video-extract-frames): Wyodrębnia klatki z wideo, analizuje je przez Gemini, śledzi koszty i pomija duplikaty. (TypeScript, Gemini)
+- [Eksperymenty ze śledzeniem dłoni](https://github.com/adagora/mediapipe-for-fun): Prototypy interakcji człowiek–komputer w MediaPipe. (Python, MediaPipe)
+- [Obróbka cieplna stali HSS](https://github.com/adagora/HSS-heat-treatment): Symulacja hartowania stali z narracyjnym objaśnieniem w Manim. (Manim)
+- [Eboombox](https://github.com/adagora/eboombox): Zamienia transakcje w sieci Cardano w dźwięk. (Next.js, Cardano)
 
 ## Umiejętności
 
-- Aplikacje LLM: RAG (hybrid BM25 + vector, reranking, citations), Visual RAG over PDFs, Agents and tool calling, LLM-as-judge, Structured extraction, Evaluation and benchmarks, Prompt engineering
-- Modele i platformy: Claude, Gemini, OpenAI, Vercel AI SDK, RAGFlow, Open WebUI, FAISS, Microsoft Graph
-- Języki programowania: TypeScript, Python, Go (one project), Rust (6 months), JavaScript, SQL
-- Backend i infrastruktura: Node.js, Bun, Express, NestJS, FastAPI, PostgreSQL, Prisma, Redis, Linux servers, GitHub Actions, AWS Elastic Beanstalk, Telemetry and monitoring
-- Frontend i testy: React, Next.js, React Native, React Query, Material-UI, Storybook, Cypress, D3, Playwright, pytest
-- Inżynieria i CAD: CATIA V5 (advanced), Siemens NX, AutoCAD, GD&T, BOM, D-FMEA, Plastics, OpenCASCADE / build123d, STEP and DXF
-- Programowanie z agentami AI: Claude Code, Codex, Agent skills, AGENTS.md
-- Web3: Solidity, Foundry, ethers.js, Cardano
+- Systemy AI i LLM: RAG (wyszukiwanie hybrydowe, embeddingi, reranking, cytowania), Visual RAG, Agenci AI i wywołania narzędzi, MCP, Ewaluacje i bramki regresji, LLM-as-a-judge, Prompt engineering, Guardrails i ochrona przed prompt injection, Ekstrakcja ustrukturyzowana
+- Modele, API i bazy wektorowe: OpenAI, Anthropic (Claude), Google Gemini, Vercel AI SDK, LanceDB, RAGFlow, Open WebUI, Langfuse, Microsoft Graph
+- Języki programowania: TypeScript, Python, SQL, JavaScript, Go (znajomość praktyczna), Rust (znajomość praktyczna)
+- Backend, frontend i DevOps: Node.js, Bun, Express, NestJS, FastAPI, PostgreSQL, Redis, REST APIs, Webhooks, RBAC, React, Next.js, React Native, Cloudflare Workers, AWS, Docker, Linux, Kibana, CI/CD (GitHub Actions), Playwright, Cypress, pytest
+- Inżynieria, CAD i weryfikacja: CATIA V5, Siemens NX, GD&T, D-FMEA, OpenCASCADE / build123d, STEP i DXF, TLA+, Bend
 
 ## Wykształcenie
 
@@ -164,13 +153,12 @@ Code: https://github.com/adagora/deskhand
 ## Języki
 
 - polski: ojczysty
-- angielski: B2, swobodna praca zawodowa
+- angielski: B2 (swobodna praca zawodowa)
 - niemiecki: B1 (certyfikat DSH-2)
 
 ## Certyfikaty
 
-- CATIA V5, advanced level, CADSOL Design Poland (2018)
-- AutoCAD, levels 1 and 2, Autodesk (2015)
+- CATIA V5, poziom zaawansowany, CADSOL Design Poland (2018)
 - Generative AI Essentials for Software Developers
 
 ## Nagrody i publikacje

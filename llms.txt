@@ -1,38 +1,36 @@
 # Adrian Góra
 
-> AI Engineer in Poland building LLM applications, RAG and agents for manufacturing and engineering data. TypeScript, Python, Go. Available now, no notice period. Remote or hybrid, also open to remote roles in the EU and worldwide. B2B or employment contract.
+> AI Engineer in Poland building reliable AI systems, RAG, agents and evals for engineering and operations. TypeScript, Python, Go. Available now, no notice period. Remote or hybrid (Poland, EU, worldwide). B2B or employment contract.
 
 Key facts:
 
-- Most recent role: AI Engineer at Wiśniowski, Feb 2025 – Oct 2026. Internal AI tools for a Polish manufacturer of industrial doors, gates and fences. The RAG assistant reached production; process-route analytics stayed a prototype.
-- Built there: Company-wide RAG assistant; Microsoft Teams meeting pipeline; AI translation portal; Process-route analytics; AI interviews for process improvement.
-- Earlier: four years of TypeScript and React (fintech, web3, React Native), three and a half years of automotive CAD engineering (CATIA V5, NX, GD&T, D-FMEA).
-- Path: 2017–2020: Automotive; 2020–present: Software & AI.
-- Languages: Polish: Native; English: Professional working (B2); German: Limited working (B1, DSH-2 certificate).
+- Most recent role: AI Engineer at Wiśniowski, Feb 2025 – Nov 2026. Built internal AI tools for a Polish manufacturer of industrial doors, gates and fences.
+- Built there: RAG assistant; Microsoft Teams meeting pipeline; AI translation portal; Process-route analytics (prototype); Process-discovery interview agent.
+- Earlier: four years of TypeScript and React (fintech, web3, React Native), three and a half years of automotive CAD engineering (CATIA V5, Siemens NX, GD&T, D-FMEA).
+- Path: 2017–2020: Automotive & CAD; 2020–present: Software & AI.
+- Languages: Polish: Native; English: Professional working (B2); German: Working knowledge (DSH-2 certified; currently B1).
 - Target roles: AI Engineer, Software Engineer.
-- Contact: adrian.gora14@gmail.com · https://github.com/adagora · https://www.linkedin.com/in/adrian-gora/
+- Contact: adrian.gora14@gmail.com · +48 694 983 705 · https://github.com/adagora · https://www.linkedin.com/in/adrian-gora/
 
 ## CV
 
+- [CV PDF, English](https://adagora.github.io/cv/Adrian-Gora-CV-EN.pdf)
+- [CV PDF, Polish](https://adagora.github.io/cv/Adrian-Gora-CV-PL.pdf)
 - [CV in Markdown, English](https://adagora.github.io/cv.md): full experience, projects, skills, education
 - [CV in Markdown, Polish](https://adagora.github.io/cv.pl.md): the same CV in Polish
 - [JSON Resume](https://adagora.github.io/resume.json): structured data, JSON Resume 1.0 schema
-- [CV PDF, English](https://adagora.github.io/cv/Adrian-Gora-CV-EN.pdf)
-- [CV PDF, Polish](https://adagora.github.io/cv/Adrian-Gora-CV-PL.pdf)
 
 ## Selected projects
 
-- [Wymiar: verified ISO drawing packs from STEP](https://2-29-22-76.sslip.io/workbench?t=fT28m1qQiG5CpF970ylg6wg_YQvikR7Z) (live demo, code private): Turns a STEP assembly into an ISO drawing pack (part drawings, assembly sheet, parts list, report of what the model does not state) in which every printed number is measured twice from different data in the file. A drawing that fails the check is refused, not released. A model may suggest layout changes, but it can never put a number on a sheet.
-- [PDF-Insight: validated document extraction](https://github.com/adagora/PDF-Insight): Inspects PDFs locally, redacts sensitive text and extracts summaries, parties, amounts and dates as validated JSON. Shared Zod schemas connect the React frontend, Cloudflare Worker and Gemini responses. Results: 298 (unit, contract and property tests documented in the repository); 29.1 s (p95 across 20 public uploads in the 6 October 2026 benchmark).
-- [Cairn: process-route analysis](https://manufacturing-tool.onrender.com/) (live demo, code private): Finds where work waits, where it loops, and which route did better on a comparable set of jobs. Every number says how many jobs it comes from and opens the records behind it. The code is private; the live demo runs on public datasets, and its free hosting can take a minute to wake up.
-- [VisualRAG](https://github.com/adagora/visualRAG): Searches technical PDFs using page images and BM25 text retrieval, then answers with citations to source pages.
-- [ai-audit: audit proxy for LLM APIs](https://github.com/adagora/ai-audit): Local proxy for OpenAI and Anthropic APIs. Detects secrets and personal data, redacts sensitive content or blocks requests, and records calls in a hash-chained audit log.
-- [loop-me: employee interviews](https://takt-view.ai.studio/) (live demo, code private): Agent interviews employees and produces automation specifications with ROI estimates.
-- [IntentGauge: evaluation evidence](https://github.com/adagora/IntentGauge): Regression-tested evals for agent behaviour: live runs, case libraries, human review with agreement, and evidence views.
-- [deskhand: helpdesk agent](https://github.com/adagora/deskhand): Helpdesk agent with a reviewer cockpit: approve a refund, replay the decision, inspect cases and health.
+- [Wymiar: verified ISO drawings, FAI & CNC quoting](https://adagora.github.io/#project-wymiar) (live demo, code private): Turns a STEP model into an ISO drawing pack, AS9102 inspection sheet and deterministic CNC quote. Every printed dimension is measured twice from independent geometry data; mismatches block release.
+- [Auditline (ai-audit): LLM security & audit proxy](https://github.com/adagora/auditline): Zero-dependency local proxy for OpenAI and Anthropic APIs. Scans text, images and PDFs for secrets and PII, redacts or blocks (HTTP 409) in ~0.6 ms p50, and writes a tamper-evident hash-chained log.
+- [IntentGauge: agent evals & regression evidence](https://github.com/adagora/IntentGauge): Zero-dependency evaluation harness for AI agents: versioned case libraries, CI pass/fail gates, baseline regression diffs, 95% Wilson bounds and multi-reviewer human calibration (Cohen's κ).
+- [Cairn: deterministic process-route analytics](https://manufacturing-tool.onrender.com/) (live demo, code private): Go analytics engine that pinpoints where jobs wait, loop or incur extra cost. Every claim carries its sample size and drill-down records; an agent-safe JSON CLI prevents invented numbers.
+- [Deskhand: deterministic helpdesk agent](https://github.com/adagora/deskhand): Helpdesk agent where refund math executes in verified Python + TLA+ code, never the model. Durable human approvals, replayable logs and a reviewer cockpit; routes via Auditline and evaluates in IntentGauge.
+- [PDF-Insight: local-redaction PDF extraction](https://github.com/adagora/PDF-Insight): Runs browser-side PDF inspection, OCR and fail-closed secret redaction before Gemini extracts Zod-validated JSON with source-checked amounts, dates and prompt-injection alerts (298 tests).
 
 ## Optional
 
-- [Portfolio page](https://adagora.github.io/): the same content as a web page, with a live commit graph
+- [Portfolio page](https://adagora.github.io/): interactive previews of Wymiar, Auditline, IntentGauge, Cairn, Deskhand and PDF-Insight
 - [GitHub](https://github.com/adagora)
 - [LinkedIn](https://www.linkedin.com/in/adrian-gora/)

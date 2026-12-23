@@ -35,6 +35,7 @@ const FILES = {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const t = (v, lang = 'en') => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en ?? '');
+const kw = (s, lang = 'en') => (Array.isArray(s.keywords) ? s.keywords : (s.keywords?.[lang] ?? s.keywords?.en ?? []));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function fmtDate(d, lang, labels) {
@@ -59,13 +60,13 @@ function deepMerge(base, over) {
 }
 
 const chips = (list, cls = 'chips') => (list?.length ? `<ul class="${cls}">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '');
-const cvStack = (item) => {
-  const stack = item.cvStack ?? item.stack?.slice(0, 3) ?? [];
-  return stack.length ? `<span class="cv-stack">${stack.map((name) => `<span class="stack-badge">${esc(name)}</span>`).join(' ')}</span>` : '';
+const cvStackLine = (item) => {
+  const stack = item.cvStack ?? item.stack?.slice(0, 4) ?? [];
+  return stack.length ? `<span class="cv-stack-inline">${esc(stack.join(' · '))}</span>` : '';
 };
 const external = (url, label, cls = 'link-arrow') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 const linkLabel = (l, lang = 'en') => t(l?.label, lang);
-const RENDER_NOTE = 'Render free tier: first load may take ~30-60\u00a0s';
+const RENDER_NOTE = 'Free tier (~30–60 s wake)';
 const isRenderUrl = (url) => /onrender\.com/i.test(String(url || ''));
 function renderLink(l, cls = 'link-arrow') {
   const a = external(l.url, linkLabel(l), cls);
@@ -97,11 +98,16 @@ function validate(p) {
     if (pr.visibility === 'private' && pr.links?.some((l) => l.url.includes('github.com/adagora'))) {
       errors.push(`${pr.id}: private project links to its repo; visitors would get a 404`);
     }
-    if (pr.media != null) {
-      if (typeof pr.media.url !== 'string' || !/^https:\/\//.test(pr.media.url)) errors.push(`${pr.id}: media.url must be https`);
-      if (typeof pr.media.alt !== 'string' || !pr.media.alt.trim()) errors.push(`${pr.id}: media.alt is required`);
-      if (pr.visibility === 'private' && /github\.com\/[^/]+\/[^/]+/.test(pr.media.url || '')) {
-        errors.push(`${pr.id}: private project media must not point at a GitHub repository`);
+    for (const pv of pr.previews || []) {
+      if (!pv.alt || !pv.alt.trim()) errors.push(`${pr.id}: preview "${pv.label}" requires alt`);
+      if (pv.kind === 'image') {
+        if (!pv.src) errors.push(`${pr.id}: image preview requires src`);
+        else if (!/^https:\/\//.test(pv.src) && !fs.existsSync(abs(pv.src))) {
+          errors.push(`${pr.id}: missing preview file ${pv.src}`);
+        }
+        if (pv.anim && !/^https:\/\//.test(pv.anim) && !fs.existsSync(abs(pv.anim))) {
+          errors.push(`${pr.id}: missing preview animation ${pv.anim}`);
+        }
       }
     }
   }
@@ -120,10 +126,171 @@ function collectUrls(p) {
   const urls = new Set([p.basics.url, ...p.basics.profiles.map((x) => x.url)]);
   for (const pr of p.projects) {
     for (const l of pr.links || []) urls.add(l.url);
-    if (pr.media?.url) urls.add(pr.media.url);
+    if (pr.cvUrl) urls.add(pr.cvUrl);
+    for (const pv of pr.previews || []) {
+      if (pv.src && /^https:\/\//.test(pv.src)) urls.add(pv.src);
+    }
   }
   for (const item of p.alsoLive || []) if (item.url) urls.add(item.url);
   return [...urls];
+}
+
+/* ─── Interactive Preview Widgets ─── */
+
+function renderWidget(name) {
+  if (name === 'auditline-sim') {
+    return `<div class="sim-widget" data-widget="auditline-sim">
+            <div class="sim-bar">
+              <div class="sim-modes" role="group" aria-label="Auditline enforcement mode">
+                <button type="button" class="sim-pill active" data-sim-mode="redact" aria-pressed="true">redact</button>
+                <button type="button" class="sim-pill" data-sim-mode="no-go" aria-pressed="false">no-go</button>
+                <button type="button" class="sim-pill" data-sim-mode="advisory" aria-pressed="false">advisory</button>
+              </div>
+              <div class="sim-cases" role="group" aria-label="Sample request">
+                <button type="button" class="sim-case active" data-sim-case="secrets" aria-pressed="true">Key + IBAN</button>
+                <button type="button" class="sim-case" data-sim-case="injection" aria-pressed="false">Prompt injection</button>
+              </div>
+            </div>
+            <div class="sim-panes">
+              <div class="sim-pane">
+                <div class="sim-pane-head"><span>Outbound agent payload</span><span class="sim-tag" data-sim-status>HTTP 200 · redacted</span></div>
+                <pre class="sim-code" data-sim-out><code>POST /v1/responses  (key: aia-deskhand)
+"Refund booking CW-1002 to <mark class="sim-red">[REDACTED:iban_pl]</mark>
+ using token <mark class="sim-red">[REDACTED:openai_api_key]</mark>"</code></pre>
+              </div>
+              <div class="sim-pane">
+                <div class="sim-pane-head"><span>audit.jsonl · hash-chained</span><span class="sim-tag sim-tag--ok" data-sim-lat>0.62 ms · chain ok</span></div>
+                <pre class="sim-code" data-sim-log><code>{
+  "mode": "redact",
+  "decision": "forward-redacted",
+  "rules": ["iban_pl", "openai_api_key"],
+  "upstream_called": true,
+  "prev": "sha256:3a1e…9f2b",
+  "hash": "sha256:8c4f…d017"
+}</code></pre>
+              </div>
+            </div>
+          </div>`;
+  }
+
+  if (name === 'wymiar-gate') {
+    return `<div class="svg-stage" role="img" aria-label="Wymiar dual-read geometric verification gate: STEP AP242 is measured independently from B-Rep geometry and projected sheet geometry; mismatches refuse release; AI agents over MCP may adjust layout only.">
+            <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" class="gate-svg">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <rect x="20" y="150" width="136" height="82" rx="4" class="g-box" />
+              <text x="88" y="182" text-anchor="middle" class="g-title">STEP AP242</text>
+              <text x="88" y="203" text-anchor="middle" class="g-sub">3D assembly + PMI</text>
+              <text x="88" y="220" text-anchor="middle" class="g-mono">deterministic input</text>
+
+              <path d="M156 176 L212 122" class="g-edge" marker-end="url(#arr)" />
+              <path d="M156 206 L212 260" class="g-edge" marker-end="url(#arr)" />
+
+              <rect x="216" y="76" width="174" height="84" rx="4" class="g-box" />
+              <text x="303" y="106" text-anchor="middle" class="g-title">Read A · B-Rep</text>
+              <text x="303" y="126" text-anchor="middle" class="g-sub">OpenCASCADE faces, holes</text>
+              <text x="303" y="144" text-anchor="middle" class="g-mono">source of truth</text>
+
+              <rect x="216" y="222" width="174" height="84" rx="4" class="g-box" />
+              <text x="303" y="252" text-anchor="middle" class="g-title">Read B · Sheet</text>
+              <text x="303" y="272" text-anchor="middle" class="g-sub">2D projected dimensions</text>
+              <text x="303" y="290" text-anchor="middle" class="g-mono">independent re-read</text>
+
+              <path d="M390 118 L442 172" class="g-edge" marker-end="url(#arr)" />
+              <path d="M390 264 L442 210" class="g-edge" marker-end="url(#arr)" />
+
+              <rect x="446" y="142" width="124" height="98" rx="4" class="g-box g-box--accent" />
+              <text x="508" y="174" text-anchor="middle" class="g-title g-accent">Check Gate</text>
+              <text x="508" y="196" text-anchor="middle" class="g-mono">|A − B| ≤ ε</text>
+              <text x="508" y="216" text-anchor="middle" class="g-sub">0 invented defaults</text>
+              <text x="508" y="232" text-anchor="middle" class="g-sub">all PMI accounted</text>
+
+              <path d="M570 174 L616 116" class="g-edge g-edge--ok" marker-end="url(#arr)" />
+              <path d="M570 212 L616 266" class="g-edge g-edge--bad" marker-end="url(#arr)" />
+
+              <rect x="620" y="72" width="124" height="84" rx="4" class="g-box g-box--ok" />
+              <text x="682" y="102" text-anchor="middle" class="g-title">Release Pack</text>
+              <text x="682" y="122" text-anchor="middle" class="g-sub">ISO + FAI + Quote</text>
+              <text x="682" y="140" text-anchor="middle" class="g-mono">signed AP242</text>
+
+              <rect x="620" y="226" width="124" height="84" rx="4" class="g-box g-box--bad" />
+              <text x="682" y="256" text-anchor="middle" class="g-title">Refuse Sheet</text>
+              <text x="682" y="276" text-anchor="middle" class="g-sub">Blocker report</text>
+              <text x="682" y="294" text-anchor="middle" class="g-mono">never released</text>
+
+              <rect x="20" y="346" width="724" height="68" rx="4" class="g-box g-box--dashed" />
+              <text x="382" y="372" text-anchor="middle" class="g-mono g-accent">MCP AGENT BOUNDARY</text>
+              <text x="382" y="395" text-anchor="middle" class="g-sub">AI agents propose layout via MCP only: never set dimensions or sign off.</text>
+            </svg>
+          </div>`;
+  }
+
+  if (name === 'cairn-cli') {
+    return `<div class="sim-widget" data-widget="cairn-cli">
+            <div class="sim-bar">
+              <div class="sim-modes" role="group" aria-label="Cairn CLI query">
+                <button type="button" class="sim-pill active" data-cairn-q="bottleneck" aria-pressed="true">cairn bottleneck</button>
+                <button type="button" class="sim-pill" data-cairn-q="refused" aria-pressed="false">unsupported question</button>
+              </div>
+              <span class="sim-tag sim-tag--ok">1 JSON envelope / call</span>
+            </div>
+            <div class="sim-panes sim-panes--single">
+              <div class="sim-pane">
+                <div class="sim-pane-head"><span data-cairn-cmd>$ cairn query --metric extra_cost --format agent-json</span><span class="sim-tag" data-cairn-badge>quotable: true</span></div>
+                <pre class="sim-code" data-cairn-out><code>{
+  "claim": "Item 22423 incurs 18.00 extra cost before hop 20719",
+  "sample_size": 196,
+  "basis": "comparable_routes_same_window",
+  "quotable": true,
+  "evidence_url": "/records?node=22423&amp;next=20719",
+  "caveats": ["Excludes 4 jobs missing exit timestamps"],
+  "refused_questions": []
+}</code></pre>
+              </div>
+            </div>
+          </div>`;
+  }
+  return '';
+}
+
+function renderPreviewStage(pr, eager) {
+  const previews = pr.previews || [];
+  if (!previews.length) return '';
+  const tabs = previews.length > 1
+    ? `<div class="pv-tabs" role="tablist" aria-label="${esc(t(pr.name))} views">${previews.map((pv, i) => `<button type="button" class="pv-tab${i === 0 ? ' active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-pv-idx="${i}">${esc(pv.label)}</button>`).join('')}</div>`
+    : `<span class="pv-label">${esc(previews[0].label)}</span>`;
+
+  const panels = previews.map((pv, i) => {
+    const hidden = i === 0 ? '' : ' hidden';
+    if (pv.kind === 'interactive') {
+      return `<div class="pv-panel" role="tabpanel" data-pv-panel="${i}"${hidden}>${renderWidget(pv.widget)}</div>`;
+    }
+    const loadAttr = i === 0 ? (eager ? 'loading="eager" fetchpriority="high"' : 'loading="eager"') : 'loading="lazy"';
+    const playBtn = pv.anim
+      ? `<button type="button" class="pv-play" data-anim-src="${esc(pv.anim)}" data-still-src="${esc(pv.src)}" aria-pressed="false"><span class="pv-play-ic" aria-hidden="true">▶</span> <span class="pv-play-txt">Play walkthrough</span></button>`
+      : '';
+    return `<div class="pv-panel pv-panel--img" role="tabpanel" data-pv-panel="${i}"${hidden}>
+            <img class="pv-img" src="${esc(pv.src)}" width="${pv.width || 1200}" height="${pv.height || 750}" alt="${esc(pv.alt)}" ${loadAttr} decoding="async" data-zoom-src="${esc(pv.src)}" data-zoom-caption="${esc(`${t(pr.name)} — ${pv.label}`)}" />
+            <div class="pv-controls">
+              ${playBtn}
+              <button type="button" class="pv-zoom" aria-label="Expand preview: ${esc(pv.label)}" title="Expand preview">⤢</button>
+            </div>
+          </div>`;
+  }).join('\n          ');
+
+  return `
+          <div class="pv-frame" data-pv-group="${esc(pr.id)}">
+            <div class="pv-chrome">
+              <span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              ${tabs}
+            </div>
+            <div class="pv-viewport">
+              ${panels}
+            </div>
+          </div>`;
 }
 
 /* ─── Site regions (index.html) ─── */
@@ -133,13 +300,14 @@ function siteRegions(p) {
   const L = p.labels.en;
   const base = p.meta.canonical;
   const featured = p.projects.filter((x) => x.tier === 'featured');
+  const primary = featured.filter((x) => x.layout !== 'secondary');
+  const secondary = featured.filter((x) => x.layout === 'secondary');
   const priv = p.projects.filter((x) => x.tier === 'private');
   const earlier = p.projects.filter((x) => x.tier === 'earlier');
-  const profileFacts = b.titleBlock.filter((fact) => ['Focus', 'Stack', 'Domain', 'Languages'].includes(fact.label));
   const current = p.work[0];
   const mail = `mailto:${b.email}`;
   const byNet = Object.fromEntries(b.profiles.map((x) => [x.network, x.url]));
-  const title = `${b.name} · AI Engineer (LLM, RAG, agents) · Poland`;
+  const title = `${b.name} · AI Engineer (LLM, RAG, agents, evals) · Poland`;
   const description = `${t(b.headline)}. ${t(b.availability.text)}.`;
 
   const person = {
@@ -156,8 +324,8 @@ function siteRegions(p) {
     address: { '@type': 'PostalAddress', addressCountry: b.location.countryCode },
     ...(current.endDate ? {} : { worksFor: { '@type': 'Organization', name: current.company } }),
     ...(b.phone && { telephone: b.phone }),
-    hasOccupation: { '@type': 'Occupation', name: b.label, skills: p.skills.slice(0, 4).flatMap((s) => s.keywords).join(', ') },
-    knowsAbout: p.skills.flatMap((s) => s.keywords),
+    hasOccupation: { '@type': 'Occupation', name: b.label, skills: p.skills.slice(0, 4).flatMap((s) => kw(s, 'en')).join(', ') },
+    knowsAbout: p.skills.flatMap((s) => kw(s, 'en')),
     knowsLanguage: p.languages.map((l) => ({ '@type': 'Language', name: t(l.language) })),
     alumniOf: p.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: t(e.institution) })),
     award: p.awards.map((a) => t(a.title)),
@@ -205,31 +373,30 @@ function siteRegions(p) {
     <section id="top" class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="status"><span class="pulse" aria-hidden="true"></span>${esc(t(b.availability.short))} · ${esc(t(b.location.region))}<span class="status-extra">&nbsp;· remote or hybrid</span></p>
+          <p class="status"><span class="pulse" aria-hidden="true"></span>${esc(t(b.availability.text))}</p>
           <h1 class="hero-name">${esc(b.name)}</h1>
           <p class="hero-role">${esc(b.label)}</p>
           <p class="hero-engagement">${esc(t(b.engagement))}</p>
           <p class="hero-tagline">${esc(t(b.tagline))}</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="${FILES.pdfEn}" download>CV EN <span class="btn-note">PDF</span></a>
-            <a class="btn" href="${mail}">Email me</a>
+            <a class="btn" href="${mail}">Email</a>
             ${b.phone ? `<a class="btn" href="tel:${esc(b.phone.replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''}
-            ${external(byNet.LinkedIn, 'LinkedIn', 'btn btn-ghost')}
             ${external(byNet.GitHub, 'GitHub', 'btn btn-ghost')}
+            ${external(byNet.LinkedIn, 'LinkedIn', 'btn btn-ghost')}
           </div>
-          <p class="hero-alt"><a href="${FILES.pdfPl}" download>CV PL (PDF)</a> · <a href="${FILES.htmlPl}">CV PL online</a></p>
+          <p class="hero-alt"><a href="${FILES.pdfPl}" download>CV PL (PDF)</a> · <a href="${FILES.htmlPl}">CV PL online</a> · <a href="#projects">Jump to interactive app previews ↓</a></p>
         </div>
         <aside class="titleblock" aria-label="Profile at a glance">
-          <div class="tb-photo"><img src="${esc(b.image)}" alt="Portrait of ${esc(b.name)}" width="1373" height="1824" /></div>
+          <div class="tb-photo"><img src="${esc(b.image)}" alt="Portrait of ${esc(b.name)}" width="600" height="797" /></div>
           <dl class="tb">
-            ${profileFacts.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join('\n            ')}
+            ${b.titleBlock.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join('\n            ')}
           </dl>
           <p class="tb-foot"><span>Sheet 1 of 1</span><span>Rev. ${esc(p.meta.updated)}</span></p>
         </aside>
       </div>
     </section>`;
 
-  // The career reads as a process route: each station links to the section that backs it.
   const { route } = p.about;
   const about = `
     <section id="about" class="about" aria-labelledby="about-title">
@@ -246,56 +413,70 @@ function siteRegions(p) {
 
   const delivery = `
     <section id="delivery" class="section">
-      ${sectionHead('01', current.endDate ? 'Most recent role' : 'Current role', `Shipped at ${current.company}`,
+      ${sectionHead('01', current.endDate ? 'Most recent role' : 'Current role', `Built at ${current.company}`,
         `${esc(current.position)}, ${esc(range(current.startDate, current.endDate, 'en', L))}. ${esc(t(current.summary))}`)}
       <ol class="callouts">
-        ${current.highlights.map((h, i) => `<li class="callout">
+        ${current.highlights.map((h, i) => {
+          const rel = h.relatedProject ? ` <a class="inline-jump" href="#project-${esc(h.relatedProject)}">Preview below ↓</a>` : '';
+          return `<li class="callout">
           <span class="balloon" aria-hidden="true">${i + 1}</span>
           <h3>${esc(t(h.title))}</h3>
-          <p>${esc(t(h.text))}</p>
+          <p>${esc(t(h.text))}${rel}</p>
           ${chips(h.stack)}
-        </li>`).join('\n        ')}
+        </li>`;
+        }).join('\n        ')}
       </ol>
     </section>`;
 
-  // Bullets and credit fold behind a toggle so a card reads as summary, numbers, stack, link.
-  const projectCard = (pr, size) => {
+  const projectCard = (pr, cls, eager = false) => {
     const bullets = pr.bullets ? `<ul class="bullets">${pr.bullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     const credit = pr.credit ? `<p class="credit">${esc(pr.credit).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>` : '';
-    // Public code is the norm here, so only the exceptions carry a badge.
-    const badge = pr.visibility === 'public' ? '' : `<span class="badge">${pr.links?.length ? 'Live demo · private code' : 'Private repo'}</span>`;
-    const media = pr.media?.url
-      ? `\n          <img class="project-media" src="${esc(pr.media.url)}" alt="${esc(pr.media.alt || '')}" loading="lazy" decoding="async" />`
-      : '';
-    return `<article id="project-${pr.id}" class="project project--${size}">
+    const badges = [];
+    if (pr.visibility !== 'public') badges.push(`<span class="badge">${pr.links?.length ? 'Live demo · private code' : 'Private repo'}</span>`);
+    if (pr.ecosystem === 'agent-stack') badges.push('<span class="badge badge--accent">Verified Agent Stack</span>');
+    const preview = renderPreviewStage(pr, eager);
+    return `<article id="project-${pr.id}" class="project ${cls}">
           <div class="project-head">
-            ${badge}
+            ${badges.length ? `<div class="project-badges">${badges.join('')}</div>` : ''}
             <h3>${esc(t(pr.name))}</h3>
-          </div>
-          <p class="project-summary">${esc(t(pr.summary))}</p>${media}
+          </div>${preview}
+          <p class="project-summary">${esc(t(pr.summary))}</p>
           ${pr.metrics ? `<dl class="metrics">${pr.metrics.map((m) => `<div><dt>${esc(m.value)}</dt><dd>${esc(m.label)}</dd></div>`).join('')}</dl>` : ''}
-          ${bullets ? `<details class="fold"><summary>How it works</summary>${bullets}${credit}</details>` : credit}
+          ${bullets ? `<details class="fold"><summary>Technical details</summary>${bullets}${credit}</details>` : credit}
           <div class="project-foot">
             ${chips(pr.stack)}
-            ${(pr.links || []).map((l) => renderLink(l)).join('')}
+            <div class="project-links">${(pr.links || []).map((l) => renderLink(l)).join('')}</div>
           </div>
         </article>`;
   };
 
   const projects = `
     <section id="projects" class="section">
-      ${sectionHead('02', 'Selected projects', 'Projects you can check',
-        'Each one links to its code or a running demo. Private repositories and additional projects are folded below.')}
-      <div class="projects-featured">
-        ${featured.map((pr, i) => projectCard(pr, i < 2 || pr.media ? 'xl' : 'md')).join('\n        ')}
+      ${sectionHead('02', 'Selected projects', 'Applications & interactive previews',
+        'Inspect the working interfaces right here, toggle live views, or open the code and demos directly.')}
+      <div class="stack-banner" role="note" aria-label="Connected verified AI agent stack">
+        <span class="stack-banner-label">Connected open-source stack</span>
+        <div class="stack-flow">
+          <a href="#project-deskhand"><strong>Deskhand</strong> <span>Helpdesk agent</span></a>
+          <span class="stack-arrow" aria-hidden="true">→</span>
+          <a href="#project-auditline"><strong>Auditline</strong> <span>0.6 ms security proxy</span></a>
+          <span class="stack-arrow" aria-hidden="true">→</span>
+          <a href="#project-intentgauge"><strong>IntentGauge</strong> <span>Regression evals</span></a>
+        </div>
+      </div>
+      <div class="projects-grid projects-primary">
+        ${primary.map((pr, i) => projectCard(pr, 'project--primary', i < 2)).join('\n        ')}
+      </div>
+      <div class="projects-grid projects-secondary">
+        ${secondary.map((pr) => projectCard(pr, 'project--secondary', false)).join('\n        ')}
       </div>${alsoLiveBlock(p)}
       <details class="more-projects">
         <summary><span class="more-title">More projects</span><span class="more-meta">${priv.length} private repositories · ${earlier.length} additional projects</span></summary>
-        <h3 class="subhead">Private repositories, shown on a call</h3>
+        <h3 class="subhead">Private repositories (code shown on a call)</h3>
         <div class="projects-private">
-          ${priv.map((pr) => projectCard(pr, 'sm')).join('\n          ')}
+          ${priv.map((pr) => projectCard(pr, 'project--sm', false)).join('\n          ')}
         </div>
-        <h3 class="subhead">Additional projects</h3>
+        <h3 class="subhead">Additional public projects</h3>
         <ul class="earlier">
           ${earlier.map((pr) => `<li><a href="${esc(pr.links[0].url)}" target="_blank" rel="noopener">${esc(t(pr.name))}</a><span class="earlier-sum">${esc(t(pr.summary))}${pr.links.slice(1).map((l) => ` ${renderLink(l, '')}`).join('')}</span><span class="earlier-stack">${esc(pr.stack.join(' · '))}</span></li>`).join('\n          ')}
         </ul>
@@ -312,7 +493,7 @@ function siteRegions(p) {
           <div class="tl-when">${esc(range(current.startDate, current.endDate, 'en', L))}</div>
           <div class="tl-body">
             <h3>${esc(current.position)} <span class="at">${esc(current.company)}</span></h3>
-            <p class="tl-note">${esc(t(current.summary))} <a href="#delivery">The five tools</a>.</p>
+            <p class="tl-note">${esc(t(current.summary))} <a href="#delivery">See the 5 internal tools above ↑</a>.</p>
           </div>
         </li>
         ${others.map((w) => `<li id="experience-${w.id}" class="tl-item">
@@ -326,7 +507,7 @@ function siteRegions(p) {
           <div class="tl-when">${esc(range(cad[cad.length - 1].startDate, cad[0].endDate, 'en', L))}</div>
           <div class="tl-body">
             <h3>Product and CAD engineering <span class="at">${esc(cad.map((w) => w.company).join(' · '))}</span></h3>
-            <p class="tl-note">Three and a half years in the automotive supply chain: CATIA V5, NX, GD&amp;T, BOM and D-FMEA.</p>
+            <p class="tl-note">Three and a half years in the automotive supply chain: CATIA V5, Siemens NX, GD&amp;T, BOM and D-FMEA.</p>
             <ul>${cad.map((w) => `<li><strong>${esc(w.position)}, ${esc(w.company)}${w.location ? ` (${esc(w.location)})` : ''}, ${esc(range(w.startDate, w.endDate, 'en', L))}.</strong> ${esc(t(w.highlights[0].text))}</li>`).join('')}</ul>
           </div>
         </li>
@@ -337,7 +518,7 @@ function siteRegions(p) {
     <section id="skills" class="section">
       ${sectionHead('04', 'Toolbox', 'Skills')}
       <div class="skill-groups">
-        ${p.skills.map((s) => `<div class="skill-group"><h3>${esc(t(s.name))}</h3>${chips(s.keywords)}</div>`).join('\n        ')}
+        ${p.skills.map((s) => `<div class="skill-group"><h3>${esc(t(s.name))}</h3>${chips(kw(s, 'en'))}</div>`).join('\n        ')}
       </div>
     </section>`;
 
@@ -347,7 +528,7 @@ function siteRegions(p) {
       <div class="bg-grid">
         <div><h3>${L.education}</h3><ul class="plain">${p.education.map((e) => `<li><strong>${esc(t(e.institution))}</strong><span>${esc(t(e.studyType))}, ${esc(t(e.area))} · ${esc(e.startDate === e.endDate ? e.startDate : `${e.startDate}–${e.endDate}`)}</span></li>`).join('')}</ul></div>
         <div><h3>${L.languages}</h3><ul class="plain">${p.languages.map((l) => `<li><strong>${esc(t(l.language))}</strong><span>${esc(t(l.fluency))}</span></li>`).join('')}</ul></div>
-        <div><h3>${L.certificates}</h3><ul class="plain">${p.certificates.map((c) => `<li><strong>${esc(c.name)}</strong>${c.issuer ? `<span>${esc(c.issuer)}${c.date ? `, ${esc(c.date)}` : ''}</span>` : ''}</li>`).join('')}</ul></div>
+        <div><h3>${L.certificates}</h3><ul class="plain">${p.certificates.map((c) => `<li><strong>${esc(t(c.name))}</strong>${c.issuer ? `<span>${esc(c.issuer)}${c.date ? `, ${esc(c.date)}` : ''}</span>` : ''}</li>`).join('')}</ul></div>
         <div><h3>${L.awards}</h3><ul class="plain">${p.awards.map((a) => `<li><strong>${esc(t(a.title))}</strong><span>${esc(a.date)}</span></li>`).join('')}${p.publications.map((x) => `<li><strong>${esc(x.name)}</strong><span>${esc(t(x.role))}</span></li>`).join('')}</ul></div>
       </div>
     </section>`;
@@ -361,24 +542,24 @@ function siteRegions(p) {
           <div><dt>${L.availability}</dt><dd>${esc(t(b.availability.text))}</dd></div>
           <div><dt>Location and mode</dt><dd>${esc(t(b.location.region))} · ${esc(t(b.workMode))}</dd></div>
           <div><dt>Contract</dt><dd>${esc(t(b.contract))}</dd></div>
-          <div><dt>Languages</dt><dd>${esc(p.languages.map((l) => `${t(l.language)} ${t(l.fluency).replace(/^.*?\((.*)\)$/, '$1')}`).join(' · '))}</dd></div>
-          <div><dt>Contact</dt><dd><a href="${mail}">${esc(b.email)}</a>${b.phone ? ` · <a href="tel:${esc(b.phone.replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''} · <a href="${esc(byNet.LinkedIn)}" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+          <div><dt>Languages</dt><dd>${esc(p.languages.map((l) => `${t(l.language)} — ${t(l.fluency)}`).join(' · '))}</dd></div>
+          <div><dt>Contact</dt><dd><a href="${mail}">${esc(b.email)}</a>${b.phone ? ` · <a href="tel:${esc(b.phone.replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''} · <a href="${esc(byNet.GitHub)}" target="_blank" rel="noopener">GitHub</a> · <a href="${esc(byNet.LinkedIn)}" target="_blank" rel="noopener">LinkedIn</a></dd></div>
         </dl>
         <div class="machine">
           <h3>Machine-readable versions</h3>
           <p>The same profile as files, for applicant tracking systems and AI assistants.</p>
           <ul class="files">
+            <li><a href="${FILES.pdfEn}" download><code>CV-EN.pdf</code></a><span>Print CV, English (2 A4 pages)</span></li>
+            <li><a href="${FILES.pdfPl}" download><code>CV-PL.pdf</code></a><span>Print CV, Polish (2 A4 pages)</span></li>
             <li><a href="${FILES.mdEn}"><code>/cv.md</code></a><span>Full CV in Markdown</span></li>
             <li><a href="${FILES.mdPl}"><code>/cv.pl.md</code></a><span>CV po polsku, Markdown</span></li>
             <li><a href="resume.json"><code>/resume.json</code></a><span>JSON Resume 1.0 schema</span></li>
             <li><a href="llms.txt"><code>/llms.txt</code></a><span>Summary for language models</span></li>
-            <li><a href="${FILES.pdfEn}" download><code>CV-EN.pdf</code></a><span>Print CV, English</span></li>
-            <li><a href="${FILES.pdfPl}" download><code>CV-PL.pdf</code></a><span>Print CV, Polish</span></li>
           </ul>
         </div>
       </div>
       <div class="cta-band">
-        <p>If you are hiring for an AI engineering role, write to me and I will send a short walkthrough of the work that fits it.</p>
+        <p>Hiring for an AI engineering role? Send a note and I will share a brief walkthrough of the most relevant system.</p>
         <a class="btn btn-primary" href="${mail}">Email me</a>
       </div>
     </section>`;
@@ -387,7 +568,14 @@ function siteRegions(p) {
   <footer class="footer">
     <span>© ${p.meta.updated.slice(0, 4)} ${esc(b.name)} · generated from <a href="https://github.com/adagora/adagora.github.io/blob/master/data/profile.json" target="_blank" rel="noopener">data/profile.json</a> · updated ${esc(p.meta.updated)}</span>
     <span class="footer-links"><a href="${mail}">Email</a>${b.profiles.map((x) => external(x.url, x.network, '')).join('')}</span>
-  </footer>`;
+  </footer>
+  <dialog id="lightbox" class="lightbox" aria-label="Expanded application preview">
+    <div class="lightbox-head">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+    </div>
+    <img id="lightbox-img" alt="" />
+  </dialog>`;
 
   return { head, hero, about, delivery, projects, experience, skills, activity: activitySection(), background, recruiters, footer };
 }
@@ -397,7 +585,7 @@ function alsoLiveBlock(p) {
   if (!items.length) return '';
   return `
       <div class="also-live">
-        <h3 class="also-live-title">Also live <span lang="pl">także na żywo</span></h3>
+        <h3 class="also-live-title">Also live (WebGL side projects)</h3>
         <ul class="also-live-list">
           ${items.map((item) => `<li><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(t(item.name))} <span aria-hidden="true">↗</span></a><span class="also-live-sum">${esc(t(item.summary))}</span></li>`).join('\n          ')}
         </ul>
@@ -438,12 +626,13 @@ function heatmapCells(days) {
   return cells;
 }
 
-function capFeed(items, maxPerRepo = 2, limit = 25) {
+function capFeed(items, maxPerRepo = 2, limit = 16) {
   const sorted = [...(items || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
   const seen = new Set();
   const counts = new Map();
   const out = [];
   for (const item of sorted) {
+    if (item.private === true) continue;
     const key = item.sha ? `sha:${item.sha}` : `${item.type || 'commit'}|${item.repo}|${item.date}|${item.message || item.title || ''}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -463,6 +652,7 @@ const ICON_PR = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentCo
 function activitySection() {
   const stats = readJson('data/commit-stats.json');
   const feed = readJson('data/recent-activity.json');
+  assertActivitySafe(feed?.items || []);
   const days = stats?.days && typeof stats.days === 'object' ? stats.days : {};
   const cells = heatmapCells(days);
   const dayKeys = Object.keys(days).sort();
@@ -493,20 +683,15 @@ function activitySection() {
     const label = `${HEAT_MONTHS[Number(m) - 1]} ${y}`;
     return `<tr><th scope="row">${label}</th><td>${grouped(count)}</td></tr>`;
   }).join('');
-  const range = dayKeys.length ? `${fmtIso(dayKeys[0])} to ${fmtIso(dayKeys[dayKeys.length - 1])}` : 'the recorded period';
+  const periodRange = dayKeys.length ? `${fmtIso(dayKeys[0])} to ${fmtIso(dayKeys[dayKeys.length - 1])}` : 'the recorded period';
   const generated = feed?.generated || stats?.generated;
   const items = capFeed(feed?.items);
-  assertActivitySafe(items);
-  const rows = items.map((item) => {
+  const renderRow = (item) => {
     const isPr = item.type === 'pr';
     const text = esc(isPr ? item.title : item.message);
-    const isPrivate = item.private === true;
-    const url = !isPrivate && typeof item.url === 'string' && item.url.startsWith('https://') ? item.url : '';
+    const url = typeof item.url === 'string' && item.url.startsWith('https://') ? item.url : '';
     const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : text;
     const repo = esc(String(item.repo || '').replace(/^adagora\//, ''));
-    const day = String(item.date || '').slice(0, 10);
-    const dayCount = Number(days[day]);
-    const countBit = Number.isFinite(dayCount) ? `<span>${grouped(dayCount)} that day</span>` : '';
     return `<div class="shipstream-item">
           <span class="shipstream-icon ${isPr ? 'pr' : 'commit'}">${isPr ? ICON_PR : ICON_COMMIT}</span>
           <div>
@@ -514,29 +699,31 @@ function activitySection() {
             <div class="shipstream-meta">
               <span>${repo}</span>
               ${isPr ? '<span class="shipstream-badge merged">merged</span>' : ''}
-              ${isPrivate ? '<span class="shipstream-badge private">private repo</span>' : ''}
               <span>${esc(fmtIso(item.date))}</span>
-              ${countBit}
             </div>
           </div>
         </div>`;
-  }).join('\n        ');
-  const hidden = rows ? '' : '<div class="shipstream-empty">No recent commits in the latest snapshot. <a href="https://github.com/adagora?tab=overview">View public activity on GitHub</a>.</div>';
+  };
+  const topRows = items.slice(0, 4).map(renderRow).join('\n        ');
+  const moreRows = items.length > 4
+    ? `\n        <details class="activity-more"><summary>More public commits (${items.length - 4})</summary>\n        ${items.slice(4).map(renderRow).join('\n        ')}\n        </details>`
+    : '';
+  const empty = '<div class="shipstream-empty">No recent public commits in the latest snapshot. <a href="https://github.com/adagora?tab=overview">View public activity on GitHub</a>.</div>';
 
-  const html = `
+  return `
     <section id="activity" class="section" data-static="true">
       <header class="section-head">
         <p class="kicker"><span class="sheet">05</span>Proof of work</p>
         <h2>Commit activity</h2>
-        <p class="lede">Every commit across public and private repositories over the recorded period, refreshed daily by a GitHub Action. Private repositories contribute the date, the day's count, the repository name and the commit headline only.</p>
+        <p class="lede">Daily commit counts across public and private repositories, refreshed by GitHub Actions. Recent work below lists public repositories only.</p>
       </header>
       <div class="panel graph-panel">
         <div class="graph-header">
           <span class="graph-title">Commit log</span>
-          <span class="graph-total"><strong>${grouped(total)}</strong> commits in the recorded period</span>
+          <span class="graph-total"><strong>${grouped(total)}</strong> commits in the last 12 months</span>
         </div>
         <p class="graph-hint" id="graph-hint">One cell is one day. Darker cells are busier days.</p>
-        <div class="heatmap" style="--weeks:${weeks}" role="img" aria-label="Daily commits from ${esc(range)}">
+        <div class="heatmap" style="--weeks:${weeks}" role="img" aria-label="Daily commits from ${esc(periodRange)}">
           <div class="heatmap-months" aria-hidden="true">${monthRow}</div>
           <div class="heatmap-dow" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
           <div class="heatmap-grid" aria-hidden="true">${grid}</div>
@@ -547,36 +734,25 @@ function activitySection() {
           <span>More</span>
           ${stats?.repoCount ? `<span class="graph-source">across ${esc(String(stats.repoCount))} repositories</span>` : ''}
         </div>
-        <p id="graph-summary" role="status">${grouped(total)} commits from ${esc(range)}. Includes public and private repositories; monthly totals below.</p>
+        <p id="graph-summary" role="status">${grouped(total)} commits from ${esc(periodRange)}. Includes aggregate private counts; monthly totals below.</p>
         <details class="monthly-activity"><summary>Monthly totals</summary><table><caption>Commits by month, including partial months</caption><thead><tr><th scope="col">Month</th><th scope="col">Commits</th></tr></thead><tbody>${monthTable}</tbody></table></details>
       </div>
       <div class="panel shipstream">
         <div class="shipstream-head">
-          <h3>Recent work</h3>
-          <span class="shipstream-footer">${generated ? `Updated ${esc(fmtIso(generated))} by a GitHub Action` : ''}</span>
+          <h3>Recent public work</h3>
+          <span class="shipstream-footer">${generated ? `Updated ${esc(fmtIso(generated))} by GitHub Actions` : ''}</span>
         </div>
         <div class="shipstream-feed" id="shipstream-feed" data-static="true">
-          ${rows || hidden}
+          ${items.length ? topRows + moreRows : empty}
         </div>
       </div>
     </section>`;
-  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-  for (const item of items) {
-    if (item.private !== true || !item.repo) continue;
-    if (hrefs.some((href) => href.includes(`github.com/${item.repo}`))) {
-      throw new Error(`activity HTML links private repo ${item.repo}`);
-    }
-  }
-  return html;
 }
 
 function assertActivitySafe(items) {
-  const htmlProbe = JSON.stringify(items);
   for (const item of items) {
-    if (item.private !== true) continue;
-    if (item.url) throw new Error(`activity item for private repo ${item.repo} still has a url`);
-    if (item.repo && htmlProbe.includes(`github.com/${item.repo}`)) {
-      throw new Error(`activity data links private repo ${item.repo}`);
+    if (item.private === true) {
+      throw new Error(`refusing to publish private activity item from ${item.repo}`);
     }
     for (const key of ['files', 'patch', 'diff', 'filename']) {
       if (key in item) throw new Error(`activity item exposes ${key}`);
@@ -611,8 +787,9 @@ function cvHtml(p, lang, variant) {
   const b = p.basics;
   const L = p.labels[lang];
   const css = fs.readFileSync(abs('css/cv.css'), 'utf8');
+  const showPhoto = variant?.photo !== false;
   const img = abs(b.image);
-  const photo = fs.existsSync(img) ? `data:image/jpeg;base64,${fs.readFileSync(img).toString('base64')}` : '';
+  const photo = showPhoto && fs.existsSync(img) ? `data:image/jpeg;base64,${fs.readFileSync(img).toString('base64')}` : '';
   const byNet = Object.fromEntries(b.profiles.map((x) => [x.network, x.url]));
   const strip = (u) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
   const focus = variant?.focusTags;
@@ -620,15 +797,17 @@ function cvHtml(p, lang, variant) {
   const rest = p.work.slice(1).filter((w) => w.group !== 'cad');
   const cad = p.work.filter((w) => w.group === 'cad');
   const projects = sortByFocus(cvProjects(p, variant), focus);
-  // github.com/o/repo/tree/<branch>/a/b → "github.com/o/repo (a/b)"
+  const stackLabel = lang === 'pl' ? 'Technologie' : 'Tech';
   const linkText = (u) => {
     const m = strip(u).match(/^(github\.com\/[^/]+\/[^/]+)\/tree\/.*\/([^/]+\/[^/]+)$/);
     return m ? `${m[1]} (${m[2]})` : strip(u).replace(/\?.*$/, '');
   };
 
+  const jobStack = (list) => (list?.length ? `<p class="job-stack"><span>${stackLabel}:</span> ${esc(list.join(', '))}</p>` : '');
   const job = (w, bullets) => `<div class="job">
       <div class="job-head"><h3>${esc(w.position)} <span>· ${esc(w.company)}</span></h3><span class="when">${esc(range(w.startDate, w.endDate, lang, L))}</span></div>
       ${bullets.length ? `<ul>${bullets.map((h) => `<li>${esc(t(h.cvText ?? h.text, lang))}</li>`).join('')}</ul>` : ''}
+      ${jobStack(w.stack)}
     </div>`;
 
   return `<!DOCTYPE html>
@@ -648,15 +827,16 @@ ${css}</style>
 <body>
 <main class="sheet">
   <header class="cv-head">
-    <div>
+    <div class="cv-head-copy">
       <h1>${esc(b.name)}</h1>
       <p class="headline">${esc(t(b.headline, lang))}</p>
       <p class="contact">
-        <a href="mailto:${esc(b.email)}">${esc(b.email)}</a>${b.phone ? ` | <a href="tel:${esc(b.phone.replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''} |
-        <a href="${esc(b.url)}">${esc(strip(b.url))}</a> |
+        <a href="mailto:${esc(b.email)}">${esc(b.email)}</a>${b.phone ? ` · <a href="tel:${esc(b.phone.replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''}<br />
+        <a href="${esc(b.url)}">${esc(strip(b.url))}</a> ·
+        <a href="${esc(byNet.GitHub)}">${esc(strip(byNet.GitHub))}</a> ·
         <a href="${esc(byNet.LinkedIn)}">${esc(strip(byNet.LinkedIn))}</a>
       </p>
-      <p class="avail">${esc(t(b.engagement, lang))}</p>
+      <p class="avail">${esc(t(b.engagement, lang))} · ${esc(t(b.availability.short, lang))}</p>
     </div>
     ${photo ? `<img class="photo" src="${photo}" alt="${esc(b.name)}" />` : ''}
   </header>
@@ -671,49 +851,51 @@ ${css}</style>
     <div class="job">
       <div class="job-head"><h3>${esc(current.position)} <span>· ${esc(current.company)}</span></h3><span class="when">${esc(range(current.startDate, current.endDate, lang, L))}</span></div>
       <p class="job-sum">${esc(t(current.summary, lang))}</p>
-      <ul>${sortByFocus(current.highlights, focus).map((h) => `<li><strong>${esc(t(h.title, lang))}:</strong> ${esc(t(h.text, lang))}${cvStack(h)}</li>`).join('')}</ul>
+      <ul>${sortByFocus(current.highlights, focus).map((h) => `<li><strong>${esc(t(h.title, lang))}:</strong> ${esc(t(h.cvText ?? h.text, lang))}</li>`).join('')}</ul>
+      ${jobStack(current.stack)}
+    </div>
+    ${rest.map((w) => job(w, w.highlights)).join('\n    ')}
+    <div class="job page-two-start">
+      <div class="job-head"><h3>${L.earlierCad} <span>· ${esc(cad.map((w) => w.company).join(', '))}</span></h3><span class="when">${esc(range(cad[cad.length - 1].startDate, cad[0].endDate, lang, L))}</span></div>
+      <ul>${cad.map((w) => `<li><strong>${esc(w.position)}, ${esc(w.company)}.</strong> ${esc(t(w.highlights[0].cvText ?? w.highlights[0].text, lang))}</li>`).join('')}</ul>
+      ${jobStack(lang === 'pl' ? ['CATIA V5', 'Siemens NX', 'GD&T', 'BOM', 'D-FMEA', 'Tworzywa sztuczne'] : ['CATIA V5', 'Siemens NX', 'GD&T', 'BOM', 'D-FMEA', 'Plastics'])}
     </div>
   </section>
 
   <section>
     <h2>${L.projects}</h2>
-    ${projects.map((pr) => `<div class="proj">
-      <h3>${esc(t(pr.name, lang))}${pr.links?.[0] ? ` <a href="${esc(pr.links[0].url)}">${esc(linkText(pr.links[0].url))}</a>` : ''}</h3>
-      <p>${pr.cvSummary ? esc(t(pr.cvSummary, lang)) : `${esc(t(pr.summary, lang))}${pr.metrics ? ` <span class="metric">${esc(pr.metrics.map((m) => `${m.value}: ${m.label}`).join('; '))}.</span>` : ''}`}</p>
-      ${cvStack(pr)}
-    </div>`).join('\n    ')}
+    ${projects.map((pr) => {
+      const targetUrl = pr.cvUrl || pr.links?.[0]?.url;
+      return `<div class="proj">
+      <div class="proj-head">
+        <h3>${esc(t(pr.name, lang))}</h3>
+        ${targetUrl ? `<a class="proj-link" href="${esc(targetUrl)}">${esc(linkText(targetUrl))}</a>` : ''}
+      </div>
+      <p>${pr.cvSummary ? esc(t(pr.cvSummary, lang)) : esc(t(pr.summary, lang))} ${cvStackLine(pr)}</p>
+    </div>`;
+    }).join('\n    ')}
     <p class="more">${L.allProjects}: <a href="${esc(b.url)}#projects">${esc(strip(b.url))}/#projects</a></p>
-  </section>
-
-  <section class="earlier-experience">
-    <h2>${L.earlierExperience}</h2>
-    ${rest.map((w) => job(w, w.highlights)).join('\n    ')}
-    <div class="job">
-      <div class="job-head"><h3>${L.earlierCad} <span>· ${esc(cad.map((w) => w.company).join(', '))}</span></h3><span class="when">${esc(range(cad[cad.length - 1].startDate, cad[0].endDate, lang, L))}</span></div>
-      <ul>${cad.map((w) => `<li><strong>${esc(w.position)}, ${esc(w.company)}.</strong> ${esc(t(w.highlights[0].cvText ?? w.highlights[0].text, lang))}</li>`).join('')}</ul>
-    </div>
   </section>
 
   <section class="avoid-break">
     <h2>${L.skills}</h2>
     <dl class="skills">
-      ${p.skills.filter((s) => s.cv !== false).map((s) => `<div><dt>${esc(t(s.name, lang))}</dt><dd>${esc(s.keywords.join(', '))}</dd></div>`).join('\n      ')}
+      ${p.skills.filter((s) => s.cv !== false).map((s) => `<div><dt>${esc(t(s.name, lang))}</dt><dd>${esc(kw(s, lang).join(', '))}</dd></div>`).join('\n      ')}
     </dl>
   </section>
 
-  <section class="cols avoid-break">
-    <div>
-      <h2>${L.education}</h2>
-      <ul class="plain">${p.education.map((e) => `<li><strong>${esc(t(e.studyType, lang))}, ${esc(t(e.area, lang))}</strong><br />${esc(t(e.institution, lang))}, ${esc(e.startDate === e.endDate ? e.startDate : `${e.startDate}–${e.endDate}`)}</li>`).join('')}</ul>
-      <h2>${L.languages}</h2>
-      <p>${p.languages.map((l) => `<strong>${esc(t(l.language, lang))}</strong> ${esc(t(l.fluency, lang))}`).join(' · ')}</p>
-    </div>
-    <div>
-      <h2>${L.certificates}</h2>
-      <ul class="plain">${p.certificates.filter((c) => c.cv !== false).map((c) => `<li>${esc(c.name)}${c.issuer ? `, ${esc(c.issuer)}` : ''}${c.date ? ` (${esc(c.date)})` : ''}</li>`).join('')}</ul>
-      <h2>${L.awards}</h2>
-      <ul class="plain">${p.awards.map((a) => `<li>${esc(t(a.title, lang))} (${esc(a.date)})</li>`).join('')}${p.publications.map((x) => `<li>${esc(t(x.role, lang))}: <em>${esc(x.name)}</em></li>`).join('')}</ul>
-    </div>
+  <section class="avoid-break">
+    <h2>${L.education}</h2>
+    <ul class="edu-list">${p.education.map((e) => `<li><span class="edu-main"><strong>${esc(t(e.studyType, lang))}, ${esc(t(e.area, lang))}</strong> · ${esc(t(e.institution, lang))}</span><span class="when">${esc(e.startDate === e.endDate ? e.startDate : `${e.startDate}–${e.endDate}`)}</span></li>`).join('')}</ul>
+  </section>
+
+  <section class="avoid-break">
+    <h2>${L.additional}</h2>
+    <dl class="meta-rows">
+      <div><dt>${L.languages}</dt><dd>${p.languages.map((l) => `<strong>${esc(t(l.language, lang))}</strong> ${esc(t(l.fluency, lang))}`).join(' · ')}</dd></div>
+      <div><dt>${L.certificates}</dt><dd>${p.certificates.filter((c) => c.cv !== false).map((c) => `${esc(t(c.name, lang))}${c.issuer ? `, ${esc(c.issuer)}` : ''}${c.date ? ` (${esc(c.date)})` : ''}`).join(' · ')}</dd></div>
+      <div><dt>${L.awards}</dt><dd>${[...p.awards.map((a) => `${esc(t(a.title, lang))} (${esc(a.date)})`), ...p.publications.map((x) => `${esc(t(x.role, lang))}: <em>${esc(x.name)}</em>`)].join(' · ')}</dd></div>
+    </dl>
   </section>
 
   <p class="consent">${esc(L.consent)}</p>
@@ -728,62 +910,64 @@ ${css}</style>
 function cvMarkdown(p, lang, variant) {
   const b = p.basics;
   const L = p.labels[lang];
+  const isPl = lang === 'pl';
   const focus = variant?.focusTags;
   const current = p.work[0];
   const out = [];
   const push = (...lines) => out.push(...lines);
 
   push(`# ${b.name}`, '', t(b.headline, lang), '');
-  push(`- Email: ${b.email}${b.phone ? ` · Phone: ${b.phone}` : ''}`);
+  push(`- Email: ${b.email}${b.phone ? ` · ${isPl ? 'Telefon' : 'Phone'}: ${b.phone}` : ''}`);
   push(`- ${L.portfolio}: ${b.url}`);
   for (const x of b.profiles) push(`- ${x.network}: ${x.url}`);
-  push(`- ${lang === 'pl' ? 'Lokalizacja' : 'Location'}: ${t(b.location.region, lang)} · ${t(b.workMode, lang)}`);
+  push(`- ${isPl ? 'Lokalizacja' : 'Location'}: ${t(b.location.region, lang)} · ${t(b.workMode, lang)}`);
   push(`- ${L.availability}: ${t(b.availability.text, lang)}`);
-  push(`- ${lang === 'pl' ? 'Forma współpracy' : 'Contract'}: ${t(b.contract, lang)}`);
-  push(`- ${lang === 'pl' ? 'Szukane role' : 'Target roles'}: ${b.targetRoles.join(', ')}`, '');
+  push(`- ${isPl ? 'Forma współpracy' : 'Contract'}: ${t(b.contract, lang)}`);
+  push(`- ${isPl ? 'Szukane role' : 'Target roles'}: ${b.targetRoles.join(', ')}`, '');
 
   push(`## ${L.profile}`, '', t(variant?.summary ?? b.summary, lang), '');
 
   const jobMd = (w) => {
     push(`### ${w.position} · ${w.company}${w.location ? `, ${w.location}` : ''} (${range(w.startDate, w.endDate, lang, L)})`, '');
-    if (w.officialTitle) push(`${L.officialTitle}: ${w.officialTitle}. ${t(w.summary, lang)}`, '');
+    if (w.summary) push(t(w.summary, lang), '');
     const hl = w === current ? sortByFocus(w.highlights, focus) : w.highlights;
     for (const h of hl) push(h.title ? `- **${t(h.title, lang)}:** ${t(h.text, lang)}` : `- ${t(h.text, lang)}`);
+    if (w.stack?.length) push(`- **${isPl ? 'Technologie' : 'Tech'}:** ${w.stack.join(', ')}`);
     push('');
   };
 
   push(`## ${L.experience}`, '');
-  jobMd(current);
+  for (const w of p.work) jobMd(w);
 
   push(`## ${L.projects}`, '');
   const featured = variant?.projects ? cvProjects(p, variant) : p.projects.filter((x) => x.tier === 'featured');
   for (const pr of sortByFocus(featured, focus)) {
     push(`### ${t(pr.name, lang)}`, '');
     push(t(pr.summary, lang), '');
-    if (pr.metrics) push(`Results: ${pr.metrics.map((m) => `${m.value} (${m.label})`).join('; ')}.`, '');
-    if (pr.bullets && lang === 'en') { for (const x of pr.bullets) push(`- ${x}`); push(''); }
-    if (pr.credit && lang === 'en') push(`Credit: ${pr.credit.replace(/`/g, '')}`, '');
-    push(`Stack: ${pr.stack.join(', ')}`);
-    if (pr.links) push(`${pr.visibility === 'public' ? 'Code' : linkLabel(pr.links[0], lang)}: ${pr.links[0].url}`);
+    if (pr.bullets && !isPl) { for (const x of pr.bullets) push(`- ${x}`); push(''); }
+    push(`${isPl ? 'Technologie' : 'Stack'}: ${pr.stack.join(', ')}`);
+    if (pr.links?.[0]) push(`${pr.visibility === 'public' ? (isPl ? 'Kod' : 'Code') : linkLabel(pr.links[0], lang)}: ${pr.links[0].url}`);
     push('');
   }
-  push(`### ${lang === 'pl' ? 'Prywatne repozytoria (kod do pokazania na rozmowie)' : 'Private repositories (code shown on request)'}`, '');
-  for (const pr of p.projects.filter((x) => x.tier === 'private')) push(`- ${t(pr.name, lang)}: ${t(pr.summary, lang)} (${pr.stack.join(', ')})`);
-  push('', `### ${lang === 'pl' ? 'Dodatkowe projekty' : 'Additional projects'}`, '');
-  for (const pr of p.projects.filter((x) => x.tier === 'earlier')) push(`- [${t(pr.name, lang)}](${pr.links[0].url}): ${t(pr.summary, lang)} (${pr.stack.join(', ')})${pr.links.slice(1).map((l) => ` ${linkLabel(l, lang)}: ${l.url}`).join('')}`);
+  push(`### ${isPl ? 'Prywatne repozytoria (kod do pokazania na rozmowie)' : 'Private repositories (code shown on request)'}`, '');
+  for (const pr of p.projects.filter((x) => x.tier === 'private')) {
+    const linkBit = pr.links?.[0] ? ` (${linkLabel(pr.links[0], lang)}: ${pr.links[0].url})` : '';
+    push(`- ${t(pr.name, lang)}: ${t(pr.summary, lang)} [${pr.stack.join(', ')}]${linkBit}`);
+  }
+  push('', `### ${isPl ? 'Dodatkowe projekty publiczne' : 'Additional public projects'}`, '');
+  for (const pr of p.projects.filter((x) => x.tier === 'earlier')) {
+    push(`- [${t(pr.name, lang)}](${pr.links[0].url}): ${t(pr.summary, lang)} (${pr.stack.join(', ')})${pr.links.slice(1).map((l) => ` ${linkLabel(l, lang)}: ${l.url}`).join('')}`);
+  }
   push('');
 
-  push(`## ${L.earlierExperience}`, '');
-  for (const w of p.work.slice(1)) jobMd(w);
-
   push(`## ${L.skills}`, '');
-  for (const s of p.skills.filter((x) => x.cv !== false)) push(`- ${t(s.name, lang)}: ${s.keywords.join(', ')}`);
+  for (const s of p.skills.filter((x) => x.cv !== false)) push(`- ${t(s.name, lang)}: ${kw(s, lang).join(', ')}`);
   push('', `## ${L.education}`, '');
   for (const e of p.education) push(`- ${t(e.studyType, lang)}, ${t(e.area, lang)}, ${t(e.institution, lang)} (${e.startDate === e.endDate ? e.startDate : `${e.startDate}–${e.endDate}`})`);
   push('', `## ${L.languages}`, '');
   for (const l of p.languages) push(`- ${t(l.language, lang)}: ${t(l.fluency, lang)}`);
   push('', `## ${L.certificates}`, '');
-  for (const c of p.certificates.filter((x) => x.cv !== false)) push(`- ${c.name}${c.issuer ? `, ${c.issuer}` : ''}${c.date ? ` (${c.date})` : ''}`);
+  for (const c of p.certificates.filter((x) => x.cv !== false)) push(`- ${t(c.name, lang)}${c.issuer ? `, ${c.issuer}` : ''}${c.date ? ` (${c.date})` : ''}`);
   push('', `## ${L.awards}`, '');
   for (const a of p.awards) push(`- ${t(a.title, lang)} (${a.date})`);
   for (const x of p.publications) push(`- ${t(x.role, lang)}: ${x.name}`);
@@ -811,7 +995,7 @@ function resumeJson(p) {
     },
     work: p.work.map((w) => ({
       name: w.company,
-      position: w.officialTitle ? `${w.position} (${w.officialTitle})` : w.position,
+      position: w.position,
       ...(w.location && { location: w.location }),
       startDate: w.startDate,
       ...(w.endDate && { endDate: w.endDate }),
@@ -820,16 +1004,16 @@ function resumeJson(p) {
     })),
     education: p.education.map((e) => ({ institution: t(e.institution), area: t(e.area), studyType: t(e.studyType), startDate: e.startDate, endDate: e.endDate })),
     awards: p.awards.map((a) => ({ title: t(a.title), date: a.date })),
-    certificates: p.certificates.map((c) => ({ name: c.name, ...(c.issuer && { issuer: c.issuer }), ...(c.date && { date: c.date }) })),
+    certificates: p.certificates.map((c) => ({ name: t(c.name), ...(c.issuer && { issuer: c.issuer }), ...(c.date && { date: c.date }) })),
     publications: p.publications.map((x) => ({ name: x.name })),
-    skills: p.skills.map((s) => ({ name: t(s.name), keywords: s.keywords })),
+    skills: p.skills.map((s) => ({ name: t(s.name), keywords: kw(s, 'en') })),
     languages: p.languages.map((l) => ({ language: t(l.language), fluency: t(l.fluency) })),
-    projects: p.projects.filter((x) => x.tier !== 'earlier').map((x) => ({
+    projects: p.projects.filter((x) => x.tier === 'featured').map((x) => ({
       name: t(x.name),
       description: t(x.summary),
       ...(x.bullets && { highlights: x.bullets }),
       keywords: x.stack,
-      ...(x.links && { url: x.links[0].url }),
+      ...(x.cvUrl ? { url: x.cvUrl } : x.links ? { url: x.links[0].url } : {}),
       type: x.visibility === 'public' ? 'public repository' : x.links ? 'live demo, private repository' : 'private repository',
     })),
     meta: {
@@ -853,33 +1037,33 @@ function llmsTxt(p) {
   const lines = [
     `# ${b.name}`,
     '',
-    `> ${b.label} in ${t(b.location.region)} building LLM applications, RAG and agents for manufacturing and engineering data. TypeScript, Python, Go. ${t(b.availability.text)}. ${t(b.workMode)}. ${t(b.contract)}.`,
+    `> ${b.label} in ${t(b.location.region)} building reliable AI systems, RAG, agents and evals for engineering and operations. TypeScript, Python, Go. ${t(b.availability.text)}. ${t(b.workMode)}. ${t(b.contract)}.`,
     '',
     'Key facts:',
     '',
     `- Most recent role: ${current.position} at ${current.company}, ${range(current.startDate, current.endDate, 'en', p.labels.en)}. ${t(current.summary)}`,
     `- Built there: ${current.highlights.map((h) => t(h.title)).join('; ')}.`,
-    '- Earlier: four years of TypeScript and React (fintech, web3, React Native), three and a half years of automotive CAD engineering (CATIA V5, NX, GD&T, D-FMEA).',
+    '- Earlier: four years of TypeScript and React (fintech, web3, React Native), three and a half years of automotive CAD engineering (CATIA V5, Siemens NX, GD&T, D-FMEA).',
     `- Path: ${p.about.route.map((s) => `${s.when}: ${s.title}`).join('; ')}.`,
     `- Languages: ${p.languages.map((l) => `${t(l.language)}: ${t(l.fluency)}`).join('; ')}.`,
     `- Target roles: ${b.targetRoles.join(', ')}.`,
-    `- Contact: ${b.email} · ${b.profiles.map((x) => x.url).join(' · ')}`,
+    `- Contact: ${b.email}${b.phone ? ` · ${b.phone}` : ''} · ${b.profiles.map((x) => x.url).join(' · ')}`,
     '',
     '## CV',
     '',
+    `- [CV PDF, English](${base}${FILES.pdfEn})`,
+    `- [CV PDF, Polish](${base}${FILES.pdfPl})`,
     `- [CV in Markdown, English](${base}${FILES.mdEn}): full experience, projects, skills, education`,
     `- [CV in Markdown, Polish](${base}${FILES.mdPl}): the same CV in Polish`,
     `- [JSON Resume](${base}resume.json): structured data, JSON Resume 1.0 schema`,
-    `- [CV PDF, English](${base}${FILES.pdfEn})`,
-    `- [CV PDF, Polish](${base}${FILES.pdfPl})`,
     '',
     '## Selected projects',
     '',
-    ...pub.map((x) => `- [${t(x.name)}](${x.links[0].url})${x.visibility === 'public' ? '' : ' (live demo, code private)'}: ${t(x.summary)}${x.metrics ? ` Results: ${x.metrics.map((m) => `${m.value} (${m.label})`).join('; ')}.` : ''}`),
+    ...pub.map((x) => `- [${t(x.name)}](${x.cvUrl || x.links[0].url})${x.visibility === 'public' ? '' : ' (live demo, code private)'}: ${t(x.summary)}`),
     '',
     '## Optional',
     '',
-    `- [Portfolio page](${base}): the same content as a web page, with a live commit graph`,
+    `- [Portfolio page](${base}): interactive previews of Wymiar, Auditline, IntentGauge, Cairn, Deskhand and PDF-Insight`,
     ...b.profiles.map((x) => `- [${x.network}](${x.url})`),
     '',
   ];
@@ -904,13 +1088,18 @@ async function checkLinks(p) {
   let bad = 0;
   for (const url of collectUrls(p)) {
     let status;
+    const timeoutMs = isRenderUrl(url) ? 45000 : 20000;
     try {
-      const ctl = AbortSignal.timeout(15000);
-      let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl });
-      if (res.status >= 400) res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000) });
+      let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+      if (res.status >= 400) res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
       status = res.status;
-    } catch (e) { status = e.name; }
-    const ok = status === 200 || status === 999; // LinkedIn answers bots with 999
+    } catch {
+      try {
+        const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+        status = res.status;
+      } catch (e) { status = e.name; }
+    }
+    const ok = status === 200 || status === 999 || (isRenderUrl(url) && status === 503);
     if (!ok) bad++;
     console.log(`${ok ? 'ok ' : 'BAD'} ${status} ${url}`);
   }

@@ -4,8 +4,9 @@
  * Token must have `repo` scope to include private repositories.
  * Self-check (no network): node scripts/generate-commit-stats.js --self-test
  *
- * Published activity for a private repository is the date, the day's count,
- * the repository name and the commit headline. No private URL, diff or path list.
+ * Published activity in recent-activity.json includes public repositories only.
+ * Private repositories contribute aggregate daily counts to commit-stats.json only;
+ * no private repository name, URL, commit headline, diff, or path list is published.
  */
 const fs = require('fs');
 const https = require('https');
@@ -149,6 +150,18 @@ function capActivity(items, maxPerRepo = MAX_PER_REPO, limit = FEED_LIMIT) {
   });
 }
 
+function filterPublicOnly(items, privateRepos) {
+  return (items || []).filter((item) => item && item.private !== true && !(privateRepos && privateRepos.has(item.repo)));
+}
+
+function assertNoPrivateItems(items, privateRepos) {
+  for (const item of items || []) {
+    if (item.private === true || (privateRepos && privateRepos.has(item.repo))) {
+      throw new Error(`refusing to publish private repo activity (${item.repo})`);
+    }
+  }
+}
+
 function assertNoPrivateUrls(value, privateRepos) {
   const text = typeof value === 'string' ? value : JSON.stringify(value);
   for (const name of privateRepos) {
@@ -196,33 +209,42 @@ async function generateShipstream(repos, privateRepos, now = new Date()) {
 
   const repoNames = new Set();
   for (const event of events) {
-    if (event.type === 'PushEvent' && event.repo?.name) {
-      repoNames.add(event.repo.name);
+    const repo = event.repo?.name || '';
+    if (!repo || privateRepos.has(repo)) continue;
+    if (event.type === 'PushEvent') {
+      repoNames.add(repo);
     } else if (
       event.type === 'PullRequestEvent' &&
       event.payload?.action === 'closed' &&
       event.payload?.pull_request?.merged
     ) {
       const pr = event.payload.pull_request;
-      const repo = event.repo?.name || '';
       items.push(toPublicItem({
         type: 'pr',
         repo,
         title: pr.title,
         url: pr.html_url,
         date: pr.merged_at || pr.updated_at || event.created_at,
-        private: privateRepos.has(repo),
+        private: false,
       }, privateRepos));
     }
   }
 
-  const recent = selectRecentRepos(repos, now, RECENT_DAYS);
+  const publicRepos = (repos || []).filter((repo) => repo && !repo.private && !privateRepos.has(repo.full_name));
+  const recent = selectRecentRepos(publicRepos, now, RECENT_DAYS);
   const recentNames = new Set(recent.map((repo) => repo.full_name));
   for (const name of recentNames) repoNames.add(name);
-  console.log(`Shipstream repos: ${repoNames.size} (${recentNames.size} pushed in ${RECENT_DAYS} days)`);
+  // Also ensure recently pushed public repos beyond 14 days backfill up to 10 public repos
+  if (repoNames.size < 8) {
+    for (const repo of publicRepos.slice(0, 10)) {
+      if (repo.full_name) repoNames.add(repo.full_name);
+    }
+  }
+  console.log(`Shipstream public repos: ${repoNames.size} (${recentNames.size} pushed in ${RECENT_DAYS} days)`);
 
   const since = new Date(now.getTime() - RECENT_DAYS * 24 * 60 * 60 * 1000).toISOString();
   for (const fullName of repoNames) {
+    if (privateRepos.has(fullName)) continue;
     const sinceQuery = recentNames.has(fullName) ? `&since=${encodeURIComponent(since)}` : '';
     try {
       const commits = await apiGet(`/repos/${fullName}/commits?author=adagora${sinceQuery}&per_page=10`);
@@ -236,13 +258,13 @@ async function generateShipstream(repos, privateRepos, now = new Date()) {
           url: commit.html_url,
           date: commit.commit.author.date,
           sha: commit.sha,
-          private: privateRepos.has(fullName),
+          private: false,
         }, privateRepos));
       }
     } catch (err) { console.warn(`  ${fullName}: ${err.message}`); }
   }
 
-  return capActivity(items);
+  return capActivity(filterPublicOnly(items, privateRepos));
 }
 
 /* ─── Main ─── */
@@ -283,9 +305,7 @@ async function main() {
     items: await generateShipstream(repos, privateRepos, now),
   };
   assertNoPrivateUrls(feed, privateRepos);
-  for (const item of feed.items) {
-    if (item.private && item.url) throw new Error(`private item has url: ${item.repo}`);
-  }
+  assertNoPrivateItems(feed.items, privateRepos);
   const perRepo = new Map();
   for (const item of feed.items) perRepo.set(item.repo, (perRepo.get(item.repo) || 0) + 1);
   for (const [repo, count] of perRepo) {
@@ -362,11 +382,15 @@ function selfTest() {
     const burst = [];
     for (let i = 0; i < 5; i++) burst.push({ repo: 'adagora/chatbot', private: true, date: new Date(Date.UTC(2026, 10, 24, 10, i)).toISOString(), sha: `a${i}`, message: `m${i}`, type: 'commit' });
     for (let i = 0; i < 3; i++) burst.push({ repo: 'adagora/IntentGauge', private: false, date: new Date(Date.UTC(2026, 10, 24, 9, i)).toISOString(), sha: `b${i}`, message: `p${i}`, type: 'commit', url: 'https://github.com/adagora/IntentGauge' });
-    const capped = capActivity(burst, 2, 25);
-    assert(capped.filter((item) => item.repo === 'adagora/chatbot').length === 2, 'private repo capped at 2');
+    const publicOnly = filterPublicOnly(burst, new Set(['adagora/chatbot']));
+    const capped = capActivity(publicOnly, 2, 25);
+    assert(capped.filter((item) => item.repo === 'adagora/chatbot').length === 0, 'private repo excluded from feed');
     assert(capped.filter((item) => item.repo === 'adagora/IntentGauge').length === 2, 'public repo capped at 2');
-    assert(capped.every((item) => item.repo !== 'adagora/chatbot' || item.url == null), 'capped private items stay unlinked');
-    assert(capped.filter((item) => item.private).every((item) => !item.sha), 'private sha removed');
+
+    let threwPriv = false;
+    try { assertNoPrivateItems([{ repo: 'adagora/for-me', private: true, message: 'private health note' }], new Set(['adagora/for-me'])); }
+    catch { threwPriv = true; }
+    assert(threwPriv, 'private item in feed must abort the write');
 
     assertNoPrivateUrls({ items: [{ repo: 'adagora/chatbot', message: 'fix parser', url: null }] }, new Set(['adagora/chatbot']));
     let threw = false;
@@ -388,6 +412,8 @@ module.exports = {
   fillDayRange,
   selectRecentRepos,
   toPublicItem,
+  filterPublicOnly,
+  assertNoPrivateItems,
   capActivity,
   assertNoPrivateUrls,
 };
