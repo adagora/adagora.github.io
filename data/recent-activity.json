@@ -1,6 +1,15 @@
 {
-  "generated": "2026-12-22T23:20:20.485938Z",
+  "generated": "2026-12-23T13:06:26.400Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/adagora.github.io",
+      "private": false,
+      "date": "2026-12-23T08:26:53Z",
+      "url": "https://github.com/adagora/adagora.github.io/commit/38702df07ee9db18f99ca10dccf9df077f6d6482",
+      "message": "update",
+      "sha": "38702df"
+    },
     {
       "type": "commit",
       "repo": "adagora/adagora.github.io",
@@ -9,15 +18,6 @@
       "url": "https://github.com/adagora/adagora.github.io/commit/25a7ae0b0188efc3f5747514ec2a10084b35d562",
       "message": "Mention MCP access for AI agents in Wymiar entry",
       "sha": "25a7ae0"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/adagora.github.io",
-      "private": false,
-      "date": "2026-12-15T20:53:11Z",
-      "url": "https://github.com/adagora/adagora.github.io/commit/1f08b503a3edb0ecdff5f0e9df52e93f6012000f",
-      "message": "Lead projects with Wymiar; print link without access token",
-      "sha": "1f08b50"
     },
     {
       "type": "commit",
@@ -75,6 +75,24 @@
     },
     {
       "type": "commit",
+      "repo": "adagora/columbo-diff",
+      "private": false,
+      "date": "2026-11-19T00:26:02Z",
+      "url": "https://github.com/adagora/columbo-diff/commit/3f720e54e9fb9aadb6eea564884b57a4ec4d30c3",
+      "message": "docs: add KPI dashboard guide and status tags",
+      "sha": "3f720e5"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/columbo-diff",
+      "private": false,
+      "date": "2026-11-18T23:57:13Z",
+      "url": "https://github.com/adagora/columbo-diff/commit/c808b173af79e891bb21a90eb23a9dc259c1083f",
+      "message": "docs: add and update skill definition files",
+      "sha": "c808b17"
+    },
+    {
+      "type": "commit",
       "repo": "adagora/diff-explain",
       "private": false,
       "date": "2026-11-18T13:51:35Z",
@@ -93,6 +111,24 @@
     },
     {
       "type": "commit",
+      "repo": "adagora/EternalChat",
+      "private": false,
+      "date": "2026-11-18T00:18:06Z",
+      "url": "https://github.com/adagora/EternalChat/commit/b402b3e80f2a69aaef8958bfa591fc4cd3cd6d45",
+      "message": "refactor: rename project to GoraBot and modernize CI",
+      "sha": "b402b3e"
+    },
+    {
+      "type": "commit",
+      "repo": "adagora/EternalChat",
+      "private": false,
+      "date": "2026-11-17T23:51:43Z",
+      "url": "https://github.com/adagora/EternalChat/commit/1e3c52c57d3817ac0e4dc3b510f287e7ed705442",
+      "message": "refactor: rename project to GoraMind and update UI",
+      "sha": "1e3c52c"
+    },
+    {
+      "type": "commit",
       "repo": "adagora/visualRAG",
       "private": false,
       "date": "2026-11-05T14:00:54Z",
@@ -102,12 +138,12 @@
     },
     {
       "type": "commit",
-      "repo": "adagora/PDF-Insight",
+      "repo": "adagora/visualRAG",
       "private": false,
-      "date": "2026-10-20T19:52:54Z",
-      "url": "https://github.com/adagora/PDF-Insight/commit/094a1612f65c5267e3ebac9f91b4cf210a1148b4",
-      "message": "docs: add why-it-is-hard section to README",
-      "sha": "094a161"
+      "date": "2026-10-12T20:28:27Z",
+      "url": "https://github.com/adagora/visualRAG/commit/40bf214820d5e22acdc16abd549f6acc5a3e280f",
+      "message": "feat(chat): follow-ups, topic and task classification, answer cards",
+      "sha": "40bf214"
     }
   ]
 }
