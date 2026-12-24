@@ -1,6 +1,15 @@
 {
-  "generated": "2026-12-23T13:06:26.400Z",
+  "generated": "2026-12-24T13:14:49.656Z",
   "items": [
+    {
+      "type": "commit",
+      "repo": "adagora/adagora.github.io",
+      "private": false,
+      "date": "2026-12-23T18:15:16Z",
+      "url": "https://github.com/adagora/adagora.github.io/commit/e6479c3541e66f1a5e8896cac9f13787381a86a6",
+      "message": "Update Wymiar URL to https://wymiar.app/",
+      "sha": "e6479c3"
+    },
     {
       "type": "commit",
       "repo": "adagora/adagora.github.io",
@@ -9,15 +18,6 @@
       "url": "https://github.com/adagora/adagora.github.io/commit/38702df07ee9db18f99ca10dccf9df077f6d6482",
       "message": "update",
       "sha": "38702df"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/adagora.github.io",
-      "private": false,
-      "date": "2026-12-15T21:28:23Z",
-      "url": "https://github.com/adagora/adagora.github.io/commit/25a7ae0b0188efc3f5747514ec2a10084b35d562",
-      "message": "Mention MCP access for AI agents in Wymiar entry",
-      "sha": "25a7ae0"
     },
     {
       "type": "commit",
