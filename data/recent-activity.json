@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T13:54:10.153Z",
+  "generated": "2027-01-01T14:30:25.893Z",
   "items": [
     {
       "type": "commit",
@@ -126,24 +126,6 @@
       "url": "https://github.com/adagora/EternalChat/commit/1e3c52c57d3817ac0e4dc3b510f287e7ed705442",
       "message": "refactor: rename project to GoraMind and update UI",
       "sha": "1e3c52c"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/visualRAG",
-      "private": false,
-      "date": "2026-11-05T14:00:54Z",
-      "url": "https://github.com/adagora/visualRAG/commit/557ddd098a3e9d3a621337b61d8989e7b31824a8",
-      "message": "docs: add November 2026 analysis reports to README",
-      "sha": "557ddd0"
-    },
-    {
-      "type": "commit",
-      "repo": "adagora/visualRAG",
-      "private": false,
-      "date": "2026-10-12T20:28:27Z",
-      "url": "https://github.com/adagora/visualRAG/commit/40bf214820d5e22acdc16abd549f6acc5a3e280f",
-      "message": "feat(chat): follow-ups, topic and task classification, answer cards",
-      "sha": "40bf214"
     }
   ]
 }
